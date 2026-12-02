@@ -32,7 +32,7 @@ API 33; здесь он понижен до 31, а все обращения к 
 ```powershell
 # 1. развернуть XAPK и декод
 Expand-Archive vendor\0.8.6\opencode-0.8.6.xapk -DestinationPath work\0.8.6
-java -jar tools\apktool.jar d -f work\0.8.6\ai.opencode.mobilecode.apk -o scripts\dec_base
+java -jar tools\apktool.jar d -f -r work\0.8.6\ai.opencode.mobilecode.apk -o scripts\dec_base
 # 2. положить правки (overlay base/ уже включает minSdk=31, A31, заглушки, сайты)
 powershell -File scripts\make_overlay.ps1 -Dst scripts\dec_base
 # 3. собрать + выровнять + подписать (ключ НЕ в git, см. ниже)

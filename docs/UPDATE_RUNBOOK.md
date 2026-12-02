@@ -17,8 +17,11 @@
 
 ```powershell
 Expand-Archive vendor\<версия>\opencode-<версия>.xapk -DestinationPath work\<версия>
-java -jar tools\apktool.jar d -f work\<версия>\ai.opencode.mobilecode.apk -o scripts\dec_base
+java -jar tools\apktool.jar d -f -r work\<версия>\ai.opencode.mobilecode.apk -o scripts\dec_base
 ```
+
+Флаг `-r` обязателен: ресурсы не декодируются, `resources.arsc` остаётся
+сырым (перепак его не меняет; экономия времени и отсутствие res-diff).
 
 Сплиты (`config.*.apk`) из XAPK в декоде не нуждаются — они подписаны
 производителем и ставятся как есть (см. шаг 6), если у них не изменился
@@ -84,6 +87,11 @@ adb install-multiple -r --no-incremental out\aligned.apk `
 
 ## 8. Зафиксировать результат
 
-- Обновлённые/новые правки — пересоздать `base/` автодиффом (см. историю
-  коммита «base: overlay правок...») и закоммитить.
+- Обновлённые/новые правки — пересоздать `base/` автодиффом:
+
+  ```powershell
+  # dec_base — рабочее состояние с правками; dec_fresh — свежий декод того же XAPK
+  java -jar tools\apktool.jar d -f -r work\<версия>\ai.opencode.mobilecode.apk -o scripts\dec_fresh
+  Remove-Item -Recurse -Force base; python scripts\make_base.py
+  ```
 - Новые сайты и решения — дополнить `docs/PATCHES.md`, решения — `DECISIONS.md`.

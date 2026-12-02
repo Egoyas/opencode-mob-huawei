@@ -1,0 +1,340 @@
+.class public final synthetic Lfbd;
+.super Ljava/lang/Object;
+.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+
+# interfaces
+.implements Lqc4;
+
+
+# static fields
+.field public static final a:Lfbd;
+
+.field private static final descriptor:Ldu9;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 4
+
+    .line 1
+    new-instance v0, Lfbd;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    sput-object v0, Lfbd;->a:Lfbd;
+
+    .line 7
+    .line 8
+    new-instance v1, Loh8;
+
+    .line 9
+    .line 10
+    const-string v2, "ai.opencode.feature.voice.VoiceLabDemo.Script"
+
+    .line 11
+    .line 12
+    const/4 v3, 0x1
+
+    .line 13
+    invoke-direct {v1, v2, v0, v3}, Loh8;-><init>(Ljava/lang/String;Lqc4;I)V
+
+    .line 14
+    .line 15
+    .line 16
+    const-string v0, "clips"
+
+    .line 17
+    .line 18
+    const/4 v2, 0x0
+
+    .line 19
+    invoke-virtual {v1, v0, v2}, Loh8;->l(Ljava/lang/String;Z)V
+
+    .line 20
+    .line 21
+    .line 22
+    sput-object v1, Lfbd;->descriptor:Ldu9;
+
+    .line 23
+    .line 24
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Lud2;)Ljava/lang/Object;
+    .locals 9
+
+    .line 1
+    sget-object p0, Lfbd;->descriptor:Ldu9;
+
+    .line 2
+    .line 3
+    invoke-interface {p1, p0}, Lud2;->c(Ldu9;)Lvz1;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object p1
+
+    .line 7
+    sget-object v0, Lkbd;->b:[Lkn5;
+
+    .line 8
+    .line 9
+    const/4 v1, 0x1
+
+    .line 10
+    const/4 v2, 0x0
+
+    .line 11
+    const/4 v3, 0x0
+
+    .line 12
+    move v4, v1
+
+    .line 13
+    move v5, v2
+
+    .line 14
+    move-object v6, v3
+
+    .line 15
+    :goto_0
+    if-eqz v4, :cond_2
+
+    .line 16
+    .line 17
+    invoke-interface {p1, p0}, Lvz1;->j(Ldu9;)I
+
+    .line 18
+    .line 19
+    .line 20
+    move-result v7
+
+    .line 21
+    const/4 v8, -0x1
+
+    .line 22
+    if-eq v7, v8, :cond_1
+
+    .line 23
+    .line 24
+    if-nez v7, :cond_0
+
+    .line 25
+    .line 26
+    aget-object v5, v0, v2
+
+    .line 27
+    .line 28
+    invoke-interface {v5}, Lkn5;->getValue()Ljava/lang/Object;
+
+    .line 29
+    .line 30
+    .line 31
+    move-result-object v5
+
+    .line 32
+    check-cast v5, Lqi5;
+
+    .line 33
+    .line 34
+    invoke-interface {p1, p0, v2, v5, v6}, Lvz1;->r(Ldu9;ILqi5;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 35
+    .line 36
+    .line 37
+    move-result-object v5
+
+    .line 38
+    move-object v6, v5
+
+    .line 39
+    check-cast v6, Ljava/util/List;
+
+    .line 40
+    .line 41
+    move v5, v1
+
+    .line 42
+    goto :goto_0
+
+    .line 43
+    :cond_0
+    invoke-static {v7}, Lhz4;->f(I)V
+
+    .line 44
+    .line 45
+    .line 46
+    return-object v3
+
+    .line 47
+    :cond_1
+    move v4, v2
+
+    .line 48
+    goto :goto_0
+
+    .line 49
+    :cond_2
+    invoke-interface {p1, p0}, Lvz1;->a(Ldu9;)V
+
+    .line 50
+    .line 51
+    .line 52
+    new-instance p0, Lkbd;
+
+    .line 53
+    .line 54
+    if-ne v1, v5, :cond_3
+
+    .line 55
+    .line 56
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 57
+    .line 58
+    .line 59
+    iput-object v6, p0, Lkbd;->a:Ljava/util/List;
+
+    .line 60
+    .line 61
+    invoke-static {}, Lrepack/FenceStub;->fence()V
+
+    .line 62
+    .line 63
+    .line 64
+    return-object p0
+
+    .line 65
+    :cond_3
+    sget-object p0, Lfbd;->descriptor:Ldu9;
+
+    .line 66
+    .line 67
+    invoke-static {v5, v1, p0}, Lqoc;->q0(IILdu9;)V
+
+    .line 68
+    .line 69
+    .line 70
+    throw v3
+.end method
+
+.method public final c()[Lqi5;
+    .locals 2
+
+    .line 1
+    sget-object p0, Lkbd;->b:[Lkn5;
+
+    .line 2
+    .line 3
+    const/4 v0, 0x1
+
+    .line 4
+    new-array v0, v0, [Lqi5;
+
+    .line 5
+    .line 6
+    const/4 v1, 0x0
+
+    .line 7
+    aget-object p0, p0, v1
+
+    .line 8
+    .line 9
+    invoke-interface {p0}, Lkn5;->getValue()Ljava/lang/Object;
+
+    .line 10
+    .line 11
+    .line 12
+    move-result-object p0
+
+    .line 13
+    aput-object p0, v0, v1
+
+    .line 14
+    .line 15
+    return-object v0
+.end method
+
+.method public final d(Lsg3;Ljava/lang/Object;)V
+    .locals 2
+
+    .line 1
+    check-cast p2, Lkbd;
+
+    .line 2
+    .line 3
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 4
+    .line 5
+    .line 6
+    sget-object p0, Lfbd;->descriptor:Ldu9;
+
+    .line 7
+    .line 8
+    invoke-interface {p1, p0}, Lsg3;->c(Ldu9;)Lwz1;
+
+    .line 9
+    .line 10
+    .line 11
+    move-result-object p1
+
+    .line 12
+    sget-object v0, Lkbd;->b:[Lkn5;
+
+    .line 13
+    .line 14
+    const/4 v1, 0x0
+
+    .line 15
+    aget-object v0, v0, v1
+
+    .line 16
+    .line 17
+    invoke-interface {v0}, Lkn5;->getValue()Ljava/lang/Object;
+
+    .line 18
+    .line 19
+    .line 20
+    move-result-object v0
+
+    .line 21
+    check-cast v0, Lqi5;
+
+    .line 22
+    .line 23
+    iget-object p2, p2, Lkbd;->a:Ljava/util/List;
+
+    .line 24
+    .line 25
+    invoke-interface {p1, p0, v1, v0, p2}, Lwz1;->n(Ldu9;ILqi5;Ljava/lang/Object;)V
+
+    .line 26
+    .line 27
+    .line 28
+    invoke-interface {p1, p0}, Lwz1;->a(Ldu9;)V
+
+    .line 29
+    .line 30
+    .line 31
+    return-void
+.end method
+
+.method public final e()Ldu9;
+    .locals 0
+
+    .line 1
+    sget-object p0, Lfbd;->descriptor:Ldu9;
+
+    .line 2
+    .line 3
+    return-object p0
+.end method
