@@ -1,6 +1,11 @@
 # артефакты сборки — восстанавливаются конвейером
 out/
 tools/
+work/
+scripts/dec_base/
+scripts/dec_fresh/
+release-kit/
+keys/
 *.apk
 *.apk.id_sig
 *.apk.idsig
