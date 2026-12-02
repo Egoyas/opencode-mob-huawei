@@ -23,9 +23,17 @@ java -jar tools\apktool.jar d -f -r work\<версия>\ai.opencode.mobilecode.a
 Флаг `-r` обязателен: ресурсы не декодируются, `resources.arsc` остаётся
 сырым (перепак его не меняет; экономия времени и отсутствие res-diff).
 
-Сплиты (`config.*.apk`) из XAPK в декоде не нуждаются — они подписаны
-производителем и ставятся как есть (см. шаг 6), если у них не изменился
-minSdk/состав. Если изменился состав сплитов — ставить ровно те, что перечисляет
+Сплиты (`config.*.apk`) в декоде не нуждаются, но **минималистичной правки
+требуют**: каждый несёт свой бинарный `AndroidManifest.xml` с унаследованным
+`minSdkVersion=33`, и pm проверяет его у каждого APK сета:
+
+```powershell
+python scripts\patch_split_min.py work\<версия>\config.arm64_v8a.apk out\config.arm64_v8a.apk 31
+# затем для каждого сплита: zipalign -f -p 4 и apksigner sign тем же ключом
+python scripts\t_minsdk.py out\aligned.apk out\config.*.apk   # везде 31
+```
+
+Если изменился состав сплитов — ставить ровно те, что перечисляет
 `manifest.json` внутри XAPK.
 
 ## 3. Overlay
@@ -75,7 +83,7 @@ tools\bt\android-14\apksigner.bat verify --print-certs out\aligned.apk  # adb0e6
 
 ```powershell
 adb install-multiple -r --no-incremental out\aligned.apk `
-  work\<версия>\config.arm64_v8a.apk work\<версия>\config.ru.apk work\<версия>\config.xxhdpi.apk
+  out\config.arm64_v8a.apk out\config.ru.apk out\config.xxhdpi.apk   # пропатченные по шагу 2
 ```
 
 ## 7. Дым-тест на Pura 70

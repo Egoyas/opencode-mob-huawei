@@ -29,6 +29,13 @@
 6. **Прочее**: `gen_patches.py`/`fix_*` — массовые фиксеры (arity invokeRange,
    back-invoke, varhandle, fences), применяются к декоду автоматически; их
    результат уже в `base/`.
+7. **Split-APK (config.\*)** — сплиты XAPK несут собственный `AndroidManifest.xml`
+   с унаследованным `minSdkVersion=33`; pm проверяет его у **каждого** APK сета,
+   поэтому базового манифеста мало (`INSTALL_FAILED_OLDER_SDK` на finalize
+   сессии). Правка чисто бинарная: `patch_split_min.py` меняет uint32 значения
+   атрибута в AXML (33→31, имена атрибутов — индексы RESOURCE_MAP), затем
+   `zipalign -p` и переподпись тем же ключом. Код/ресурсы сплитов не содержат
+   API>31 (проверено: dex'ов в сплитах нет). Проверка — `t_minsdk.py`.
 
 ## Проверка
 
