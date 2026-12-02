@@ -84,7 +84,7 @@ python scripts\audit_dex.py out\aligned.apk          # после сборки
 | `smali/cq1.smali` | startStylusHandwriting |
 | `smali/dr3.smali` | getSpatializer |
 | `smali/ee3.smali` | setStylusHandwritingEnabled |
-| `smali/i21.smali` | f_INFO_DEVICE_STATE_SENSOR_ORIENTATION_MAP |
+| `smali/i21.smali` | camCharGet, f_INFO_DEVICE_STATE_SENSOR_ORIENTATION_MAP |
 | `smali/jad.smali` | vibrate |
 | `smali/ldb.smali` | triggerModelDownload |
 | `smali/lyd.smali` | setFilterMode |
@@ -118,6 +118,16 @@ python scripts\audit_dex.py out\aligned.apk          # после сборки
 - `smb`, `su`, `c7`, `p41`, `l11`, `ama`, `wkb`, `i21` — Camera2 API 32+
   (динамические диапазоны, stream use cases, postview); часть веток закрывается
   гейтами `SDK_INT >= 0x23` в самом приложении — для них достаточно заглушек.
+- Крах камеры на API 31 (QR-сканер, `IllegalArgumentException: Could not find
+  tag for key 'infoDeviceStateSensorOrientationMap'`): геттеры `A31.f_*`
+  возвращают синтетические ключи без реального тега платформы, и прямой
+  `CameraCharacteristics.get` на них бросает. Единственный достижимый прямой
+  вызов был в `i21` — переписан на `A31.camCharGet` (catch IAE → null,
+  см. `DECISIONS.md` №9). В `p11` (обёртка характеристик, через неё идут
+  `ama`/`c7`/`p41`/`wkb`/…) в обоих методах с `get` добавлен тот же перехват
+  IAE → null — это правки без обращения к A31. Прочие сайты ключей лежат под
+  гейтами `SDK_INT >= 34/35/36` (`mhb`, `pg6`, `rd5`, `wkb`) и на API 31
+  недостижимы.
 - `nn`, `v2`, `tj4`, `m3`, `o3` — View/Accessibility/Handwriting API 33-34
   (константы действий, contrast, stylus-жесты).
 - `vk`, `o80`, `dr3`, `w95`, `s80` — Spatializer/Audio API 32-33.
