@@ -15,7 +15,7 @@
    отсутствием в прошивке; спорные (`BroadcastOptions`, `Spatializer`,
    `RecognitionSupport`) проверены дополнительно — в API 31 их нет
    (см. `DECISIONS.md` №6).
-3. **Хелпер `repack/A31`** — ~130 статических методов-обёрток: внутри проверка
+3. **Хелпер `repack/A31`** — 143 статических метода-обёртки: внутри проверка
    `Build$VERSION.SDK_INT` и рефлексивный вызов API-метода, либо фолбэк (значение по
    умолчанию, `null`, пустой список, исключение там, где штатный код его
    перехватывает). Копия `A31` есть и в `smali_classes2` — из-за ограничения
@@ -84,28 +84,39 @@ python scripts\audit_dex.py out\aligned.apk          # после сборки
 | `smali/cq1.smali` | startStylusHandwriting |
 | `smali/dr3.smali` | getSpatializer |
 | `smali/ee3.smali` | setStylusHandwritingEnabled |
+| `smali/f3e.smali` | runtimeShader |
+| `smali/hh.smali` | rsSetColorUniform, rsSetFloatUniform, rsSetFloatUniform2, rsSetFloatUniform4 |
 | `smali/i21.smali` | camCharGet, f_INFO_DEVICE_STATE_SENSOR_ORIENTATION_MAP |
 | `smali/jad.smali` | vibrate |
+| `smali/jh4.smali` | createBlurEffect, createOffsetEffect, setRenderEffect |
 | `smali/ldb.smali` | triggerModelDownload |
-| `smali/lyd.smali` | setFilterMode |
+| `smali/lyd.smali` | runtimeShader, rsSetFloatUniform4, rsSetInputBuffer, setFilterMode |
 | `smali/mn8.smali` | getPackageInfo |
-| `smali/mz2.smali` | setFilterMode |
+| `smali/mz2.smali` | runtimeShader, rsSetFloatUniform4, rsSetFloatUniformArray, rsSetInputBuffer, setFilterMode |
+| `smali/nh.smali` | runtimeShader |
 | `smali/nr5.smali` | setEditorBoundsInfo |
+| `smali/o2.smali` | runtimeShader |
+| `smali/oe1.smali` | rsSetFloatUniformArray |
 | `smali/pn.smali` | startStylusHandwriting |
 | `smali/pu.smali` | obtain |
-| `smali/q32.smali` | setFilterMode |
+| `smali/q32.smali` | rsSetFloatUniform4, rsSetInputShader, setFilterMode |
+| `smali/q6c.smali` | runtimeShader |
+| `smali/qb1.smali` | rsSetFloatUniform4 |
 | `smali/sca.smali` | setExcludedFromSurfaces |
 | `smali/su0.smali` | transferTo |
 | `smali/t14.smali` | isBlank |
 | `smali/u14.smali` | isBlank |
+| `smali/uda.smali` | runtimeShader |
 | `smali/v92.smali` | setEditorBoundsInfo |
 | `smali/vi2.smali` | getFromLocation |
 | `smali/vo6.smali` | readNBytes |
 | `smali/vqa.smali` | triggerModelDownload |
+| `smali/w20.smali` | rsSetFloatUniform4 |
 | `smali/w92.smali` | setEditorBoundsInfo |
 | `smali/w95.smali` | getDirectPlaybackSupport |
 | `smali/wa.smali` | checkRecognitionSupport |
 | `smali/wkb.smali` | f_SCALER_AVAILABLE_STREAM_USE_CASES |
+| `smali/wo.smali` | runtimeShader |
 | `smali/xe3.smali` | postVsyncCallback |
 | `smali/xwd.smali` | getDensity |
 | `smali/ya5.smali` | setLineBreakConfig |
@@ -128,6 +139,19 @@ python scripts\audit_dex.py out\aligned.apk          # после сборки
   IAE → null — это правки без обращения к A31. Прочие сайты ключей лежат под
   гейтами `SDK_INT >= 34/35/36` (`mhb`, `pg6`, `rd5`, `wkb`) и на API 31
   недостижимы.
+- Крах смены сессии на API 31 (`NoSuchMethodError: No direct method
+  <init>(Ljava/lang/String;)V in class Landroid/graphics/RuntimeShader`,
+  стек `o2.a` ← `fnb.getValue` ← `oe1.A`): в прошивке RuntimeShader — заглушка
+  HarmonyOS без API 33 конструкторов/сеттеров, загрузка из APK бесполезна
+  (boot classpath приоритетнее, см. `DECISIONS.md` №10). 8 фабрик шейдеров
+  (`f3e, lyd, mz2, nh, o2, q6c, uda, wo`) переписаны на `A31.runtimeShader`
+  (гейт `SDK_INT >= 33`, `catch-all → null`), 56 сайтов сеттеров
+  (`hh, lyd, mz2, oe1, q32, qb1, w20`) — на null-guarded `A31.rsSet*`,
+  RenderEffect/RenderNode (`jh4`) — на `A31.createOffsetEffect`/
+  `createBlurEffect`/`setRenderEffect` (null/no-op на API 31). В отличие от
+  правок, запечённых в `base/`, этот фикс живёт в конвейере: идемпотентный
+  патчер `patch_runtime_shader.ps1` вызывается из `build_release.ps1` перед
+  apktool. Деградация безопасна: null-шейдер → `Paint.setShader(null)` легален.
 - `nn`, `v2`, `tj4`, `m3`, `o3` — View/Accessibility/Handwriting API 33-34
   (константы действий, contrast, stylus-жесты).
 - `vk`, `o80`, `dr3`, `w95`, `s80` — Spatializer/Audio API 32-33.

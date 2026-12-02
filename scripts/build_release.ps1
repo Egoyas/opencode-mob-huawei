@@ -11,6 +11,11 @@ $out = Join-Path $root 'out'
 $ks = Join-Path $root 'keys\repack.jks'
 New-Item -ItemType Directory -Force $out | Out-Null
 
+Write-Host '=== 0. патчеры по декоду (идемпотентны)'
+# RuntimeShader/RenderEffect API 33 -> обёртки repack/A31 (крах смены сессии на API 31).
+& (Join-Path $PSScriptRoot 'patch_runtime_shader.ps1')
+if (-not $?) { throw 'patch_runtime_shader не прошёл' }
+
 Write-Host '=== 1. apktool b'
 & $java -jar "$root\tools\apktool.jar" b $dec -o "$out\built.apk" 2>&1 | Select-Object -Last 2
 if ($LASTEXITCODE -ne 0) { throw 'apktool b не удалось' }

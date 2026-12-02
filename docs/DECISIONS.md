@@ -76,9 +76,31 @@ null`; вендорский код после get проверяет резул�
 null — штатная деградация. Реальные AOSP-имена тегов не присваиваем: с обёрткой
 они не важны, а угаданное имя дало бы неверное значение вместо отсутствия.
 
-## 10. Статус (0.8.6)
+## 10. AGSL-шейдеры RuntimeShader: обёртки с деградацией в null
+
+В прошивке Pura 70 класс `android.graphics.RuntimeShader` есть в boot classpath,
+но это заглушка HarmonyOS без API 33 конструкторов и сеттеров — вендорский код
+(Compose-рендер) на смене сессии падает `NoSuchMethodError: No direct method
+<init>(Ljava/lang/String;)V` (стек через `o2.a` ← `fnb.getValue` ← `oe1.A`).
+Заглушка из APK не спасает: boot classpath приоритетнее (см. №3), поэтому
+`dec_base\smali\android\graphics\RuntimeShader.smali` — мёртвый груз, оставлен
+как есть. Решение — патчер `patch_runtime_shader.ps1` (идемпотентный, вызывается
+из `build_release.ps1` перед apktool): 8 фабрик шейдеров (`f3e, lyd, mz2, nh,
+o2, q6c, uda, wo`) `new-instance+init` → `A31.runtimeShader(String)` с гейтом
+`SDK_INT >= 33` и `catch-all → null`; 56 сайтов сеттеров (`hh, lyd, mz2, oe1,
+q32, qb1, w20`) → статические null-guarded обёртки `A31.rsSet*`; RenderEffect/
+RenderNode (`jh4`, единственные сайты) → обёртки `A31.createOffsetEffect`/
+`createBlurEffect`/`setRenderEffect` (null/no-op на API 31). Деградация
+безопасна: null-шейдер → `Paint.setShader(null)` легален; аудит подтвердил,
+что прямых обращений к этим шейдерам через базовый `Shader;->`/`getClass`/
+`instance-of` нет (после фабрик получатели всегда идут в методы RuntimeShader).
+`A31.createRuntimeShaderEffect` существует, но вызывающих в коде нет.
+
+## 11. Статус (0.8.6)
 
 Все гейты сборки — exit 0; исправлены подтверждённые краши: `NoSuchMethodError`
-11-арг. `BoringLayout` (решение №5) и `IllegalArgumentException` камерного
-ключа при открытии QR-сканера (решение №9). Прогон сценариев (старт, чат,
-камера) на Pura 70 — по мере использования.
+11-арг. `BoringLayout` (решение №5), `IllegalArgumentException` камерного
+ключа при открытии QR-сканера (решение №9 — подтверждено на телефоне) и
+`NoSuchMethodError` RuntimeShader на смене сессии (решение №10 — на телефоне
+не проверено). Прогон сценариев (старт, чат, камера, смена сессии) на Pura 70 —
+по мере использования.
