@@ -1,0 +1,490 @@
+{
+ "methods": {
+  "android.media.AudioAttributes$Builder -> setIsContentSpatialized(Z)Landroid/media/AudioAttributes$Builder;": {
+   "helper": "Lrepack/A31;->setIsContentSpatialized(Landroid/media/AudioAttributes$Builder;Z)Landroid/media/AudioAttributes$Builder;",
+   "static": false
+  },
+  "android.media.AudioAttributes$Builder -> setSpatializationBehavior(I)Landroid/media/AudioAttributes$Builder;": {
+   "helper": "Lrepack/A31;->setSpatializationBehavior(Landroid/media/AudioAttributes$Builder;I)Landroid/media/AudioAttributes$Builder;",
+   "static": false
+  },
+  "android.media.AudioManager -> getSpatializer()Landroid/media/Spatializer;": {
+   "helper": "Lrepack/A31;->getSpatializer(Landroid/media/AudioManager;)Landroid/media/Spatializer;",
+   "static": false
+  },
+  "android.media.AudioManager -> getAudioDevicesForAttributes(Landroid/media/AudioAttributes;)Ljava/util/List;": {
+   "helper": "Lrepack/A31;->getAudioDevicesForAttributes(Landroid/media/AudioManager;Landroid/media/AudioAttributes;)Ljava/util/List;",
+   "static": false
+  },
+  "android.media.AudioManager -> getDirectPlaybackSupport(Landroid/media/AudioFormat;Landroid/media/AudioAttributes;)I": {
+   "helper": "Lrepack/A31;->getDirectPlaybackSupport(Landroid/media/AudioFormat;Landroid/media/AudioAttributes;)I",
+   "static": true
+  },
+  "android.media.AudioManager -> getDirectProfilesForAttributes(Landroid/media/AudioAttributes;)Ljava/util/List;": {
+   "helper": "Lrepack/A31;->getDirectProfilesForAttributes(Landroid/media/AudioManager;Landroid/media/AudioAttributes;)Ljava/util/List;",
+   "static": false
+  },
+  "android.content.Intent -> getParcelableArrayListExtra(Ljava/lang/String;Ljava/lang/Class;)Ljava/util/ArrayList;": {
+   "helper": "Lrepack/A31;->getParcelableArrayListExtra(Landroid/content/Intent;Ljava/lang/String;Ljava/lang/Class;)Ljava/util/ArrayList;",
+   "static": false
+  },
+  "android.content.Intent -> getParcelableExtra(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;": {
+   "helper": "Lrepack/A31;->getParcelableExtra(Landroid/content/Intent;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;",
+   "static": false
+  },
+  "android.content.pm.PackageManager -> getPackageInfo(Ljava/lang/String;Landroid/content/pm/PackageManager$PackageInfoFlags;)Landroid/content/pm/PackageInfo;": {
+   "helper": "Lrepack/A31;->getPackageInfo(Landroid/content/pm/PackageManager;Ljava/lang/String;Landroid/content/pm/PackageManager$PackageInfoFlags;)Landroid/content/pm/PackageInfo;",
+   "static": false
+  },
+  "android.content.pm.ShortcutInfo$Builder -> setExcludedFromSurfaces(I)Landroid/content/pm/ShortcutInfo$Builder;": {
+   "helper": "Lrepack/A31;->setExcludedFromSurfaces(Landroid/content/pm/ShortcutInfo$Builder;I)Landroid/content/pm/ShortcutInfo$Builder;",
+   "static": false
+  },
+  "android.graphics.BitmapShader -> setFilterMode(I)V": {
+   "helper": "Lrepack/A31;->setFilterMode(Landroid/graphics/BitmapShader;I)V",
+   "static": false
+  },
+  "android.hardware.camera2.CameraExtensionCharacteristics -> getAvailableCaptureRequestKeys(I)Ljava/util/Set;": {
+   "helper": "Lrepack/A31;->getAvailableCaptureRequestKeys(Landroid/hardware/camera2/CameraExtensionCharacteristics;I)Ljava/util/Set;",
+   "static": false
+  },
+  "android.hardware.camera2.CameraExtensionCharacteristics -> getAvailableCaptureResultKeys(I)Ljava/util/Set;": {
+   "helper": "Lrepack/A31;->getAvailableCaptureResultKeys(Landroid/hardware/camera2/CameraExtensionCharacteristics;I)Ljava/util/Set;",
+   "static": false
+  },
+  "android.hardware.camera2.CameraExtensionCharacteristics -> isCaptureProcessProgressAvailable(I)Z": {
+   "helper": "Lrepack/A31;->isCaptureProcessProgressAvailable(Landroid/hardware/camera2/CameraExtensionCharacteristics;I)Z",
+   "static": false
+  },
+  "android.hardware.camera2.CameraExtensionCharacteristics -> isPostviewAvailable(I)Z": {
+   "helper": "Lrepack/A31;->isPostviewAvailable(Landroid/hardware/camera2/CameraExtensionCharacteristics;I)Z",
+   "static": false
+  },
+  "android.hardware.camera2.params.OutputConfiguration -> setDynamicRangeProfile(J)V": {
+   "helper": "Lrepack/A31;->setDynamicRangeProfile(Landroid/hardware/camera2/params/OutputConfiguration;J)V",
+   "static": false
+  },
+  "android.hardware.camera2.params.OutputConfiguration -> setMirrorMode(I)V": {
+   "helper": "Lrepack/A31;->setMirrorMode(Landroid/hardware/camera2/params/OutputConfiguration;I)V",
+   "static": false
+  },
+  "android.hardware.camera2.params.OutputConfiguration -> setStreamUseCase(J)V": {
+   "helper": "Lrepack/A31;->setStreamUseCase(Landroid/hardware/camera2/params/OutputConfiguration;J)V",
+   "static": false
+  },
+  "android.location.Geocoder -> getFromLocation(DDILandroid/location/Geocoder$GeocodeListener;)V": {
+   "helper": "Lrepack/A31;->getFromLocation(Landroid/location/Geocoder;DDILandroid/location/Geocoder$GeocodeListener;)V",
+   "static": false
+  },
+  "android.media.EncoderProfiles$VideoProfile -> getBitDepth()I": {
+   "helper": "Lrepack/A31;->getBitDepth(Landroid/media/EncoderProfiles$VideoProfile;)I",
+   "static": false
+  },
+  "android.media.EncoderProfiles$VideoProfile -> getChromaSubsampling()I": {
+   "helper": "Lrepack/A31;->getChromaSubsampling(Landroid/media/EncoderProfiles$VideoProfile;)I",
+   "static": false
+  },
+  "android.media.EncoderProfiles$VideoProfile -> getHdrFormat()I": {
+   "helper": "Lrepack/A31;->getHdrFormat(Landroid/media/EncoderProfiles$VideoProfile;)I",
+   "static": false
+  },
+  "android.os.Bundle -> getParcelable(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;": {
+   "helper": "Lrepack/A31;->getParcelable(Landroid/os/Bundle;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;",
+   "static": false
+  },
+  "android.os.PowerManager -> isDeviceLightIdleMode()Z": {
+   "helper": "Lrepack/A31;->isDeviceLightIdleMode(Landroid/os/PowerManager;)Z",
+   "static": false
+  },
+  "android.os.PowerManager -> isLowPowerStandbyEnabled()Z": {
+   "helper": "Lrepack/A31;->isLowPowerStandbyEnabled(Landroid/os/PowerManager;)Z",
+   "static": false
+  },
+  "android.os.Vibrator -> vibrate(Landroid/os/VibrationEffect;Landroid/os/VibrationAttributes;)V": {
+   "helper": "Lrepack/A31;->vibrate(Landroid/os/Vibrator;Landroid/os/VibrationEffect;Landroid/os/VibrationAttributes;)V",
+   "static": false
+  },
+  "android.speech.SpeechRecognizer -> checkRecognitionSupport(Landroid/content/Intent;Ljava/util/concurrent/Executor;Landroid/speech/RecognitionSupportCallback;)V": {
+   "helper": "Lrepack/A31;->checkRecognitionSupport(Landroid/speech/SpeechRecognizer;Landroid/content/Intent;Ljava/util/concurrent/Executor;Landroid/speech/RecognitionSupportCallback;)V",
+   "static": false
+  },
+  "android.text.BoringLayout -> isBoring(Ljava/lang/CharSequence;Landroid/text/TextPaint;Landroid/text/TextDirectionHeuristic;ZLandroid/text/BoringLayout$Metrics;)Landroid/text/BoringLayout$Metrics;": {
+   "helper": "Lrepack/A31;->isBoring(Ljava/lang/CharSequence;Landroid/text/TextPaint;Landroid/text/TextDirectionHeuristic;ZLandroid/text/BoringLayout$Metrics;)Landroid/text/BoringLayout$Metrics;",
+   "static": true
+  },
+  "android.text.BoringLayout -> isFallbackLineSpacingEnabled()Z": {
+   "helper": "Lrepack/A31;->isFallbackLineSpacingEnabled(Landroid/text/BoringLayout;)Z",
+   "static": false
+  },
+  "android.text.Layout -> isFallbackLineSpacingEnabled()Z": {
+   "helper": "Lrepack/A31;->isFallbackLineSpacingEnabled(Landroid/text/Layout;)Z",
+   "static": false
+  },
+  "android.text.Layout -> getRangeForRect(Landroid/graphics/RectF;Landroid/text/SegmentFinder;Landroid/text/Layout$TextInclusionStrategy;)[I": {
+   "helper": "Lrepack/A31;->getRangeForRect(Landroid/text/Layout;Landroid/graphics/RectF;Landroid/text/SegmentFinder;Landroid/text/Layout$TextInclusionStrategy;)[I",
+   "static": false
+  },
+  "android.text.StaticLayout$Builder -> setLineBreakConfig(Landroid/graphics/text/LineBreakConfig;)Landroid/text/StaticLayout$Builder;": {
+   "helper": "Lrepack/A31;->setLineBreakConfig(Landroid/text/StaticLayout$Builder;Landroid/graphics/text/LineBreakConfig;)Landroid/text/StaticLayout$Builder;",
+   "static": false
+  },
+  "android.text.StaticLayout$Builder -> setUseBoundsForWidth(Z)Landroid/text/StaticLayout$Builder;": {
+   "helper": "Lrepack/A31;->setUseBoundsForWidth(Landroid/text/StaticLayout$Builder;Z)Landroid/text/StaticLayout$Builder;",
+   "static": false
+  },
+  "android.view.Choreographer -> postVsyncCallback(Landroid/view/Choreographer$VsyncCallback;)V": {
+   "helper": "Lrepack/A31;->postVsyncCallback(Landroid/view/Choreographer;Landroid/view/Choreographer$VsyncCallback;)V",
+   "static": false
+  },
+  "android.view.Choreographer -> removeVsyncCallback(Landroid/view/Choreographer$VsyncCallback;)V": {
+   "helper": "Lrepack/A31;->removeVsyncCallback(Landroid/view/Choreographer;Landroid/view/Choreographer$VsyncCallback;)V",
+   "static": false
+  },
+  "android.view.accessibility.AccessibilityNodeInfo -> getUniqueId()Ljava/lang/String;": {
+   "helper": "Lrepack/A31;->getUniqueId(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/String;",
+   "static": false
+  },
+  "android.view.accessibility.AccessibilityNodeInfo -> isTextSelectable()Z": {
+   "helper": "Lrepack/A31;->isTextSelectable(Landroid/view/accessibility/AccessibilityNodeInfo;)Z",
+   "static": false
+  },
+  "android.view.accessibility.AccessibilityNodeInfo -> getBoundsInWindow(Landroid/graphics/Rect;)V": {
+   "helper": "Lrepack/A31;->getBoundsInWindow(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/graphics/Rect;)V",
+   "static": false
+  },
+  "android.view.accessibility.AccessibilityNodeInfo -> getContainerTitle()Ljava/lang/CharSequence;": {
+   "helper": "Lrepack/A31;->getContainerTitle(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/CharSequence;",
+   "static": false
+  },
+  "android.view.accessibility.AccessibilityNodeInfo -> isAccessibilityDataSensitive()Z": {
+   "helper": "Lrepack/A31;->isAccessibilityDataSensitive(Landroid/view/accessibility/AccessibilityNodeInfo;)Z",
+   "static": false
+  },
+  "android.view.accessibility.AccessibilityNodeInfo -> setAccessibilityDataSensitive(Z)V": {
+   "helper": "Lrepack/A31;->setAccessibilityDataSensitive(Landroid/view/accessibility/AccessibilityNodeInfo;Z)V",
+   "static": false
+  },
+  "android.view.accessibility.AccessibilityNodeInfo -> getChecked()I": {
+   "helper": "Lrepack/A31;->getChecked(Landroid/view/accessibility/AccessibilityNodeInfo;)I",
+   "static": false
+  },
+  "android.view.accessibility.AccessibilityNodeInfo -> getExpandedState()I": {
+   "helper": "Lrepack/A31;->getExpandedState(Landroid/view/accessibility/AccessibilityNodeInfo;)I",
+   "static": false
+  },
+  "android.view.accessibility.AccessibilityNodeInfo -> getSupplementalDescription()Ljava/lang/CharSequence;": {
+   "helper": "Lrepack/A31;->getSupplementalDescription(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/CharSequence;",
+   "static": false
+  },
+  "android.view.accessibility.AccessibilityNodeInfo -> isFieldRequired()Z": {
+   "helper": "Lrepack/A31;->isFieldRequired(Landroid/view/accessibility/AccessibilityNodeInfo;)Z",
+   "static": false
+  },
+  "android.view.accessibility.AccessibilityNodeInfo -> setExtraRenderingInfo(Landroid/view/accessibility/AccessibilityNodeInfo$ExtraRenderingInfo;)V": {
+   "helper": "Lrepack/A31;->setExtraRenderingInfo(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo$ExtraRenderingInfo;)V",
+   "static": false
+  },
+  "android.view.inputmethod.CursorAnchorInfo$Builder -> setEditorBoundsInfo(Landroid/view/inputmethod/EditorBoundsInfo;)Landroid/view/inputmethod/CursorAnchorInfo$Builder;": {
+   "helper": "Lrepack/A31;->setEditorBoundsInfo(Landroid/view/inputmethod/CursorAnchorInfo$Builder;Landroid/view/inputmethod/EditorBoundsInfo;)Landroid/view/inputmethod/CursorAnchorInfo$Builder;",
+   "static": false
+  },
+  "android.view.inputmethod.CursorAnchorInfo$Builder -> addVisibleLineBounds(FFFF)Landroid/view/inputmethod/CursorAnchorInfo$Builder;": {
+   "helper": "Lrepack/A31;->addVisibleLineBounds(Landroid/view/inputmethod/CursorAnchorInfo$Builder;FFFF)Landroid/view/inputmethod/CursorAnchorInfo$Builder;",
+   "static": false
+  },
+  "android.view.inputmethod.InputMethodManager -> startStylusHandwriting(Landroid/view/View;)V": {
+   "helper": "Lrepack/A31;->startStylusHandwriting(Landroid/view/inputmethod/InputMethodManager;Landroid/view/View;)V",
+   "static": false
+  },
+  "java.io.InputStream -> readNBytes(I)[B": {
+   "helper": "Lrepack/A31;->readNBytes(Ljava/io/InputStream;I)[B",
+   "static": false
+  },
+  "java.io.InputStream -> transferTo(Ljava/io/OutputStream;)J": {
+   "helper": "Lrepack/A31;->transferTo(Ljava/io/InputStream;Ljava/io/OutputStream;)J",
+   "static": false
+  },
+  "java.lang.String -> isBlank()Z": {
+   "helper": "Lrepack/A31;->isBlank(Ljava/lang/String;)Z",
+   "static": false
+  },
+  "java.net.URLDecoder -> decode(Ljava/lang/String;Ljava/nio/charset/Charset;)Ljava/lang/String;": {
+   "helper": "Lrepack/A31;->decode(Ljava/lang/String;Ljava/nio/charset/Charset;)Ljava/lang/String;",
+   "static": true
+  },
+  "java.net.URLEncoder -> encode(Ljava/lang/String;Ljava/nio/charset/Charset;)Ljava/lang/String;": {
+   "helper": "Lrepack/A31;->encode(Ljava/lang/String;Ljava/nio/charset/Charset;)Ljava/lang/String;",
+   "static": true
+  },
+  "android.app.Activity -> getLaunchedFromPackage()Ljava/lang/String;": {
+   "helper": "Lrepack/A31;->getLaunchedFromPackage(Landroid/app/Activity;)Ljava/lang/String;",
+   "static": false
+  },
+  "android.app.Activity -> getLaunchedFromUid()I": {
+   "helper": "Lrepack/A31;->getLaunchedFromUid(Landroid/app/Activity;)I",
+   "static": false
+  },
+  "android.app.ActivityOptions -> setPendingIntentBackgroundActivityStartMode(I)Landroid/app/ActivityOptions;": {
+   "helper": "Lrepack/A31;->setPendingIntentBackgroundActivityStartMode(Landroid/app/ActivityOptions;I)Landroid/app/ActivityOptions;",
+   "static": false
+  },
+  "android.app.ActivityOptions -> setShareIdentityEnabled(Z)Landroid/app/ActivityOptions;": {
+   "helper": "Lrepack/A31;->setShareIdentityEnabled(Landroid/app/ActivityOptions;Z)Landroid/app/ActivityOptions;",
+   "static": false
+  },
+  "android.app.ActivityOptions -> setAllowPassThroughOnTouchOutside(Z)V": {
+   "helper": "Lrepack/A31;->setAllowPassThroughOnTouchOutside(Landroid/app/ActivityOptions;Z)V",
+   "static": false
+  },
+  "android.app.PendingIntent -> send(Landroid/os/Bundle;)V": {
+   "helper": "Lrepack/A31;->send(Landroid/app/PendingIntent;Landroid/os/Bundle;)V",
+   "static": false
+  },
+  "android.app.UiModeManager -> addContrastChangeListener(Ljava/util/concurrent/Executor;Landroid/app/UiModeManager$ContrastChangeListener;)V": {
+   "helper": "Lrepack/A31;->addContrastChangeListener(Landroid/app/UiModeManager;Ljava/util/concurrent/Executor;Landroid/app/UiModeManager$ContrastChangeListener;)V",
+   "static": false
+  },
+  "android.app.UiModeManager -> getContrast()F": {
+   "helper": "Lrepack/A31;->getContrast(Landroid/app/UiModeManager;)F",
+   "static": false
+  },
+  "android.app.UiModeManager -> removeContrastChangeListener(Landroid/app/UiModeManager$ContrastChangeListener;)V": {
+   "helper": "Lrepack/A31;->removeContrastChangeListener(Landroid/app/UiModeManager;Landroid/app/UiModeManager$ContrastChangeListener;)V",
+   "static": false
+  },
+  "android.app.job.JobScheduler -> forNamespace(Ljava/lang/String;)Landroid/app/job/JobScheduler;": {
+   "helper": "Lrepack/A31;->forNamespace(Landroid/app/job/JobScheduler;Ljava/lang/String;)Landroid/app/job/JobScheduler;",
+   "static": false
+  },
+  "android.content.Context -> createDeviceContext(I)Landroid/content/Context;": {
+   "helper": "Lrepack/A31;->createDeviceContext(Landroid/content/Context;I)Landroid/content/Context;",
+   "static": false
+  },
+  "android.content.Context -> getDeviceId()I": {
+   "helper": "Lrepack/A31;->getDeviceId(Landroid/content/Context;)I",
+   "static": false
+  },
+  "android.content.Context -> registerDeviceIdChangeListener(Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V": {
+   "helper": "Lrepack/A31;->registerDeviceIdChangeListener(Landroid/content/Context;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+   "static": false
+  },
+  "android.content.Context -> sendBroadcast(Landroid/content/Intent;Ljava/lang/String;Landroid/os/Bundle;)V": {
+   "helper": "Lrepack/A31;->sendBroadcast(Landroid/content/Context;Landroid/content/Intent;Ljava/lang/String;Landroid/os/Bundle;)V",
+   "static": false
+  },
+  "android.content.Context -> unregisterDeviceIdChangeListener(Ljava/util/function/IntConsumer;)V": {
+   "helper": "Lrepack/A31;->unregisterDeviceIdChangeListener(Landroid/content/Context;Ljava/util/function/IntConsumer;)V",
+   "static": false
+  },
+  "android.graphics.Bitmap -> hasGainmap()Z": {
+   "helper": "Lrepack/A31;->hasGainmap(Landroid/graphics/Bitmap;)Z",
+   "static": false
+  },
+  "android.hardware.camera2.params.ExtensionSessionConfiguration -> setPostviewOutputConfiguration(Landroid/hardware/camera2/params/OutputConfiguration;)V": {
+   "helper": "Lrepack/A31;->setPostviewOutputConfiguration(Landroid/hardware/camera2/params/ExtensionSessionConfiguration;Landroid/hardware/camera2/params/OutputConfiguration;)V",
+   "static": false
+  },
+  "android.media.AudioTrack$Builder -> setContext(Landroid/content/Context;)Landroid/media/AudioTrack$Builder;": {
+   "helper": "Lrepack/A31;->setContext(Landroid/media/AudioTrack$Builder;Landroid/content/Context;)Landroid/media/AudioTrack$Builder;",
+   "static": false
+  },
+  "android.service.quicksettings.TileService -> startActivityAndCollapse(Landroid/app/PendingIntent;)V": {
+   "helper": "Lrepack/A31;->startActivityAndCollapse(Landroid/service/quicksettings/TileService;Landroid/app/PendingIntent;)V",
+   "static": false
+  },
+  "android.view.MotionEvent -> obtain(JJII[Landroid/view/MotionEvent$PointerProperties;[Landroid/view/MotionEvent$PointerCoords;IIFFIIIIII)Landroid/view/MotionEvent;": {
+   "helper": "Lrepack/A31;->obtain(JJII[Landroid/view/MotionEvent$PointerProperties;[Landroid/view/MotionEvent$PointerCoords;IIFFIIIIII)Landroid/view/MotionEvent;",
+   "static": true
+  },
+  "android.view.ViewConfiguration -> getScaledHandwritingGestureLineMargin()I": {
+   "helper": "Lrepack/A31;->getScaledHandwritingGestureLineMargin(Landroid/view/ViewConfiguration;)I",
+   "static": false
+  },
+  "android.view.ViewConfiguration -> getScaledHandwritingSlop()I": {
+   "helper": "Lrepack/A31;->getScaledHandwritingSlop(Landroid/view/ViewConfiguration;)I",
+   "static": false
+  },
+  "android.view.WindowInsets$Type -> systemOverlays()I": {
+   "helper": "Lrepack/A31;->systemOverlays()I",
+   "static": true
+  },
+  "android.view.WindowMetrics -> getDensity()F": {
+   "helper": "Lrepack/A31;->getDensity(Landroid/view/WindowMetrics;)F",
+   "static": false
+  },
+  "android.view.accessibility.AccessibilityEvent -> setAccessibilityDataSensitive(Z)V": {
+   "helper": "Lrepack/A31;->setAccessibilityDataSensitive(Landroid/view/accessibility/AccessibilityEvent;Z)V",
+   "static": false
+  },
+  "android.view.accessibility.AccessibilityEvent -> getTextChangeTypes()I": {
+   "helper": "Lrepack/A31;->getTextChangeTypes(Landroid/view/accessibility/AccessibilityEvent;)I",
+   "static": false
+  },
+  "android.view.accessibility.AccessibilityEvent -> setTextChangeTypes(I)V": {
+   "helper": "Lrepack/A31;->setTextChangeTypes(Landroid/view/accessibility/AccessibilityEvent;I)V",
+   "static": false
+  },
+  "android.view.accessibility.AccessibilityManager -> isRequestFromAccessibilityTool()Z": {
+   "helper": "Lrepack/A31;->isRequestFromAccessibilityTool(Landroid/view/accessibility/AccessibilityManager;)Z",
+   "static": false
+  },
+  "android.view.inputmethod.EditorInfo -> setSupportedHandwritingGesturePreviews(Ljava/util/Set;)V": {
+   "helper": "Lrepack/A31;->setSupportedHandwritingGesturePreviews(Landroid/view/inputmethod/EditorInfo;Ljava/util/Set;)V",
+   "static": false
+  },
+  "android.view.inputmethod.EditorInfo -> setSupportedHandwritingGestures(Ljava/util/List;)V": {
+   "helper": "Lrepack/A31;->setSupportedHandwritingGestures(Landroid/view/inputmethod/EditorInfo;Ljava/util/List;)V",
+   "static": false
+  },
+  "android.view.inputmethod.EditorInfo -> setStylusHandwritingEnabled(Z)V": {
+   "helper": "Lrepack/A31;->setStylusHandwritingEnabled(Landroid/view/inputmethod/EditorInfo;Z)V",
+   "static": false
+  },
+  "android.view.inputmethod.InputConnection -> performHandwritingGesture(Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V": {
+   "helper": "Lrepack/A31;->performHandwritingGesture(Landroid/view/inputmethod/InputConnection;Landroid/view/inputmethod/HandwritingGesture;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+   "static": false
+  },
+  "android.view.inputmethod.InputConnection -> previewHandwritingGesture(Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z": {
+   "helper": "Lrepack/A31;->previewHandwritingGesture(Landroid/view/inputmethod/InputConnection;Landroid/view/inputmethod/PreviewableHandwritingGesture;Landroid/os/CancellationSignal;)Z",
+   "static": false
+  },
+  "android.app.job.JobInfo$Builder -> setTraceTag(Ljava/lang/String;)Landroid/app/job/JobInfo$Builder;": {
+   "helper": "Lrepack/A31;->setTraceTag(Landroid/app/job/JobInfo$Builder;Ljava/lang/String;)Landroid/app/job/JobInfo$Builder;",
+   "static": false
+  },
+  "android.hardware.camera2.CameraCharacteristics -> getAvailableSessionCharacteristicsKeys()Ljava/util/List;": {
+   "helper": "Lrepack/A31;->getAvailableSessionCharacteristicsKeys(Landroid/hardware/camera2/CameraCharacteristics;)Ljava/util/List;",
+   "static": false
+  },
+  "android.hardware.camera2.CameraManager -> getCameraDeviceSetup(Ljava/lang/String;)Landroid/hardware/camera2/CameraDevice$CameraDeviceSetup;": {
+   "helper": "Lrepack/A31;->getCameraDeviceSetup(Landroid/hardware/camera2/CameraManager;Ljava/lang/String;)Landroid/hardware/camera2/CameraDevice$CameraDeviceSetup;",
+   "static": false
+  },
+  "android.hardware.camera2.CameraManager -> isCameraDeviceSetupSupported(Ljava/lang/String;)Z": {
+   "helper": "Lrepack/A31;->isCameraDeviceSetupSupported(Landroid/hardware/camera2/CameraManager;Ljava/lang/String;)Z",
+   "static": false
+  },
+  "android.media.MediaCodec -> detachOutputSurface()V": {
+   "helper": "Lrepack/A31;->detachOutputSurface(Landroid/media/MediaCodec;)V",
+   "static": false
+  },
+  "android.view.View -> setContentSensitivity(I)V": {
+   "helper": "Lrepack/A31;->setContentSensitivity(Landroid/view/View;I)V",
+   "static": false
+  },
+  "android.view.View -> setRequestedFrameRate(F)V": {
+   "helper": "Lrepack/A31;->setRequestedFrameRate(Landroid/view/View;F)V",
+   "static": false
+  },
+  "android.view.WindowInsets -> getBoundingRects(I)Ljava/util/List;": {
+   "helper": "Lrepack/A31;->getBoundingRects(Landroid/view/WindowInsets;I)Ljava/util/List;",
+   "static": false
+  },
+  "android.view.WindowInsets -> getBoundingRectsIgnoringVisibility(I)Ljava/util/List;": {
+   "helper": "Lrepack/A31;->getBoundingRectsIgnoringVisibility(Landroid/view/WindowInsets;I)Ljava/util/List;",
+   "static": false
+  },
+  "android.app.Notification$Builder -> setShortCriticalText(Ljava/lang/String;)Landroid/app/Notification$Builder;": {
+   "helper": "Lrepack/A31;->setShortCriticalText(Landroid/app/Notification$Builder;Ljava/lang/String;)Landroid/app/Notification$Builder;",
+   "static": false
+  },
+  "android.media.AudioDeviceInfo -> getSpeakerLayoutChannelMask()I": {
+   "helper": "Lrepack/A31;->getSpeakerLayoutChannelMask(Landroid/media/AudioDeviceInfo;)I",
+   "static": false
+  },
+  "java.lang.Thread -> threadId()J": {
+   "helper": "Lrepack/A31;->threadId(Ljava/lang/Thread;)J",
+   "static": false
+  },
+  "android.view.ViewTreeObserver -> dispatchOnScrollChanged()V": {
+   "helper": "Lrepack/A31;->dispatchOnScrollChanged(Landroid/view/ViewTreeObserver;)V",
+   "static": false
+  },
+  "android.app.Notification$Action$Builder -> setEmphasisHint(I)Landroid/app/Notification$Action$Builder;": {
+   "helper": "Lrepack/A31;->setEmphasisHint(Landroid/app/Notification$Action$Builder;I)Landroid/app/Notification$Action$Builder;",
+   "static": false
+  },
+  "android.app.Notification$Action$Builder -> setStyleHint(I)Landroid/app/Notification$Action$Builder;": {
+   "helper": "Lrepack/A31;->setStyleHint(Landroid/app/Notification$Action$Builder;I)Landroid/app/Notification$Action$Builder;",
+   "static": false
+  },
+  "android.net.ssl.SSLSockets -> setEchConfigList(Ljavax/net/ssl/SSLSocket;Landroid/net/ssl/EchConfigList;)V": {
+   "helper": "Lrepack/A31;->setEchConfigList(Ljavax/net/ssl/SSLSocket;Landroid/net/ssl/EchConfigList;)V",
+   "static": true
+  },
+  "android.speech.SpeechRecognizer -> triggerModelDownload(Landroid/content/Intent;)V": {
+   "helper": "Lrepack/A31;->triggerModelDownload(Landroid/speech/SpeechRecognizer;Landroid/content/Intent;)V",
+   "static": false
+  },
+  "android.speech.SpeechRecognizer -> triggerModelDownload(Landroid/content/Intent;Ljava/util/concurrent/Executor;Landroid/speech/ModelDownloadListener;)V": {
+   "helper": "Lrepack/A31;->triggerModelDownload(Landroid/speech/SpeechRecognizer;Landroid/content/Intent;Ljava/util/concurrent/Executor;Landroid/speech/ModelDownloadListener;)V",
+   "static": false
+  }
+ },
+ "fields": {
+  "android.hardware.camera2.CameraCharacteristics -> INFO_DEVICE_STATE_SENSOR_ORIENTATION_MAP": {
+   "helper": "Lrepack/A31;->f_INFO_DEVICE_STATE_SENSOR_ORIENTATION_MAP()Landroid/hardware/camera2/CameraCharacteristics$Key;"
+  },
+  "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction -> ACTION_DRAG_CANCEL": {
+   "helper": "Lrepack/A31;->f_ACTION_DRAG_CANCEL()Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;"
+  },
+  "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction -> ACTION_DRAG_DROP": {
+   "helper": "Lrepack/A31;->f_ACTION_DRAG_DROP()Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;"
+  },
+  "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction -> ACTION_DRAG_START": {
+   "helper": "Lrepack/A31;->f_ACTION_DRAG_START()Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;"
+  },
+  "android.hardware.camera2.CameraCharacteristics -> REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES": {
+   "helper": "Lrepack/A31;->f_REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES()Landroid/hardware/camera2/CameraCharacteristics$Key;"
+  },
+  "android.hardware.camera2.CameraCharacteristics -> REQUEST_RECOMMENDED_TEN_BIT_DYNAMIC_RANGE_PROFILE": {
+   "helper": "Lrepack/A31;->f_REQUEST_RECOMMENDED_TEN_BIT_DYNAMIC_RANGE_PROFILE()Landroid/hardware/camera2/CameraCharacteristics$Key;"
+  },
+  "android.hardware.camera2.CameraCharacteristics -> SCALER_AVAILABLE_STREAM_USE_CASES": {
+   "helper": "Lrepack/A31;->f_SCALER_AVAILABLE_STREAM_USE_CASES()Landroid/hardware/camera2/CameraCharacteristics$Key;"
+  },
+  "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction -> ACTION_SHOW_TEXT_SUGGESTIONS": {
+   "helper": "Lrepack/A31;->f_ACTION_SHOW_TEXT_SUGGESTIONS()Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;"
+  },
+  "android.graphics.ColorSpace$Named -> BT2020_HLG": {
+   "helper": "Lrepack/A31;->f_BT2020_HLG()Landroid/graphics/ColorSpace$Named;"
+  },
+  "android.graphics.ColorSpace$Named -> BT2020_PQ": {
+   "helper": "Lrepack/A31;->f_BT2020_PQ()Landroid/graphics/ColorSpace$Named;"
+  },
+  "android.hardware.camera2.CameraCharacteristics -> CONTROL_AVAILABLE_SETTINGS_OVERRIDES": {
+   "helper": "Lrepack/A31;->f_CONTROL_AVAILABLE_SETTINGS_OVERRIDES()Landroid/hardware/camera2/CameraCharacteristics$Key;"
+  },
+  "android.hardware.camera2.CaptureRequest -> CONTROL_SETTINGS_OVERRIDE": {
+   "helper": "Lrepack/A31;->f_CONTROL_SETTINGS_OVERRIDE()Landroid/hardware/camera2/CaptureRequest$Key;"
+  },
+  "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction -> ACTION_SCROLL_IN_DIRECTION": {
+   "helper": "Lrepack/A31;->f_ACTION_SCROLL_IN_DIRECTION()Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;"
+  },
+  "android.hardware.camera2.CameraCharacteristics -> FLASH_TORCH_STRENGTH_DEFAULT_LEVEL": {
+   "helper": "Lrepack/A31;->f_FLASH_TORCH_STRENGTH_DEFAULT_LEVEL()Landroid/hardware/camera2/CameraCharacteristics$Key;"
+  },
+  "android.hardware.camera2.CameraCharacteristics -> FLASH_TORCH_STRENGTH_MAX_LEVEL": {
+   "helper": "Lrepack/A31;->f_FLASH_TORCH_STRENGTH_MAX_LEVEL()Landroid/hardware/camera2/CameraCharacteristics$Key;"
+  },
+  "android.hardware.camera2.CameraCharacteristics -> INFO_SESSION_CONFIGURATION_QUERY_VERSION": {
+   "helper": "Lrepack/A31;->f_INFO_SESSION_CONFIGURATION_QUERY_VERSION()Landroid/hardware/camera2/CameraCharacteristics$Key;"
+  },
+  "android.hardware.camera2.CaptureRequest -> FLASH_STRENGTH_LEVEL": {
+   "helper": "Lrepack/A31;->f_FLASH_STRENGTH_LEVEL()Landroid/hardware/camera2/CaptureRequest$Key;"
+  },
+  "android.hardware.camera2.CaptureResult -> CONTROL_LOW_LIGHT_BOOST_STATE": {
+   "helper": "Lrepack/A31;->f_CONTROL_LOW_LIGHT_BOOST_STATE()Landroid/hardware/camera2/CaptureResult$Key;"
+  },
+  "android.graphics.ColorSpace$Named -> OK_LAB": {
+   "helper": "Lrepack/A31;->f_OK_LAB()Landroid/graphics/ColorSpace$Named;"
+  },
+  "android.view.accessibility.AccessibilityNodeInfo$AccessibilityAction -> ACTION_SET_EXTENDED_SELECTION": {
+   "helper": "Lrepack/A31;->f_ACTION_SET_EXTENDED_SELECTION()Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;"
+  }
+ },
+ "special": {
+  "getSystemServiceClass": "Lrepack/A31;->getSystemServiceClass(Landroid/content/Context;Ljava/lang/Class;)Ljava/lang/Object;",
+  "SDK_INT_FULL": "sget Landroid/os/Build$VERSION;->SDK_INT:I"
+ }
+}
