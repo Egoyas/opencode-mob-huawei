@@ -1,0 +1,2 @@
+49c31bcc0b537dffe44d2ca67fd554c1e2ded3f5f80effe51426da4ab561dc39 *vendor/0.8.6/opencode-0.8.6.xapk
+3b167ffe001f0421a0966323bfbfa6dedd77a6bdfea35fe4e6fb20755d76ee54 *vendor/0.7.0/opencode-0.7.0.xapk

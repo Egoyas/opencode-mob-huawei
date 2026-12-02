@@ -1,0 +1,11 @@
+# артефакты сборки — восстанавливаются конвейером
+out/
+tools/
+*.apk
+*.apk.id_sig
+*.apk.idsig
+
+# временное
+*.bak
+__pycache__/
+.DS_Store
