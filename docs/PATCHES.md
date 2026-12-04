@@ -193,3 +193,14 @@ android/window/BackEvent, OnBackAnimationCallback, OnBackInvokedCallback,
 `android/support/v4/**Parcelizer` — не заглушки прошивки: это обязательные
 классы из удалённой R8 library-зависимости, восстановлены как пустые, чтобы
 прошли ссылки `AndroidManifest`/форм.
+
+## Диагностика скрытого контента карточки вопроса (Pura 70) — патчей нет
+
+Сессия по проблеме «контент карточки вопроса не рисуется» свелась к
+диагностике и откату: все программные варианты «встряхивания» отрисовки
+направления A (`invalidate`, `requestLayout`, форс alpha/GPU/software,
+инсетс-пульс через `WindowInsetsController`/`setSystemUiVisibility`) не лечат,
+добавленные для них diag-модули (`repack/PulseR`, хуки в `A31.armReRecord`,
+`forceSoft`/`scheduleSoftLayer`/`digA`) удалены из декода. Итоговый здоровый
+сборка — опубликованная в git (HEAD), см. `DECISIONS.md` №12. Значимых правок
+`base/` сессия не оставила.
