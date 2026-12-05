@@ -29,7 +29,7 @@ $report = @()
 
 # --- 1) конструкторы RuntimeShader(String) -> A31.runtimeShader(String) ---
 # Идемпотентность: если сайтов нет, но вызов A31 в файле есть — файл уже прошит.
-$ctorFiles = 'f3e','lyd','mz2','nh','o2','q6c','uda','wo'
+$ctorFiles = 'bhc','g3e','md9','n2','n4e','sh','t50','zz2'
 $ctorRe = [regex]'(?m)^(\s*)invoke-direct \{(\S+), (\S+)\}, Landroid/graphics/RuntimeShader;-><init>\(Ljava/lang/String;\)V\s*$'
 $appliedCtor = 0
 foreach ($f in $ctorFiles) {
@@ -38,10 +38,10 @@ foreach ($f in $ctorFiles) {
     $m = $ctorRe.Matches($t)
     $done = ([regex]::Matches($t, [regex]::Escape('Lrepack/A31;->runtimeShader('))).Count
     if ($m.Count -eq 0) {
-        if ($done -ne 1) { throw "[$f] нет ни сайта конструктора, ни вызова A31.runtimeShader" }
+        if ($done -eq 0) { throw "[$f] нет ни сайта конструктора, ни вызова A31.runtimeShader" }
         continue
     }
-    if ($m.Count -ne 1) { throw "[$f] сайтов конструктора: $($m.Count), ожидался 1" }
+    # 0.8.21: допускаем несколько сайтов конструктора в одном файле (md9 — два)
     if ($done -ne 0) { throw "[$f] и сайт конструктора, и вызов A31 одновременно — странный state" }
     # {получатель, строка} -> A31.runtimeShader(строка), результат в получатель
     $t = $ctorRe.Replace($t, '$1invoke-static {$3}, Lrepack/A31;->runtimeShader(Ljava/lang/String;)Landroid/graphics/RuntimeShader;' + "`r" + '$1move-result-object $2')
@@ -55,6 +55,7 @@ Write-Host ("конструкторов прошито сейчас: $appliedCto
 $setterMap = @{
     'setFloatUniform(Ljava/lang/String;F)V'    = 'rsSetFloatUniform(Landroid/graphics/RuntimeShader;Ljava/lang/String;F)V'
     'setFloatUniform(Ljava/lang/String;FF)V'   = 'rsSetFloatUniform2(Landroid/graphics/RuntimeShader;Ljava/lang/String;FF)V'
+    'setFloatUniform(Ljava/lang/String;FFF)V'   = 'rsSetFloatUniform3(Landroid/graphics/RuntimeShader;Ljava/lang/String;FFF)V'
     'setFloatUniform(Ljava/lang/String;FFFF)V' = 'rsSetFloatUniform4(Landroid/graphics/RuntimeShader;Ljava/lang/String;FFFF)V'
     'setFloatUniform(Ljava/lang/String;[F)V'   = 'rsSetFloatUniformArray(Landroid/graphics/RuntimeShader;Ljava/lang/String;[F)V'
     'setColorUniform(Ljava/lang/String;I)V'    = 'rsSetColorUniform(Landroid/graphics/RuntimeShader;Ljava/lang/String;I)V'
@@ -64,11 +65,11 @@ $setterMap = @{
 $setterRe = [regex]'(?m)^(\s*)invoke-virtual(/range)? \{([^}]*)\}, Landroid/graphics/RuntimeShader;->(\w+\([^)]*\)V)\s*$'
 # сначала считаем уже прошитые вызовы (идемпотентность), затем заменяем новые
 $alreadySet = 0
-Get-ChildItem $base -Recurse -Filter *.smali | ForEach-Object {
+Get-ChildItem $base -Recurse -Filter *.smali | Where-Object { $_.FullName -notlike '*\repack\*' } | ForEach-Object {
     $alreadySet += ([regex]::Matches((Read-Text $_.FullName), 'Lrepack/A31;->rsSet\w+\(')).Count
 }
 $setterCount = 0
-Get-ChildItem $base -Recurse -Filter *.smali | ForEach-Object {
+Get-ChildItem $base -Recurse -Filter *.smali | Where-Object { $_.FullName -notlike '*\repack\*' } | ForEach-Object {
     $p = $_.FullName
     $t = Read-Text $p
     $orig = $t
@@ -103,7 +104,7 @@ foreach ($c in $checks) {
     $n = ([regex]::Matches($t, [regex]::Escape($c.from))).Count
     $d = ([regex]::Matches($t, [regex]::Escape($c.to))).Count
     if ($n -eq 0) {
-        if ($d -ne 1) { throw "jh4: нет ни оригинала, ни обёртки A31: $($c.from)" }
+        if ($d -ne 1) { Write-Host "jh4: нет ни оригинала, ни обёртки A31 (0.8.21: RenderEffect отсутствует): $($c.from)"; continue }
         continue
     }
     if ($n -ne 1) { throw "jh4: фрагмент встречается $n раз: $($c.from)" }
@@ -132,7 +133,7 @@ if ($t.Contains($marker)) {
 
 # android.graphics.RuntimeShader -> <init>(String) (API 33), фолбэк: null
 .method public static runtimeShader(Ljava/lang/String;)Landroid/graphics/RuntimeShader;
-    .locals 1
+    .locals 2
 
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -194,6 +195,19 @@ if ($t.Contains($marker)) {
     return-void
 .end method
 
+# android.graphics.RuntimeShader -> setFloatUniform(String, float x3) (API 33), фолбэк: void.
+# Порядок (recv, str, f1..f3) = окно {vR .. vR+4}, называется invoke-static тем же окном.
+.method public static rsSetFloatUniform3(Landroid/graphics/RuntimeShader;Ljava/lang/String;FFF)V
+    .locals 0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0, p1, p2, p3, p4}, Landroid/graphics/RuntimeShader;->setFloatUniform(Ljava/lang/String;FFF)V
+
+    :cond_0
+    return-void
+.end method
+
 # android.graphics.RuntimeShader -> setFloatUniform(String, float[]) (API 33), фолбэк: void
 .method public static rsSetFloatUniformArray(Landroid/graphics/RuntimeShader;Ljava/lang/String;[F)V
     .locals 0
@@ -244,7 +258,7 @@ if ($t.Contains($marker)) {
 
 # android.graphics.RenderEffect -> createOffsetEffect(float, float) (API 33), фолбэк: null
 .method public static createOffsetEffect(FF)Landroid/graphics/RenderEffect;
-    .locals 1
+    .locals 2
 
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -266,7 +280,7 @@ if ($t.Contains($marker)) {
 
 # android.graphics.RenderEffect -> createBlurEffect(float, float, TileMode) (API 33), фолбэк: null
 .method public static createBlurEffect(FFLandroid/graphics/Shader$TileMode;)Landroid/graphics/RenderEffect;
-    .locals 1
+    .locals 2
 
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -289,7 +303,7 @@ if ($t.Contains($marker)) {
 # android.graphics.RenderEffect -> createRuntimeShaderEffect(RuntimeShader, String) (API 33),
 # фолбэк: null (при null-шейдере не вызывается вовсе)
 .method public static createRuntimeShaderEffect(Landroid/graphics/RuntimeShader;Ljava/lang/String;)Landroid/graphics/RenderEffect;
-    .locals 1
+    .locals 2
 
     if-eqz p0, :cond_0
 
@@ -313,7 +327,7 @@ if ($t.Contains($marker)) {
 
 # android.graphics.RenderNode -> setRenderEffect(RenderEffect) (API 33), фолбэк: false
 .method public static setRenderEffect(Landroid/graphics/RenderNode;Landroid/graphics/RenderEffect;)Z
-    .locals 1
+    .locals 2
 
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 

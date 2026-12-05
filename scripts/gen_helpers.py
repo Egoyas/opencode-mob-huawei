@@ -245,15 +245,29 @@ OVERRIDES = {
     },
 }
 
+# Полная замена сигнатуры хелпера (см. комментарий к CUSTOMS.getPackageInfo):
+# (PM;String;PackageInfoFlags) -> (PM;String;J). Сайты с R8-паттерном
+# of(J)+move-result-object нормализует fix_pkgflags.py.
+SIG_OVERRIDE = {
+    ("android.content.pm.PackageManager", "getPackageInfo"):
+        "(Landroid/content/pm/PackageManager;Ljava/lang/String;J)Landroid/content/pm/PackageInfo;",
+}
+
 # Кастомные тела: ключ (owner, name, desc) -> (locals, строки без шапки/хвоста).
 # Для static-оригиналов p0 = первый аргумент (ресивер-слота нет).
+#
+# getPackageInfo: объект PackageInfoFlags в сигнатуре НЕ используется - вендор
+# (HarmonyOS) тенит класс частично, фабрика PackageInfoFlags.of(J) отсутствует
+# (NoSuchMethodError), к тому же gen_patches сайтов звал перегруз
+# (PM;String;PackageInfoFlags), которого в каноне нет. Хелпер принимает long
+# (параметр J, регистры v2:v3) и делает long-to-int (канон base/smali/repack/
+# A31.smali). Сигнатуру переопределяет SIG_OVERRIDE; сайты с R8-паттерном
+# of(J)+move-result-object схлопывает fix_pkgflags.py.
 CUSTOMS = {
     ("android.content.pm.PackageManager", "getPackageInfo",
      "(Ljava/lang/String;Landroid/content/pm/PackageManager$PackageInfoFlags;)Landroid/content/pm/PackageInfo;"): (
         3, [
-            "    invoke-virtual {p2}, Landroid/content/pm/PackageManager$PackageInfoFlags;->getFlags()J",
-            "    move-result-wide v0",
-            "    long-to-int v2, v0",
+            "    long-to-int v2, p2",
             "    invoke-virtual {p0, p1, v2}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;",
             "    move-result-object v0",
             "    return-object v0",
@@ -1071,6 +1085,10 @@ def gen_helpers(pairs, out_lines, hmap):
             desc, name = p["desc"], p["name"]
             key3 = (owner, name, args_ret_of(desc))
             hd, ret = helper_signature(owner, desc, p["static"])
+            sig_ovr = SIG_OVERRIDE.get((owner, name))
+            if sig_ovr:
+                hd = sig_ovr.split(")")[0] + ")"
+                ret = sig_ovr.split(")")[1]
             spec = spec_for(p)
             if spec == "custom":
                 loc, body = CUSTOMS[key3]

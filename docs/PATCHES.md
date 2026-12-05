@@ -1,24 +1,30 @@
-# Каталог правок перепака (OpenCode 0.8.6, base.apk)
+# Каталог правок перепака (OpenCode, base.apk; 0.8.6 → 0.8.21)
 
-Приложение собрано R8 с обфускацией: имена классов вида `nn`, `su`, `ho` —
+Приложение собрано R8 с обфускацией: имена классов вида `nn`, `su`, `ho`
 устойчивы только внутри одной версии. Авторитетный источник правды — сами
-файлы в `base/` и аудиты; этот каталог — навигация и обоснование.
+файлы в `base/` и аудиты; этот каталог — навигация и обоснование. Имена сайтов
+и счётчики в основном тексте даны по 0.8.6; всё, что изменилось на 0.8.21
+(трёхдексовая раскладка, новые имена сайтов, хелпер `createForUsage`,
+другие имена шейдерных фабрик и возврат статов), собрано в
+[разделе «Перенос на 0.8.21»](#перенос-на-0821) и `DECISIONS.md` №13.
 
 ## Категории правок
 
 1. **minSdk 33 → 31** — бинарный `AndroidManifest.xml` (`patch_minsdk.py`),
    плюс `apktool.yml`. DEX-версия не менялась.
-2. **Классы-заглушки** (`smali/android/**`, 54 шт., генерирует `gen_stubs.py`) —
+2. **Классы-заглушки** (`smali/android/**`, 50 шт., генерирует `gen_stubs.py`) —
    классы API 32+, которых нет в прошивке API 31: за их отсутствия в boot
    classpath грузится копия из APK, и код (проверки `instanceof`, константы,
-   маркеры) работает. Все 54 сверены с `data/android31/api-versions-31.xml` и
+   маркеры) работает. Все 50 сверены с `data/android31/api-versions-31.xml` и
    отсутствием в прошивке; спорные (`BroadcastOptions`, `Spatializer`,
    `RecognitionSupport`) проверены дополнительно — в API 31 их нет
-   (см. `DECISIONS.md` №6).
-3. **Хелпер `repack/A31`** — 143 статических метода-обёртки: внутри проверка
+   (см. `DECISIONS.md` №6). Два androidx-парселлера — не заглушки прошивки
+   (см. ниже), в счёт 50 не входят.
+3. **Хелпер `repack/A31`** — 132 статических метода-обёртки в эталоне `base/`
+   (в декоде 0.8.21 после доклада AGSL-секции — 145); внутри проверка
    `Build$VERSION.SDK_INT` и рефлексивный вызов API-метода, либо фолбэк (значение по
    умолчанию, `null`, пустой список, исключение там, где штатный код его
-   перехватывает). Копия `A31` есть и в `smali_classes2` — из-за ограничения
+   перехватывает). Копия `A31` кладётся и в `smali_classes2` — из-за ограничения
    back-invoke между dex (VerifyError), см. `DECISIONS.md` №4.
 4. **Сайты вызовов API>31** — 59 smali-файлов переписаны на `repack/A31`
    (таблица ниже). Часть сайтов вместо реdirectа закрыта фенсами (NPE/ранний
@@ -35,15 +41,61 @@
    сессии). Правка чисто бинарная: `patch_split_min.py` меняет uint32 значения
    атрибута в AXML (33→31, имена атрибутов — индексы RESOURCE_MAP), затем
    `zipalign -p` и переподпись тем же ключом. Код/ресурсы сплитов не содержат
-   API>31 (проверено: dex'ов в сплитах нет). Проверка — `t_minsdk.py`.
+   API>31 (проверено: dex'ов в сплитах нет). Проверка — `check_split_min.py`.
+
+## Перенос на 0.8.21
+
+Всё, что отличается на 0.8.21 от чисел выше (данные по 0.8.6), собрано здесь;
+полное обоснование — `DECISIONS.md` №13.
+
+- **Три dex-каталога** у 0.8.21 (`smali`, `smali_classes2`, `smali_classes3`;
+  у 0.8.6 — два). `smali_classes3` — только `org/webrtc`;
+  `smali_classes2` — 50 файлов, включая
+  `com/pairip/licensecheck/LicenseActivity` (в 0.8.6 лежал в `smali/`).
+  `api31_ref_audit` сканирует `smali` + `smali_classes2`.
+- **Классы-заглушки**: 50 framework-заглушек (+2 androidx-Parcelizer) в
+  `smali/android/**` — см. раздел ниже.
+- **Хелпер `A31`**: 132 метода в каноне `base/`, 145 в декоде (с AGSL).
+- **Новые сайты 0.8.21** (имена R8 обфускации сменились): `oo.smali` →
+  `newBoringLayout` (как `ho` в 0.8.6), `un.smali` → `onReadoutStarted`,
+  `zu.smali` → мост `isTransitioningToPip` заглушен фенсом (`return-void`),
+  `ri4.smali` → **новый хелпер `A31.createForUsage`** (камера: на API 31
+  `VibrationAttributes.createForUsage` нет, фолбэк — `Builder`→`setUsage`→`build`,
+  реальный объект, т.к. сайт делает `getClass()`); `LicenseActivity` —
+  `smali_classes2\com\pairip\licensecheck\` → `A31.setPendingIntentBackgroundActivityStartMode`/`send`.
+- **Шейдерные фабрики** в 0.8.21 — другие имена (`bhc,g3e,md9,n2,n4e,sh,t50,zz2`;
+  у 0.8.6 было `f3e,lyd,mz2,nh,o2,q6c,uda,wo`), конструктор — 9 сайтов
+  (у `md9` — два), 69 сайтов сеттеров `rsSet*`, `RenderEffect`/`RenderNode`
+  в коде 0.8.21 **отсутствуют** — шаг jh4 в `patch_runtime_shader.ps1`
+  не-критичный. `md9` — две точки вызова конструктора.
+- **`VarHandle.storeStoreFence()`** — прошивка HarmonyOS на Pura 70 вырезала
+  его из `java.lang.invoke.VarHandle` (Java 9 API, а не 19!), хотя остальной
+  VarHandle есть. `fix_varhandle.py` теперь **удаляет** вызов (no-op барьер
+  store-store, удаление не меняет значений; замена на `fullFence` рискованна —
+  прошивка режет части Java 9 API). 14077 вхождений в 2899 файлов.
+- **`PackageInfoFlags.of(J)`** — фабрика API 33, в boot classpath Pura 70
+  класса `PackageInfoFlags` нет или он урезан; сайты `gn8`/`zf` переписаны с
+  `PackageInfoFlags->of(J)` + `A31.getPackageInfo(PM,String,PackageInfoFlags)`
+  на прямой `A31.getPackageInfo(PM,String,J)` (в каноне A31 сигнатура уже
+  `(PM,String,J)` → `getPackageInfo(String,I)`, long-to-int). Фикс зашит в
+  конвейер идемпотентным `fix_pkgflags.py` (build_release, шаг 0): удаляет
+  `of(J)`+`move-result-object`, расширяет регистры вызова на long-пару.
+  Генератор `gen_helpers.py` синхронизирован с каноном (`SIG_OVERRIDE`:
+  `(PM,String,J)` и тело `long-to-int` вместо объекта `PackageInfoFlags`).
+- **Верификатор A31**: AGSL-секция генерировалась с `.locals 1` при
+  использованиях `v0`+`v1` — `v1` пересекался с `p0` (не-ссылочный регистр на
+  входе ссылочного метода), A31 целиком не проходил verify. Исправлено на
+  `.locals 2` в `runtimeShader`/`createOffsetEffect`/`createBlurEffect`/
+  `createRuntimeShaderEffect`/`setRenderEffect` (и в генераторе
+  `patch_runtime_shader.ps1`).
 
 ## Проверка
 
 ```powershell
 python scripts\api31_ref_audit.py scripts\dec_base   # exit 0 = только заглушки/принято
 python scripts\arity_audit.py scripts\dec_base
-python scripts\check_built.py out\aligned.apk        # после сборки
-python scripts\audit_dex.py out\aligned.apk          # после сборки
+python scripts\check_built.py out\opencode-0.8.21-api31.apk   # после сборки
+python scripts\audit_dex.py out\opencode-0.8.21-api31.apk     # после сборки
 ```
 
 ## Сайты: файл декода → методы A31
@@ -159,7 +211,7 @@ python scripts\audit_dex.py out\aligned.apk          # после сборки
 - `ShareActivity` — `getParcelableExtra(Class)` (API 33) → строковая
   перегрузка API 31.
 
-## Классы-заглушки (54)
+## Классы-заглушки (50)
 
 ```
 android/app/BroadcastOptions

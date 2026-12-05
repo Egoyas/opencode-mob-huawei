@@ -1,52 +1,56 @@
 # -*- coding: utf-8 -*-
-# Заменяет в smali методы VarHandle, добавленные только в API 33, на эквиваленты,
-# доступные начиная с API 26/31. Правки точечные: только внутри ссылок на
-# Ljava/lang/invoke/VarHandle;, чтобы не задеть чужие классы с похожими методами.
+# Убирает вызовы VarHandle.storeStoreFence() из smali.
+#
+# storeStoreFence() — барьер памяти, добавленный в Java 9 (API 26+), но прошивка
+# HarmonyOS на Pura 70 (API 31) его НЕ содержит (NoSuchMethodError в <clinit> ещё
+# на старте приложения). Это показал дым-тест: OpenCodeApplication.<clinit>
+# падал на Lq82→rx2→Application.<init>.
+#
+# Заменять на fullFence() рискованно — прошивка вырезает и часть Java 9 API
+# (как RuntimeShader), поэтому вызов просто удаляется: storeStoreFence — это
+# no-op-подсказка порядка операций (store-store), удаление не меняет
+# производимых значений, а только ослабляет упорядочивание пары обычных
+# store, которое в этих путях и так держится соседними VarHandle-доступами
+# с release/acquire/plain-режимами.
+#
+# Идемпотентен: повторный запуск ничего не меняет.
 import os
 import sys
 
-REPL = [
-    # storeStoreFence -> fullFence: fullFence сильнее (полный барьер), безопасная замена
-    (b"Ljava/lang/invoke/VarHandle;->storeStoreFence()V", b"Ljava/lang/invoke/VarHandle;->fullFence()V"),
-    # getAcquire -> get (снижение режима доступа acquire -> plain, единственный вариант для API 31)
-    (b"Ljava/lang/invoke/VarHandle;->getAcquire(", b"Ljava/lang/invoke/VarHandle;->get("),
-    # setRelease -> set (release -> plain)
-    (b"Ljava/lang/invoke/VarHandle;->setRelease(", b"Ljava/lang/invoke/VarHandle;->set("),
-    # getOpaque -> get, setOpaque -> set (opaque -> plain)
-    (b"Ljava/lang/invoke/VarHandle;->getOpaque(", b"Ljava/lang/invoke/VarHandle;->get("),
-    (b"Ljava/lang/invoke/VarHandle;->setOpaque(", b"Ljava/lang/invoke/VarHandle;->set("),
-]
-# Методы API 33, которые нельзя заменить механически (другая сигнатура/семантика) — только считаем
-SKIP = [b"Ljava/lang/invoke/VarHandle;->compareAndExchange", b"Ljava/lang/invoke/VarHandle;->getAndAdd",
-        b"Ljava/lang/invoke/VarHandle;->getAndBitwise"]
+TARGET = "Ljava/lang/invoke/VarHandle;->storeStoreFence()V"
 
-root = sys.argv[1]
-counts = {old.decode(): 0 for old, _ in REPL}
-skipped = {}
-touched = 0
-for dirpath, dirnames, filenames in os.walk(root):
-    for fn in filenames:
-        if not fn.endswith(".smali"):
-            continue
-        path = os.path.join(dirpath, fn)
-        with open(path, "rb") as f:
-            data = f.read()
-        orig = data
-        for old, new in REPL:
-            n = data.count(old)
-            if n:
-                counts[old.decode()] += n
-                data = data.replace(old, new)
-        if data != orig:
-            with open(path, "wb") as f:
-                f.write(data)
-            touched += 1
-        for m in SKIP:
-            c = data.count(m)
-            if c:
-                skipped[m.decode().split("->")[1]] = skipped.get(m.decode().split("->")[1], 0) + c
 
-print("smali-файлов изменено:", touched)
-for k, v in counts.items():
-    print(f"  замен {k.split('->')[1]}: {v}")
-print("незаменяемые API-33 вызовы:", skipped if skipped else "нет")
+def is_call(s):
+    s = s.lstrip()
+    return s.startswith("invoke-static {}, ") and TARGET in s
+
+
+def main(root):
+    touched = 0
+    removed = 0
+    for dirpath, dirnames, filenames in os.walk(root):
+        for fn in filenames:
+            if not fn.endswith(".smali"):
+                continue
+            path = os.path.join(dirpath, fn)
+            with open(path, "rb") as f:
+                data = f.read()
+            lines = data.split(b"\n")
+            out = []
+            removed_here = 0
+            for ln in lines:
+                if is_call(ln.decode("utf-8", errors="replace")):
+                    removed_here += 1
+                    removed += 1
+                else:
+                    out.append(ln)
+            if removed_here:
+                with open(path, "wb") as f:
+                    f.write(b"\n".join(out))
+                touched += 1
+    print("smali-файлов изменено:", touched)
+    print("удалено вызовов storeStoreFence:", removed)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

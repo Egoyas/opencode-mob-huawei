@@ -15,6 +15,13 @@ Write-Host '=== 0. патчеры по декоду (идемпотентны)'
 # RuntimeShader/RenderEffect API 33 -> обёртки repack/A31 (крах смены сессии на API 31).
 & (Join-Path $PSScriptRoot 'patch_runtime_shader.ps1')
 if (-not $?) { throw 'patch_runtime_shader не прошёл' }
+# PackageInfoFlags.of(J) (API 33, на HarmonyOS нет) + A31.getPackageInfo
+# (…PackageInfoFlags) -> прямой long-вызов A31.getPackageInfo(PM;String;J).
+& python (Join-Path $PSScriptRoot 'fix_pkgflags.py') $dec
+if (-not $?) { throw 'fix_pkgflags не прошёл' }
+# VarHandle.storeStoreFence() (Java 9, на HarmonyOS нет) — удаление вызова.
+& python (Join-Path $PSScriptRoot 'fix_varhandle.py') $dec
+if (-not $?) { throw 'fix_varhandle не прошёл' }
 
 Write-Host '=== 1. apktool b'
 & $java -jar "$root\tools\apktool.jar" b $dec -o "$out\built.apk" 2>&1 | Select-Object -Last 2
@@ -25,18 +32,18 @@ Write-Host '=== 2. zipalign -f -p 4'
 if ($LASTEXITCODE -ne 0) { throw 'zipalign не удалось' }
 
 Write-Host '=== 3. apksigner sign'
-& "$bt\apksigner.bat" sign --ks $ks --ks-pass pass:android --ks-key-alias oc --out "$out\opencode-0.8.6-api31.apk" "$out\aligned.apk" 2>&1 | Select-Object -Last 1
+& "$bt\apksigner.bat" sign --ks $ks --ks-pass pass:android --ks-key-alias oc --out "$out\opencode-0.8.21-api31.apk" "$out\aligned.apk" 2>&1 | Select-Object -Last 1
 if ($LASTEXITCODE -ne 0) { throw 'apksigner не удалось' }
 
 Write-Host '=== 4. apksigner verify (отпечаток должен быть adb0e6bd...)'
-& "$bt\apksigner.bat" verify --print-certs "$out\opencode-0.8.6-api31.apk" 2>&1 | Select-String 'SHA-256|Verified'
+& "$bt\apksigner.bat" verify --print-certs "$out\opencode-0.8.21-api31.apk" 2>&1 | Select-String 'SHA-256|Verified'
 
 Write-Host '=== 5. гейты'
 $env:PYTHONIOENCODING = 'utf-8'
-& python "$root\scripts\check_built.py" "$out\opencode-0.8.6-api31.apk"
+& python "$root\scripts\check_built.py" "$out\opencode-0.8.21-api31.apk"
 Write-Host "check_built.py EXIT=$LASTEXITCODE"
 if ($LASTEXITCODE -ne 0) { throw 'гейт check_built не прошёл' }
-& python "$root\scripts\audit_dex.py" "$out\opencode-0.8.6-api31.apk"
+& python "$root\scripts\audit_dex.py" "$out\opencode-0.8.21-api31.apk"
 Write-Host "audit_dex.py EXIT=$LASTEXITCODE"
 if ($LASTEXITCODE -ne 0) { throw 'гейт audit_dex не прошёл' }
 # arity и рефы — по исходному деку (смали), не по APK
@@ -45,4 +52,4 @@ foreach ($g in @(@('arity_audit.py', $dec), @('api31_ref_audit.py', $dec))) {
   Write-Host "$($g[0]) EXIT=$LASTEXITCODE"
   if ($LASTEXITCODE -ne 0) { throw "гейт $($g[0]) не прошёл" }
 }
-Write-Host '=== СБОРКА ГОТОВА:' "$out\opencode-0.8.6-api31.apk"
+Write-Host '=== СБОРКА ГОТОВА:' "$out\opencode-0.8.21-api31.apk"

@@ -143,3 +143,75 @@ WindowManager (HOME→back, реальное закрытие IME) — тако�
 локализация вынесена в split `config.ru.apk`, поэтому установка публикуемой
 сборки выполняется `install-multiple` всем набором сплитов (base + `config.ru` +
 `config.arm64_v8a` + `config.xxhdpi`).
+
+## 13. Перенос на OpenCode 0.8.21 (API 31)
+
+Новый XAPK собран тем же конвейером, что 0.8.6, с точечной адаптацией под
+переименованную R8-обфускацию и меняющийся состав dex-каталогов:
+
+- **Декод 0.8.21 имеет три dex-каталога** (`smali`, `smali_classes2`,
+  `smali_classes3`; у 0.8.6 их было два). `smali_classes3` — только `org/webrtc`
+  (аудио); `smali_classes2` — 50 файлов, включая
+  `com/pairip/licensecheck/LicenseActivity`, который в 0.8.6 лежал в `smali/`.
+  `api31_ref_audit.py` сканирует `smali` + `smali_classes2` (обе его секции dex
+  классов-объявлений); `smali_classes3` проверен вручную — API>31 там нет.
+- **Живые члены API>31 на 0.8.21** (после `gen_patches` + `fix_backinvoked`) —
+  из 4 ручных спец-сайтов все закрыты через `repack/A31`:
+  - `LicenseActivity` (`smali_classes2`): `setPendingIntentBackgroundActivityStartMode`
+    и `PendingIntent.send(Bundle)` → `A31`, как в 0.8.6 (кросс-dex-вызов на
+    рантайме допустим — `A31` лежит в одноимённой локальной копии в том же dex).
+  - `BoringLayout.<init>` (сайт `oo.smali`) → `A31.newBoringLayout` (решение №5).
+  - `onReadoutStarted` (`un.smali`) → `A31.onReadoutStarted`.
+  - `isTransitioningToPip` (`zu.smali`) — метод-мост заглушен фенсом
+    (`return-void`), аналог 0.8.6 `su.smali k()`.
+  - `createForUsage(I)` (`ri4.smali:6137`) — **новый хелпер
+    `A31.createForUsage`, отсутствовавший в каноне**: на API 31
+    `VibrationAttributes.createForUsage` нет, фолбэк — `VibrationAttributes$Builder`,
+    `Builder()→setUsage(int)→build()`, возвращает реальный объект (сайт пишет
+    результат в `iput i66.d` и делает `getClass()` — null недопустим).
+- **`patch_runtime_shader.ps1` адаптирован под 0.8.21**: список фабрик шейдеров
+  обновлён (`bhc,g3e,md9,n2,n4e,sh,t50,zz2`; `md9` — два сайта конструктора),
+  добавлен сеттер `setFloatUniform(String,FFF)` (нужен фолбэк-метод
+  `A31.rsSetFloatUniform3` — в 0.8.6 его не было), а `RenderEffect`/`RenderNode`
+  в коде 0.8.21 отсутствуют вовсе — шаг jh4 переведён в не-критичный, глобальные
+  проходы исключают `repack/` (чтобы обёртки A31 не переправляли сами себя).
+  Итог: 9 сайтов конструктора → `A31.runtimeShader`, 69 сайтов сеттеров →
+  `A31.rsSet*`.
+- **Арность f_-геттеров**: `gen_patches` на 0.8.21 эмитил `invoke-static {vN}`
+  для нуль-аргументных `A31.f_*()` геттеров полей; приведено к форме эталона
+  0.8.6 (`invoke-static {}` + отдельный `move-result-object vN`, 24 сайта) —
+  отдельный фиксер `fix_fgetters.py`.
+- **minSdk 31** доводится тем же приёмом 0.8.6: патч бинарного пool `patch_minsdk.py`
+  (`AndroidManifest.xml` 33→31), `apktool.yml` (29) игнорируется; сплиты —
+  `patch_split_min.py` 33→31 + `zipalign` + переподпись тем же ключом. Скрипты
+  `t_minsdk.py`/`make_overlay.ps1`, упомянутые в runbook, в репо отсутствуют —
+  реальные гейты перечислены в `PATCHES.md`/`UPDATE_RUNBOOK.md`.
+- **Статус**: гейты сборки exit 0 (`check_built`, `audit_dex`, `arity_audit`,
+  `api31_ref_audit` — только заглушки), финальный `out\opencode-0.8.21-api31.apk`
+  minSdk=31 с подписью `adb0e6bd…`; дым-тест на Pura 70 — по итогам установки.
+- **Дым-тест нашёл три проблемы, невидимых статикой** (правки — в
+  `PATCHES.md` «Перенос на 0.8.21»):
+  - `VarHandle.storeStoreFence()` — это Java 9 API, но прошивка HarmonyOS на
+    Pura 70 вырезала его из `java.lang.invoke.VarHandle` (`NoSuchMethodError` в
+    `<clinit>` ещё на старте). `fix_varhandle.py` переведён с замены
+    `storeStoreFence -> fullFence` (полный барьер тоже под ножом на этой
+    прошивке) на **удаление** вызова: store-store фенс — no-op подсказка
+    порядка, удаление не меняет производимых значений. Применён ко всем трём
+    dex-каталогам (14077 вхождений в 2899 файлах, включая `smali_classes3`).
+  - AGSL-секция A31 при верификации класса падала (`tried to get class from
+    non-reference register v1`): методы `runtimeShader`/`createOffsetEffect`/
+    `createBlurEffect`/`createRuntimeShaderEffect`/`setRenderEffect` были
+    сгенерированы с `.locals 1` при использовании `v0`+`v1` (const 0x21
+    затирал `p0`). Исправлено на `.locals 2` в генераторе
+    `patch_runtime_shader.ps1` и в декоде.
+  - `PackageInfoFlags.of(J)` (API 33) отсутствует в boot classpath
+    (`NoSuchMethodError` в фоновом потоке после старта); сайты `gn8`/`zf`
+    звали `A31.getPackageInfo(PM,String,PackageInfoFlags)`, которого в каноне
+    нет. Переписаны на прямой `A31.getPackageInfo(PM,String,J)`
+    (`long-to-int` → `getPackageInfo(String,int)`, способ 0.8.6). Чтобы фикс
+    переживал пересборку декода, он зашит в конвейер: `fix_pkgflags.py`
+    (идемпотентный, вызывается в build_release шаг 0) схлопывает паттерн
+    R8 `of(J)`+`move-result-object`+вызов в один long-вызов; `gen_helpers.py`
+    получил `SIG_OVERRIDE`, чтобы регенерация A31 давала каноническую
+    сигнатуру `(PM,String,J)` (и карта `helper_map.json`, пересоздаваемая
+    генератором, указывала на неё же).

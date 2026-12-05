@@ -1252,3 +1252,25 @@
 
     return-object v0
 .end method
+# ----- android.os.VibrationAttributes -----
+# repack (API 31): VibrationAttributes.createForUsage(I) отсутствует в API 31.
+# Фолбэк через VibrationAttributes.Builder (Builder(), setUsage(int), build()):
+# возвращает реальный объект (сайт ri4.smali:6137 делает iput в i66.d и getClass()).
+.method public static createForUsage(I)Landroid/os/VibrationAttributes;
+    .locals 1
+
+    new-instance v0, Landroid/os/VibrationAttributes$Builder;
+
+    invoke-direct {v0}, Landroid/os/VibrationAttributes$Builder;-><init>()V
+
+    invoke-virtual {v0, p0}, Landroid/os/VibrationAttributes$Builder;->setUsage(I)Landroid/os/VibrationAttributes$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/os/VibrationAttributes$Builder;->build()Landroid/os/VibrationAttributes;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
