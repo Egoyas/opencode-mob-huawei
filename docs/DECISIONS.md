@@ -215,3 +215,17 @@ WindowManager (HOME→back, реальное закрытие IME) — тако�
     получил `SIG_OVERRIDE`, чтобы регенерация A31 давала каноническую
     сигнатуру `(PM,String,J)` (и карта `helper_map.json`, пересоздаваемая
     генератором, указывала на неё же).
+  - **Крах камеры** (`IllegalStateException: Failed to load metadata for
+    CameraId-2!`, FATAL в фоновом потоке `o81.run` → `u41` → `ck` → `u21.c`):
+    QR-сканер читает синтетический ключ `infoDeviceStateSensorOrientationMap`
+    (API 32) через прямой `CameraCharacteristics.get`. Прошивка не знает тэга:
+    сначала бросает `IllegalArgumentException "Could not find tag for key ..."`,
+    затем оборачивает его в `IllegalStateException`. Хелпер `A31.camCharGet`
+    существовал, но не вызывался (мёртвый код) и ловил только IAE. Решение:
+    `camCharGet` расширен до catch **Throwable**, а все 18 прямых вызовов
+    `CameraCharacteristics.get(Key)` (6 файлов: `u21, a21, v80` и `org/webrtc`)
+    переведены на него идемпотентным `fix_camchar.py` (build_release, шаг 0).
+    Возврат `null` безопасен — штатный код проверяет результат (u21 `if-eqz`,
+    a7/c51 `if-nez`); обёртка характеристик 0.8.21 — `a21.d(Key)` (на 0.8.6 был
+    `p11`, сайт был `i21`). Реальные ключи прошивка знает — для них поведение
+    не меняется.

@@ -1233,9 +1233,11 @@
 
 # Чтение CameraCharacteristics по синтетическому ключу (f_*): платформа не знает
 # тегов таких ключей и CameraCharacteristics.get бросает IllegalArgumentException
-# ("Could not find tag for key ...") — на этом падал QR-сканер (i21.c, ключ
-# infoDeviceStateSensorOrientationMap). Возвращаем null — штатный код проверяет
-# результат get на null. См. docs/PATCHES.md (крах камеры на API 31).
+# ("Could not find tag for key ..."), а прошивка HarmonyOS дополнительно
+# оборачивает его в IllegalStateException ("Failed to load metadata for CameraId-N!")
+# — на этом падал QR-сканер (u21.c, ключ infoDeviceStateSensorOrientationMap).
+# Ловим Throwable и возвращаем null — штатный код проверяет результат get на null.
+# См. docs/PATCHES.md (крах камеры на API 31).
 .method public static camCharGet(Landroid/hardware/camera2/CameraCharacteristics;Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
     .locals 1
 
@@ -1243,7 +1245,7 @@
     invoke-virtual {p0, p1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
     move-result-object v0
     :try_end_0
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
     return-object v0
 

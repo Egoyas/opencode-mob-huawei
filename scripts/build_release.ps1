@@ -22,6 +22,10 @@ if (-not $?) { throw 'fix_pkgflags не прошёл' }
 # VarHandle.storeStoreFence() (Java 9, на HarmonyOS нет) — удаление вызова.
 & python (Join-Path $PSScriptRoot 'fix_varhandle.py') $dec
 if (-not $?) { throw 'fix_varhandle не прошёл' }
+# CameraCharacteristics.get(Key) -> camCharGet (Throwable->null): прошивка не
+# знает тэгов синтетических ключей (QR-сканер u21 падал с FATAL).
+& python (Join-Path $PSScriptRoot 'fix_camchar.py') $dec
+if (-not $?) { throw 'fix_camchar не прошёл' }
 
 Write-Host '=== 1. apktool b'
 & $java -jar "$root\tools\apktool.jar" b $dec -o "$out\built.apk" 2>&1 | Select-Object -Last 2

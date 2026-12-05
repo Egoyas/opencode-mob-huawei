@@ -88,6 +88,22 @@
   `.locals 2` в `runtimeShader`/`createOffsetEffect`/`createBlurEffect`/
   `createRuntimeShaderEffect`/`setRenderEffect` (и в генераторе
   `patch_runtime_shader.ps1`).
+- **Крах камеры на API 31 (QR-сканер)** — сайт сменил имя: в 0.8.21 это
+  `u21.smali` (не `i21`), он читал синтетический ключ
+  `infoDeviceStateSensorOrientationMap` (API 32) через прямой
+  `CameraCharacteristics.get`. Прошивка не знает тэга:
+  `IllegalArgumentException "Could not find tag for key ..."`, который
+  HarmonyOS оборачивает в `IllegalStateException "Failed to load metadata for
+  CameraId-N!"` — FATAL в фоновом потоке (`o81.run` → `u41` → `ck` → `u21.c`).
+  Хелпер `A31.camCharGet` (обёртка `get` → null) теперь ловит **Throwable**
+  (раньше только IAE, и его при этом никто не вызывал), а все 18 прямых
+  вызовов `CameraCharacteristics.get(Key)` в декоде (6 файлов: `u21, a21, v80`
+  и `org/webrtc`) переведены на него идемпотентным `fix_camchar.py`
+  (build_release, шаг 0). Обёртка характеристик в 0.8.21 — `a21.d(Key)`
+  (catch AssertionError → IllegalStateException), синтетические ключи
+  `a7, c51, am4, c6, cb2` идут через неё и теперь получают null (вызывающие
+  проверяют `if-nez`). Реальные ключи прошивка знает — для них поведение
+  не меняется.
 
 ## Проверка
 
@@ -190,7 +206,10 @@ python scripts\audit_dex.py out\opencode-0.8.21-api31.apk     # после сб�
   `ama`/`c7`/`p41`/`wkb`/…) в обоих методах с `get` добавлен тот же перехват
   IAE → null — это правки без обращения к A31. Прочие сайты ключей лежат под
   гейтами `SDK_INT >= 34/35/36` (`mhb`, `pg6`, `rd5`, `wkb`) и на API 31
-  недостижимы.
+  недостижимы. (На 0.8.21 имена сменились: сайт — `u21` (не `i21`), обёртка —
+  `a21` (не `p11`), `camCharGet` ловит Throwable, а все прямые
+  `CameraCharacteristics.get(Key)` переведены на него патчером
+  `fix_camchar.py` — подробнее в «Перенос на 0.8.21».)
 - Крах смены сессии на API 31 (`NoSuchMethodError: No direct method
   <init>(Ljava/lang/String;)V in class Landroid/graphics/RuntimeShader`,
   стек `o2.a` ← `fnb.getValue` ← `oe1.A`): в прошивке RuntimeShader — заглушка
