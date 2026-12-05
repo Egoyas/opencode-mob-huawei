@@ -229,3 +229,39 @@ WindowManager (HOME→back, реальное закрытие IME) — тако�
     a7/c51 `if-nez`); обёртка характеристик 0.8.21 — `a21.d(Key)` (на 0.8.6 был
     `p11`, сайт был `i21`). Реальные ключи прошивка знает — для них поведение
     не меняется.
+
+## 14. Универсальный APK: один файл вместо набора сплитов
+
+Поставка — один `opencode-0.8.21-api31-universal.apk` (~26 МБ): base + 
+`config.arm64_v8a` + `config.ru` + `config.xxhdpi`, слитые в один APK,
+устанавливается обычным `adb install` (без `install-multiple` и без XAPK).
+Мотивация — публикация релиза одним файлом.
+
+Сборка — `scripts\build_universal.ps1` от готовых repacked-артефактов `out\`
+(dex не пересобирается: `apktool d -s`), этапы и подводные камни:
+
+- **Карты ID ресурсов (`public.xml`) обязаны сливаться, а не затираться.**
+  `apktool` хранит оригинальные ID в `res/values/public.xml`; robocopy res
+  сплитов поверх base затирал базовую карту записями сплита (3 записи вместо
+  4639) — dex с заводскими ID ссылался бы мимо. Решение: `robocopy /XF
+  public.xml` + `merge_public.py` (объединение base ∪ ru ∪ dpi с проверкой
+  конфликтов ID) + гейт `check_ids_universal.py` (декод собранного APK, сверка
+  expected/actual — должно быть полное совпадение).
+- **`res/xml/splits0.xml` не удалять** после снятия ссылок из манифеста:
+  его ID объявлен в `public.xml`, и aapt2 падает с `no definition for declared
+  symbol`. Ресурс остаётся неиспользуемым, но валидным.
+- **`.so` — только STORED**: манифест несёт `extractNativeLibs="false"`, а
+  `apktool b` по умолчанию жмёт lib deflate-ом → установка падает
+  `INSTALL_FAILED_INVALID_APK: Failed to extract native libraries, res=-2`.
+  Решение: после декода в `apktool.yml` в `doNotCompress` добавляется `so`
+  (гейт в `audit_universal.py` проверяет `compress_type==0`), выравнивание —
+  `zipalign -f -p 4`.
+- **Снятие сплит-требований** — `strip_split_reqs.py`: из бинарного манифеста
+  удаляются `requiredSplitTypes`/`splitTypes` и meta-data
+  `com.android.vending.splits*` (иначе pm требует сплиты, которых нет).
+
+Гейты сборки: подпись `adb0e6bd…`, сверка ID (4639 записей), эталонные размеры
+5 `.so` (в т.ч. `libjingle_peerconnection_so.so` 11 541 096 б), 3 ресурса
+плотности, чистота манифеста, `check_built` (65 426+390+579 методов, minSdk 31).
+Дым-тест на Pura 70: установка одним файлом поверх набора сплитов — Success,
+сплиты заменены, русская локализация на месте, крашей нет.

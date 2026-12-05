@@ -81,10 +81,24 @@ tools\bt\android-14\apksigner.bat verify --print-certs out\aligned.apk  # adb0e6
 Удалить старую версию нельзя, если подпись совпадает (та же repack.jks) —
 иначе `adb uninstall` и потеря данных приложения.
 
+Вариант А — набор сплитов (как раньше):
+
 ```powershell
 adb install-multiple -r --no-incremental out\aligned.apk `
   out\config.arm64_v8a.apk out\config.ru.apk out\config.xxhdpi.apk   # пропатченные по шагу 2
 ```
+
+Вариант Б — единый универсальный APK (одна команда, без сплитов):
+
+```powershell
+powershell -File scripts\build_universal.ps1     # вход: out\opencode-<версия>-api31.apk + out\config.*.apk
+adb install -r out\opencode-<версия>-api31-universal.apk
+```
+
+`build_universal.ps1` сам проходит гейты: слияние карт ID (`merge_public.py`,
+`check_ids_universal.py`), снятие сплит-требований (`strip_split_reqs.py`),
+`.so` несжатыми (`audit_universal.py`), подпись `adb0e6bd…`. Установка одним
+файлом заменяет и обновляет предыдущую сплит-установку без потери данных.
 
 ## 7. Дым-тест на Pura 70
 
