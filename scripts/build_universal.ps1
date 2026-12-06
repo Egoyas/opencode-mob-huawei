@@ -1,9 +1,21 @@
 ﻿# Сборка универсального APK (все сплиты в одном файле) под API 31:
-#   base + config.arm64_v8a + config.ru + config.xxhdpi -> opencode-0.8.21-api31-universal.apk
-# Вход: готовые артефакты out\opencode-0.8.21-api31.apk и out\config.*.apk
-#       (все minSdk 31, подпись adb0e6bd...). Выход устанавливается одной командой
-#       adb install — без набора сплитов и без XAPK.
+#   base + config.arm64_v8a + config.ru + config.xxhdpi -> opencode-<версия>-api31-universal.apk
+# Вход: готовые артефакты out\opencode-<версия>-api31.apk и сплиты (minSdk 31, подпись
+#       adb0e6bd...). Выход устанавливается одной командой adb install — без набора
+#       сплитов и без XAPK.
+# Параметры: -Version (имя в пути base и выходного APK), -Abi/-Ru/-Dpi (пути сплитов,
+#       по умолчанию out\config.*.apk), -OutName (имя выходного файла, по умолчанию
+#       opencode-<версия>-api31-universal.apk).
 # Пути относительны корня репозитория: tools\ (apktool/jdk/bt), out\, keys\.
+# ВАЖНО: имена параметров не должны дублировать имена переменных даже регистром —
+# имена переменных PowerShell регистронезависимы ($Out == $out).
+param(
+    [string]$Version = '0.8.21',
+    [string]$Abi = '',
+    [string]$Ru = '',
+    [string]$Dpi = '',
+    [string]$OutName = ''
+)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $env:JAVA_HOME = Join-Path $root 'tools\jdk-17.0.21.1+2'
@@ -13,8 +25,11 @@ $out = Join-Path $root 'out'
 $ks = Join-Path $root 'keys\repack.jks'
 $tmp = Join-Path $root 'work\universal_tmp'
 $apktool = Join-Path $root 'tools\apktool.jar'
-$baseIn = Join-Path $out 'opencode-0.8.21-api31.apk'
-$resName = 'opencode-0.8.21-api31-universal.apk'
+$baseIn = Join-Path $out "opencode-$Version-api31.apk"
+$resName = Join-Path $out ($(if ($OutName) { $OutName } else { "opencode-$Version-api31-universal.apk" }))
+if (-not $Abi) { $Abi = Join-Path $out 'config.arm64_v8a.apk' }
+if (-not $Ru)  { $Ru  = Join-Path $out 'config.ru.apk' }
+if (-not $Dpi) { $Dpi = Join-Path $out 'config.xxhdpi.apk' }
 $env:PYTHONIOENCODING = 'utf-8'
 
 # Обёртка native-вызова. В PS 5.1 при $ErrorActionPreference='Stop' любая строка
@@ -38,11 +53,12 @@ Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $tmp | Out-Null
 
 Write-Host "=== 1. декод base и сплитов (dex не трогаем: -s)"
+Write-Host "    base: $baseIn; abi: $Abi; ru: $Ru; dpi: $Dpi; выход: $resName"
 foreach ($m in @(
     @('base', $baseIn),
-    @('abi', "$out\config.arm64_v8a.apk"),
-    @('ru', "$out\config.ru.apk"),
-    @('dpi', "$out\config.xxhdpi.apk"))) {
+    @('abi', $Abi),
+    @('ru', $Ru),
+    @('dpi', $Dpi))) {
     $dec = Join-Path $tmp $m[0]
     $err = Join-Path $tmp "$($m[0]).decode.log"
     $code = Invoke-Native { & $java -jar $apktool d -f -s -o $dec $m[1] 2> $err | Select-Object -Last 1 }
@@ -95,15 +111,15 @@ $code = Invoke-Native { & "$bt\zipalign.exe" -f -p 4 (Join-Path $out 'universal-
 if ($code -ne 0) { throw "zipalign не удалось (код $code)" }
 
 Write-Host "=== 7. apksigner sign"
-$code = Invoke-Native { & "$bt\apksigner.bat" sign --ks $ks --ks-pass pass:android --ks-key-alias oc --out (Join-Path $out $resName) (Join-Path $out 'universal-aligned.apk') 2>&1 | Select-Object -Last 1 }
+$code = Invoke-Native { & "$bt\apksigner.bat" sign --ks $ks --ks-pass pass:android --ks-key-alias oc --out $resName (Join-Path $out 'universal-aligned.apk') 2>&1 | Select-Object -Last 1 }
 if ($code -ne 0) { throw "apksigner sign не удалось (код $code)" }
 
 Write-Host "=== 8. apksigner verify (отпечаток должен быть adb0e6bd...)"
-Invoke-Native { & "$bt\apksigner.bat" verify --print-certs (Join-Path $out $resName) 2>&1 | Select-String 'SHA-256|Verified' }
+Invoke-Native { & "$bt\apksigner.bat" verify --print-certs $resName 2>&1 | Select-String 'SHA-256|Verified' }
 
 Write-Host '=== 9. декод итогового APK и сверка ID ресурсов (dex не перекомпилирован)'
 $err = Join-Path $tmp 'verify.decode.log'
-$code = Invoke-Native { & $java -jar $apktool d -f -s -o (Join-Path $tmp 'verify') (Join-Path $out $resName) 2> $err | Select-Object -Last 1 }
+$code = Invoke-Native { & $java -jar $apktool d -f -s -o (Join-Path $tmp 'verify') $resName 2> $err | Select-Object -Last 1 }
 if ($code -ne 0) {
     Write-Host "--- stderr verify:"
     Get-Content $err -ErrorAction SilentlyContinue | Select-Object -Last 5
@@ -113,10 +129,10 @@ if ($code -ne 0) {
 if ($LASTEXITCODE -ne 0) { throw 'check_ids_universal не прошёл (ID ресурсов разошлись)' }
 
 Write-Host '=== 10. содержание: lib (STORED), ресурсы плотности, чистота манифеста'
-& python (Join-Path $PSScriptRoot 'audit_universal.py') (Join-Path $out $resName)
+& python (Join-Path $PSScriptRoot 'audit_universal.py') $resName $Abi $Dpi
 if ($LASTEXITCODE -ne 0) { throw 'audit_universal не прошёл' }
 
 Write-Host "=== 11. check_built (методы dex, арsc, minSdk)"
-& python (Join-Path $root 'scripts\check_built.py') (Join-Path $out $resName)
+& python (Join-Path $root 'scripts\check_built.py') $resName
 
-Write-Host "=== ГОТОВО: $out\$resName"
+Write-Host "=== ГОТОВО: $resName"
