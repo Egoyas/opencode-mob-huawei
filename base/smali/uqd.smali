@@ -1,1113 +1,1141 @@
-.class public final synthetic Luqd;
+.class public abstract Luqd;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
-
-# interfaces
-.implements Lc84;
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
-# instance fields
-.field public synthetic X:Lctd;
+# static fields
+.field public static final a:Lu68;
 
-.field public synthetic Y:Lzrd;
+.field public static final b:Lu68;
 
-.field public synthetic Z:J
+.field public static final c:Lu68;
 
-.field public synthetic c0:Z
-
-.field public synthetic d0:D
+.field public static final d:Ljava/util/List;
 
 
-# virtual methods
-.method public final o(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 46
+# direct methods
+.method static constructor <clinit>()V
+    .locals 9
 
     .line 1
-    move-object/from16 v0, p0
+    const-wide v0, 0x3ff6666666666666L    # 1.4
 
     .line 2
     .line 3
-    iget-object v2, v0, Luqd;->X:Lctd;
-
     .line 4
     .line 5
-    iget-object v6, v0, Luqd;->Y:Lzrd;
-
     .line 6
-    .line 7
-    iget-wide v11, v0, Luqd;->Z:J
+    invoke-static {v0, v1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
+    .line 7
     .line 8
     .line 9
-    iget-boolean v13, v0, Luqd;->c0:Z
+    move-result-object v0
 
     .line 10
+    const-wide/high16 v1, 0x4010000000000000L    # 4.0
+
     .line 11
-    iget-wide v0, v0, Luqd;->d0:D
-
     .line 12
-    .line 13
-    move-object/from16 v4, p1
+    invoke-static {v1, v2}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
+    .line 13
     .line 14
     .line 15
-    check-cast v4, Lg94;
+    move-result-object v1
 
     .line 16
+    new-instance v2, Lu68;
+
     .line 17
-    move-object/from16 v3, p2
-
     .line 18
-    .line 19
-    check-cast v3, Ljava/lang/Integer;
+    invoke-direct {v2, v0, v1}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
+    .line 19
     .line 20
     .line 21
-    invoke-virtual {v3}, Ljava/lang/Integer;->intValue()I
+    sput-object v2, Luqd;->a:Lu68;
 
     .line 22
     .line 23
+    const-wide v0, 0x4015333333333333L    # 5.3
+
     .line 24
-    move-result v3
-
     .line 25
-    and-int/lit8 v5, v3, 0x3
-
     .line 26
     .line 27
-    const/4 v7, 0x2
-
     .line 28
-    const/4 v15, 0x0
+    invoke-static {v0, v1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
     .line 29
-    const/4 v8, 0x1
-
     .line 30
-    if-eq v5, v7, :cond_0
-
     .line 31
+    move-result-object v0
+
     .line 32
-    move v5, v8
+    const-wide v1, 0x4026666666666666L    # 11.2
 
     .line 33
-    goto :goto_0
-
     .line 34
-    :cond_0
-    move v5, v15
+    .line 35
+    .line 36
+    .line 37
+    invoke-static {v1, v2}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    .line 38
+    .line 39
+    .line 40
+    move-result-object v1
+
+    .line 41
+    new-instance v2, Lu68;
+
+    .line 42
+    .line 43
+    invoke-direct {v2, v0, v1}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    .line 44
+    .line 45
+    .line 46
+    sput-object v2, Luqd;->b:Lu68;
+
+    .line 47
+    .line 48
+    const-wide v0, 0x401e666666666666L    # 7.6
+
+    .line 49
+    .line 50
+    .line 51
+    .line 52
+    .line 53
+    invoke-static {v0, v1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    .line 54
+    .line 55
+    .line 56
+    move-result-object v0
+
+    .line 57
+    const-wide v1, 0x4022cccccccccccdL    # 9.4
+
+    .line 58
+    .line 59
+    .line 60
+    .line 61
+    .line 62
+    invoke-static {v1, v2}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    .line 63
+    .line 64
+    .line 65
+    move-result-object v1
+
+    .line 66
+    new-instance v2, Lu68;
+
+    .line 67
+    .line 68
+    invoke-direct {v2, v0, v1}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    .line 69
+    .line 70
+    .line 71
+    sput-object v2, Luqd;->c:Lu68;
+
+    .line 72
+    .line 73
+    new-instance v0, Ltqd;
+
+    .line 74
+    .line 75
+    new-instance v1, Lp5d;
+
+    .line 76
+    .line 77
+    const-string v2, "u1"
+
+    .line 78
+    .line 79
+    const-string v3, "Can you check why the upload test is flaky?"
+
+    .line 80
+    .line 81
+    const/4 v4, 0x1
+
+    .line 82
+    invoke-direct {v1, v2, v3, v4}, Lp5d;-><init>(Ljava/lang/String;Ljava/lang/String;Z)V
+
+    .line 83
+    .line 84
+    .line 85
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    .line 86
+    .line 87
+    .line 88
+    const-wide v2, 0x4010666666666666L    # 4.1
+
+    .line 89
+    .line 90
+    .line 91
+    .line 92
+    .line 93
+    iput-wide v2, v0, Ltqd;->a:D
+
+    .line 94
+    .line 95
+    iput-object v1, v0, Ltqd;->b:Lq5d;
+
+    .line 96
+    .line 97
+    new-instance v1, Ltqd;
+
+    .line 98
+    .line 99
+    new-instance v2, Lp5d;
+
+    .line 100
+    .line 101
+    const-string v3, "u2"
+
+    .line 102
+    .line 103
+    const-string v5, "Also check the retry test."
+
+    .line 104
+    .line 105
+    invoke-direct {v2, v3, v5, v4}, Lp5d;-><init>(Ljava/lang/String;Ljava/lang/String;Z)V
+
+    .line 106
+    .line 107
+    .line 108
+    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+
+    .line 109
+    .line 110
+    .line 111
+    const-wide/high16 v3, 0x4023000000000000L    # 9.5
+
+    .line 112
+    .line 113
+    iput-wide v3, v1, Ltqd;->a:D
+
+    .line 114
+    .line 115
+    iput-object v2, v1, Ltqd;->b:Lq5d;
+
+    .line 116
+    .line 117
+    filled-new-array {v0, v1}, [Ltqd;
+
+    .line 118
+    .line 119
+    .line 120
+    move-result-object v0
+
+    .line 121
+    invoke-static {v0}, Lh66;->V([Ljava/lang/Object;)Ljava/util/List;
+
+    .line 122
+    .line 123
+    .line 124
+    move-result-object v0
+
+    .line 125
+    const-wide v5, 0x4016666666666666L    # 5.6
+
+    .line 126
+    .line 127
+    .line 128
+    .line 129
+    .line 130
+    const-wide v7, 0x4017333333333333L    # 5.8
+
+    .line 131
+    .line 132
+    .line 133
+    .line 134
+    .line 135
+    const-string v1, "a1"
+
+    .line 136
+    .line 137
+    const-string v2, "Sure. The upload test races the progress callback, so the assertion can run before the last event lands."
+
+    .line 138
+    .line 139
+    const-wide v3, 0x4015333333333333L    # 5.3
+
+    .line 140
+    .line 141
+    .line 142
+    .line 143
+    .line 144
+    invoke-static/range {v1 .. v8}, Luqd;->d(Ljava/lang/String;Ljava/lang/String;DDD)Ljava/util/ArrayList;
+
+    .line 145
+    .line 146
+    .line 147
+    move-result-object v1
+
+    .line 148
+    invoke-static {v0, v1}, Lcm1;->s1(Ljava/util/Collection;Ljava/lang/Iterable;)Ljava/util/ArrayList;
+
+    .line 149
+    .line 150
+    .line 151
+    move-result-object v0
+
+    .line 152
+    const-wide/high16 v5, 0x4026000000000000L    # 11.0
+
+    .line 153
+    .line 154
+    const-wide v7, 0x4026666666666666L    # 11.2
+
+    .line 155
+    .line 156
+    .line 157
+    .line 158
+    .line 159
+    const-string v1, "a2"
+
+    .line 160
+    .line 161
+    const-string v2, "I\u2019ll add an expectation, and run both again."
+
+    .line 162
+    .line 163
+    const-wide v3, 0x402399999999999aL    # 9.8
+
+    .line 164
+    .line 165
+    .line 166
+    .line 167
+    .line 168
+    invoke-static/range {v1 .. v8}, Luqd;->d(Ljava/lang/String;Ljava/lang/String;DDD)Ljava/util/ArrayList;
+
+    .line 169
+    .line 170
+    .line 171
+    move-result-object v1
+
+    .line 172
+    invoke-static {v0, v1}, Lcm1;->s1(Ljava/util/Collection;Ljava/lang/Iterable;)Ljava/util/ArrayList;
+
+    .line 173
+    .line 174
+    .line 175
+    move-result-object v0
+
+    .line 176
+    new-instance v1, Leob;
+
+    .line 177
+    .line 178
+    const/16 v2, 0x14
+
+    .line 179
+    .line 180
+    invoke-direct {v1, v2}, Leob;-><init>(B)V
+
+    .line 181
+    .line 182
+    .line 183
+    invoke-static {v0, v1}, Lcm1;->A1(Ljava/lang/Iterable;Ljava/util/Comparator;)Ljava/util/List;
+
+    .line 184
+    .line 185
+    .line 186
+    move-result-object v0
+
+    .line 187
+    sput-object v0, Luqd;->d:Ljava/util/List;
+
+    .line 188
+    .line 189
+    return-void
+.end method
+
+.method public static a(DDD)F
+    .locals 2
+
+    .line 1
+    const-wide v0, 0x400921fb54442d18L    # Math.PI
+
+    .line 2
+    .line 3
+    .line 4
+    .line 5
+    .line 6
+    mul-double/2addr v0, p0
+
+    .line 7
+    mul-double/2addr v0, p2
+
+    .line 8
+    add-double/2addr v0, p4
+
+    .line 9
+    invoke-static {v0, v1}, Ljava/lang/Math;->sin(D)D
+
+    .line 10
+    .line 11
+    .line 12
+    move-result-wide p2
+
+    .line 13
+    invoke-static {p2, p3}, Ljava/lang/Math;->abs(D)D
+
+    .line 14
+    .line 15
+    .line 16
+    move-result-wide p2
+
+    .line 17
+    const-wide v0, 0x3fe5c28f5c28f5c3L    # 0.68
+
+    .line 18
+    .line 19
+    .line 20
+    .line 21
+    .line 22
+    mul-double/2addr p2, v0
+
+    .line 23
+    const-wide v0, 0x401b333333333333L    # 6.8
+
+    .line 24
+    .line 25
+    .line 26
+    .line 27
+    .line 28
+    mul-double/2addr p0, v0
+
+    .line 29
+    const-wide v0, 0x4002666666666666L    # 2.3
+
+    .line 30
+    .line 31
+    .line 32
+    .line 33
+    .line 34
+    mul-double/2addr p4, v0
 
     .line 35
-    :goto_0
-    and-int/2addr v3, v8
+    add-double/2addr p4, p0
 
     .line 36
-    invoke-virtual {v4, v3, v5}, Lg94;->X(IZ)Z
+    invoke-static {p4, p5}, Ljava/lang/Math;->sin(D)D
 
     .line 37
     .line 38
     .line 39
-    move-result v3
+    move-result-wide p0
 
     .line 40
-    if-eqz v3, :cond_1
+    const-wide p4, 0x3fd3333333333333L    # 0.3
 
     .line 41
     .line 42
-    const v3, 0x7f10046f
-
     .line 43
     .line 44
     .line 45
-    new-array v5, v15, [Ljava/lang/Object;
+    mul-double/2addr p0, p4
+
+    .line 46
+    const-wide p4, 0x3fe6666666666666L    # 0.7
+
+    .line 47
+    .line 48
+    .line 49
+    .line 50
+    .line 51
+    add-double/2addr p0, p4
+
+    .line 52
+    mul-double/2addr p0, p2
+
+    .line 53
+    const-wide p2, 0x3fcc28f5c28f5c29L    # 0.22
+
+    .line 54
+    .line 55
+    .line 56
+    .line 57
+    .line 58
+    add-double/2addr p0, p2
+
+    .line 59
+    double-to-float p0, p0
+
+    .line 60
+    return p0
+.end method
+
+.method public static b(D)Lt2d;
+    .locals 8
+
+    .line 1
+    new-instance v0, Lt2d;
+
+    .line 2
+    .line 3
+    const-wide v4, 0x401199999999999aL    # 4.4
+
+    .line 4
+    .line 5
+    .line 6
+    .line 7
+    .line 8
+    const-wide v6, 0x3fd3333333333333L    # 0.3
+
+    .line 9
+    .line 10
+    .line 11
+    .line 12
+    .line 13
+    sget-object v3, Luqd;->a:Lu68;
+
+    .line 14
+    .line 15
+    move-wide v1, p0
+
+    .line 16
+    invoke-static/range {v1 .. v7}, Luqd;->c(DLu68;DD)F
+
+    .line 17
+    .line 18
+    .line 19
+    move-result p0
+
+    .line 20
+    const-wide v4, 0x4013333333333333L    # 4.8
+
+    .line 21
+    .line 22
+    .line 23
+    .line 24
+    .line 25
+    const-wide v6, 0x3ff199999999999aL    # 1.1
+
+    .line 26
+    .line 27
+    .line 28
+    .line 29
+    .line 30
+    sget-object v3, Luqd;->c:Lu68;
+
+    .line 31
+    .line 32
+    invoke-static/range {v1 .. v7}, Luqd;->c(DLu68;DD)F
+
+    .line 33
+    .line 34
+    .line 35
+    move-result p1
+
+    .line 36
+    invoke-static {p0, p1}, Ljava/lang/Math;->max(FF)F
+
+    .line 37
+    .line 38
+    .line 39
+    move-result p0
+
+    .line 40
+    const-wide v4, 0x4010666666666666L    # 4.1
+
+    .line 41
+    .line 42
+    .line 43
+    .line 44
+    .line 45
+    const-wide/high16 v6, 0x4000000000000000L    # 2.0
 
     .line 46
     .line 47
-    invoke-static {v3, v5}, Lkk6;->w(I[Ljava/lang/Object;)Ljava/lang/String;
+    sget-object v3, Luqd;->b:Lu68;
+
+    .line 48
+    .line 49
+    invoke-static/range {v1 .. v7}, Luqd;->c(DLu68;DD)F
+
+    .line 50
+    .line 51
+    .line 52
+    move-result p1
+
+    .line 53
+    invoke-direct {v0, p0, p1}, Lt2d;-><init>(FF)V
+
+    .line 54
+    .line 55
+    .line 56
+    return-object v0
+.end method
+
+.method public static final c(DLu68;DD)F
+    .locals 9
+
+    .line 1
+    iget-object v0, p2, Lu68;->X:Ljava/lang/Object;
+
+    .line 2
+    .line 3
+    iget-object p2, p2, Lu68;->Y:Ljava/lang/Object;
+
+    .line 4
+    .line 5
+    move-object v1, v0
+
+    .line 6
+    check-cast v1, Ljava/lang/Number;
+
+    .line 7
+    .line 8
+    invoke-virtual {v1}, Ljava/lang/Number;->doubleValue()D
+
+    .line 9
+    .line 10
+    .line 11
+    move-result-wide v1
+
+    .line 12
+    cmpg-double v1, p0, v1
+
+    .line 13
+    .line 14
+    if-lez v1, :cond_1
+
+    .line 15
+    .line 16
+    check-cast p2, Ljava/lang/Number;
+
+    .line 17
+    .line 18
+    invoke-virtual {p2}, Ljava/lang/Number;->doubleValue()D
+
+    .line 19
+    .line 20
+    .line 21
+    move-result-wide v1
+
+    .line 22
+    cmpl-double v1, p0, v1
+
+    .line 23
+    .line 24
+    if-ltz v1, :cond_0
+
+    .line 25
+    .line 26
+    goto :goto_0
+
+    .line 27
+    :cond_0
+    check-cast v0, Ljava/lang/Number;
+
+    .line 28
+    .line 29
+    invoke-virtual {v0}, Ljava/lang/Number;->doubleValue()D
+
+    .line 30
+    .line 31
+    .line 32
+    move-result-wide v1
+
+    .line 33
+    sub-double v1, p0, v1
+
+    .line 34
+    .line 35
+    const-wide v3, 0x3fbeb851eb851eb8L    # 0.12
+
+    .line 36
+    .line 37
+    .line 38
+    .line 39
+    .line 40
+    div-double/2addr v1, v3
+
+    .line 41
+    const-wide/high16 v3, 0x3ff0000000000000L    # 1.0
+
+    .line 42
+    .line 43
+    invoke-static {v3, v4, v1, v2}, Ljava/lang/Math;->min(DD)D
+
+    .line 44
+    .line 45
+    .line 46
+    move-result-wide v1
+
+    .line 47
+    invoke-virtual {p2}, Ljava/lang/Number;->doubleValue()D
 
     .line 48
     .line 49
     .line 50
-    move-result-object v3
+    move-result-wide v5
 
     .line 51
-    move-wide/from16 v16, v0
+    sub-double/2addr v5, p0
 
     .line 52
-    .line 53
-    sget-object v1, Lbtd;->Z:Lbtd;
+    const-wide v7, 0x3fc999999999999aL    # 0.2
 
+    .line 53
     .line 54
     .line 55
-    move v0, v8
-
     .line 56
-    iget-wide v8, v6, Lzrd;->w:D
-
     .line 57
+    div-double/2addr v5, v7
+
     .line 58
-    const/high16 v10, 0x40c00000    # 6.0f
+    invoke-static {v3, v4, v5, v6}, Ljava/lang/Math;->min(DD)D
 
     .line 59
     .line 60
-    const/16 v14, 0x14
-
     .line 61
+    move-result-wide v3
+
     .line 62
-    sget-object v18, Lez6;->X:Lez6;
+    mul-double/2addr v3, v1
 
     .line 63
-    .line 64
-    move-object/from16 v7, v18
+    invoke-virtual {v0}, Ljava/lang/Number;->doubleValue()D
 
+    .line 64
     .line 65
     .line 66
-    invoke-static/range {v7 .. v14}, Lisd;->i(Lhz6;DFJZI)Lhz6;
+    move-result-wide v0
 
     .line 67
+    sub-double v0, p0, v0
+
     .line 68
     .line 69
-    move-result-object v5
+    const-wide v5, 0x400921fb54442d18L    # Math.PI
 
     .line 70
-    iget-wide v7, v6, Lzrd;->w:D
-
     .line 71
     .line 72
-    const-wide/16 v9, 0x0
-
     .line 73
     .line 74
-    invoke-static {v5, v7, v8, v9, v10}, Lisd;->g(Lhz6;DD)Lhz6;
+    mul-double/2addr v0, v5
 
     .line 75
+    mul-double/2addr v0, p3
+
     .line 76
+    add-double/2addr v0, p5
+
     .line 77
-    move-result-object v5
+    invoke-static {v0, v1}, Ljava/lang/Math;->sin(D)D
 
     .line 78
-    move v7, v0
-
     .line 79
-    move-object v0, v3
-
     .line 80
-    move-object v3, v5
+    move-result-wide p2
 
     .line 81
-    const/16 v5, 0x230
+    invoke-static {p2, p3}, Ljava/lang/Math;->abs(D)D
 
     .line 82
     .line 83
-    move v14, v7
-
     .line 84
-    move-wide/from16 v7, v16
+    move-result-wide p2
 
     .line 85
-    .line 86
-    invoke-static/range {v0 .. v5}, Ldrd;->a(Ljava/lang/String;Lbtd;Lctd;Lhz6;Lg94;I)V
+    const-wide v0, 0x401d333333333333L    # 7.3
 
+    .line 86
     .line 87
     .line 88
     .line 89
-    const/16 v22, 0x0
-
     .line 90
+    mul-double/2addr p0, v0
+
     .line 91
-    const/16 v23, 0xd
+    const-wide/high16 v0, 0x4008000000000000L    # 3.0
 
     .line 92
     .line 93
-    const/16 v19, 0x0
+    mul-double/2addr p5, v0
 
     .line 94
+    add-double/2addr p5, p0
+
     .line 95
-    const/high16 v20, 0x41200000    # 10.0f
+    invoke-static {p5, p6}, Ljava/lang/Math;->sin(D)D
 
     .line 96
     .line 97
-    const/16 v21, 0x0
-
     .line 98
+    move-result-wide p0
+
     .line 99
-    invoke-static/range {v18 .. v23}, Lsca;->o0(Lhz6;FFFFI)Lhz6;
+    const-wide/high16 p4, 0x3fd0000000000000L    # 0.25
 
     .line 100
     .line 101
+    mul-double/2addr p0, p4
+
     .line 102
-    move-result-object v0
+    const-wide/high16 v0, 0x3fe8000000000000L    # 0.75
 
     .line 103
-    move/from16 v16, v14
-
     .line 104
+    add-double/2addr p0, v0
+
     .line 105
-    move v3, v15
+    const-wide v0, 0x3fe4cccccccccccdL    # 0.65
 
     .line 106
-    move-object/from16 v1, v18
-
     .line 107
     .line 108
-    move/from16 v26, v20
+    .line 109
+    .line 110
+    mul-double/2addr p2, v0
+
+    .line 111
+    mul-double/2addr p2, p0
+
+    .line 112
+    add-double/2addr p2, p4
+
+    .line 113
+    mul-double/2addr p2, v3
+
+    .line 114
+    double-to-float p0, p2
+
+    .line 115
+    return p0
+
+    .line 116
+    :cond_1
+    :goto_0
+    const/4 p0, 0x0
+
+    .line 117
+    return p0
+.end method
+
+.method public static d(Ljava/lang/String;Ljava/lang/String;DDD)Ljava/util/ArrayList;
+    .locals 12
+
+    .line 1
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 2
+    .line 3
+    .line 4
+    const/4 v0, 0x1
+
+    .line 5
+    new-array v0, v0, [C
+
+    .line 6
+    .line 7
+    const/16 v1, 0x20
+
+    .line 8
+    .line 9
+    const/4 v2, 0x0
+
+    .line 10
+    aput-char v1, v0, v2
+
+    .line 11
+    .line 12
+    const/4 v1, 0x6
+
+    .line 13
+    invoke-static {p1, v0, v1}, Lepb;->y1(Ljava/lang/CharSequence;[CI)Ljava/util/List;
+
+    .line 14
+    .line 15
+    .line 16
+    move-result-object v0
+
+    .line 17
+    new-instance v1, Ljava/util/ArrayList;
+
+    .line 18
+    .line 19
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    .line 20
+    .line 21
+    .line 22
+    invoke-interface {v0}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    .line 23
+    .line 24
+    .line 25
+    move-result-object v0
+
+    .line 26
+    :cond_0
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    .line 27
+    .line 28
+    .line 29
+    move-result v3
+
+    .line 30
+    if-eqz v3, :cond_1
+
+    .line 31
+    .line 32
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    .line 33
+    .line 34
+    .line 35
+    move-result-object v3
+
+    .line 36
+    move-object v4, v3
+
+    .line 37
+    check-cast v4, Ljava/lang/String;
+
+    .line 38
+    .line 39
+    invoke-virtual {v4}, Ljava/lang/String;->length()I
+
+    .line 40
+    .line 41
+    .line 42
+    move-result v4
+
+    .line 43
+    if-lez v4, :cond_0
+
+    .line 44
+    .line 45
+    invoke-virtual {v1, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 46
+    .line 47
+    .line 48
+    goto :goto_0
+
+    .line 49
+    :cond_1
+    new-instance v0, Ljava/util/ArrayList;
+
+    .line 50
+    .line 51
+    const/16 v3, 0xa
+
+    .line 52
+    .line 53
+    invoke-static {v1, v3}, Ldm1;->G0(Ljava/lang/Iterable;I)I
+
+    .line 54
+    .line 55
+    .line 56
+    move-result v3
+
+    .line 57
+    invoke-direct {v0, v3}, Ljava/util/ArrayList;-><init>(I)V
+
+    .line 58
+    .line 59
+    .line 60
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+
+    .line 61
+    .line 62
+    .line 63
+    move-result v3
+
+    .line 64
+    move v4, v2
+
+    .line 65
+    :goto_1
+    if-ge v4, v3, :cond_4
+
+    .line 66
+    .line 67
+    invoke-virtual {v1, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    .line 68
+    .line 69
+    .line 70
+    move-result-object v5
+
+    .line 71
+    add-int/lit8 v4, v4, 0x1
+
+    .line 72
+    .line 73
+    add-int/lit8 v6, v2, 0x1
+
+    .line 74
+    .line 75
+    if-ltz v2, :cond_3
+
+    .line 76
+    .line 77
+    check-cast v5, Ljava/lang/String;
+
+    .line 78
+    .line 79
+    new-instance v7, Ltqd;
+
+    .line 80
+    .line 81
+    sub-double v8, p4, p2
+
+    .line 82
+    .line 83
+    int-to-double v10, v2
+
+    .line 84
+    mul-double/2addr v8, v10
+
+    .line 85
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+
+    .line 86
+    .line 87
+    .line 88
+    move-result v10
+
+    .line 89
+    int-to-double v10, v10
+
+    .line 90
+    div-double/2addr v8, v10
+
+    .line 91
+    add-double/2addr v8, p2
+
+    .line 92
+    new-instance v10, Lb5d;
+
+    .line 93
+    .line 94
+    if-nez v2, :cond_2
+
+    .line 95
+    .line 96
+    const-string v2, ""
+
+    .line 97
+    .line 98
+    goto :goto_2
+
+    .line 99
+    :cond_2
+    const-string v2, " "
+
+    .line 100
+    .line 101
+    :goto_2
+    invoke-static {v2, v5}, Lv31;->m(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    .line 102
+    .line 103
+    .line 104
+    move-result-object v2
+
+    .line 105
+    invoke-direct {v10, p0, v2}, Lb5d;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 106
+    .line 107
+    .line 108
+    invoke-direct {v7}, Ljava/lang/Object;-><init>()V
 
     .line 109
     .line 110
-    iget-wide v14, v6, Lzrd;->x:D
-
     .line 111
+    iput-wide v8, v7, Ltqd;->a:D
+
     .line 112
-    const-wide/16 v17, 0x0
-
     .line 113
+    iput-object v10, v7, Ltqd;->b:Lq5d;
+
     .line 114
-    const/16 v20, 0x3c
-
     .line 115
-    .line 116
-    move/from16 v19, v16
 
+    .line 116
     .line 117
     .line 118
-    const/high16 v16, 0x40800000    # 4.0f
+    invoke-virtual {v0, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     .line 119
     .line 120
-    move/from16 v45, v13
-
     .line 121
+    move v2, v6
+
     .line 122
-    move-object v13, v0
+    goto :goto_1
 
     .line 123
-    move/from16 v0, v19
+    :cond_3
+    invoke-static {}, Lh66;->x0()V
 
     .line 124
     .line 125
-    move/from16 v19, v45
-
     .line 126
+    const/4 p0, 0x0
+
     .line 127
-    invoke-static/range {v13 .. v20}, Lisd;->i(Lhz6;DFJZI)Lhz6;
+    throw p0
 
     .line 128
+    :cond_4
+    new-instance v1, Ltqd;
+
     .line 129
     .line 130
-    move-result-object v13
+    new-instance v2, Lc5d;
 
     .line 131
-    move-object/from16 v18, v1
-
     .line 132
-    .line 133
-    move/from16 v14, v19
+    invoke-direct {v2, p0, p1}, Lc5d;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
+    .line 133
     .line 134
     .line 135
-    iget-wide v0, v6, Lzrd;->x:D
+    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
 
     .line 136
     .line 137
-    invoke-static {v13, v0, v1, v9, v10}, Lisd;->g(Lhz6;DD)Lhz6;
-
     .line 138
+    move-wide/from16 p0, p6
+
     .line 139
     .line 140
-    move-result-object v0
+    iput-wide p0, v1, Ltqd;->a:D
 
     .line 141
-    new-instance v1, Lxqd;
-
     .line 142
-    .line 143
-    invoke-direct {v1, v3}, Lxqd;-><init>(B)V
+    iput-object v2, v1, Ltqd;->b:Lq5d;
 
+    .line 143
     .line 144
+
     .line 145
     .line 146
-    iput-object v6, v1, Lxqd;->Y:Lzrd;
-
     .line 147
-    .line 148
-    iput-wide v7, v1, Lxqd;->Z:D
+    invoke-static {v0, v1}, Lcm1;->t1(Ljava/util/Collection;Ljava/lang/Object;)Ljava/util/ArrayList;
 
+    .line 148
     .line 149
     .line 150
-    iput-boolean v14, v1, Lxqd;->c0:Z
+    move-result-object p0
 
     .line 151
-    .line 152
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 153
-    .line 154
-    .line 155
-    const v13, 0x161649cd
-
-    .line 156
-    .line 157
-    .line 158
-    invoke-static {v13, v1, v4}, Ls87;->V(ILd84;Lg94;)Llp1;
-
-    .line 159
-    .line 160
-    .line 161
-    move-result-object v1
-
-    .line 162
-    const-string v13, "magnifyingglass"
-
-    .line 163
-    .line 164
-    const/16 v15, 0x186
-
-    .line 165
-    .line 166
-    invoke-static {v13, v0, v1, v4, v15}, Ldrd;->j(Ljava/lang/String;Lhz6;Llp1;Lg94;I)V
-
-    .line 167
-    .line 168
-    .line 169
-    move v0, v15
-
-    .line 170
-    iget-wide v14, v6, Lzrd;->z:D
-
-    .line 171
-    .line 172
-    move-object/from16 v13, v18
-
-    .line 173
-    .line 174
-    const-wide/16 v17, 0x0
-
-    .line 175
-    .line 176
-    invoke-static/range {v13 .. v20}, Lisd;->i(Lhz6;DFJZI)Lhz6;
-
-    .line 177
-    .line 178
-    .line 179
-    move-result-object v1
-
-    .line 180
-    move-object/from16 v18, v13
-
-    .line 181
-    .line 182
-    iget-wide v13, v6, Lzrd;->z:D
-
-    .line 183
-    .line 184
-    invoke-static {v1, v13, v14, v9, v10}, Lisd;->g(Lhz6;DD)Lhz6;
-
-    .line 185
-    .line 186
-    .line 187
-    move-result-object v1
-
-    .line 188
-    sget-object v13, Ll16;->l:Llp1;
-
-    .line 189
-    .line 190
-    const-string v14, "globe"
-
-    .line 191
-    .line 192
-    invoke-static {v14, v1, v13, v4, v0}, Ldrd;->j(Ljava/lang/String;Lhz6;Llp1;Lg94;I)V
-
-    .line 193
-    .line 194
-    .line 195
-    iget-wide v14, v6, Lzrd;->A:D
-
-    .line 196
-    .line 197
-    move-object/from16 v13, v18
-
-    .line 198
-    .line 199
-    const-wide/16 v17, 0x0
-
-    .line 200
-    .line 201
-    invoke-static/range {v13 .. v20}, Lisd;->i(Lhz6;DFJZI)Lhz6;
-
-    .line 202
-    .line 203
-    .line 204
-    move-result-object v1
-
-    .line 205
-    move-object/from16 v18, v13
-
-    .line 206
-    .line 207
-    move/from16 v13, v19
-
-    .line 208
-    .line 209
-    iget-wide v14, v6, Lzrd;->A:D
-
-    .line 210
-    .line 211
-    invoke-static {v1, v14, v15, v9, v10}, Lisd;->g(Lhz6;DD)Lhz6;
-
-    .line 212
-    .line 213
-    .line 214
-    move-result-object v1
-
-    .line 215
-    new-instance v14, Lxqd;
-
-    .line 216
-    .line 217
-    const/4 v15, 0x1
-
-    .line 218
-    invoke-direct {v14, v15}, Lxqd;-><init>(B)V
-
-    .line 219
-    .line 220
-    .line 221
-    iput-object v6, v14, Lxqd;->Y:Lzrd;
-
-    .line 222
-    .line 223
-    iput-wide v7, v14, Lxqd;->Z:D
-
-    .line 224
-    .line 225
-    iput-boolean v13, v14, Lxqd;->c0:Z
-
-    .line 226
-    .line 227
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 228
-    .line 229
-    .line 230
-    const v15, -0xa791bfb
-
-    .line 231
-    .line 232
-    .line 233
-    invoke-static {v15, v14, v4}, Ls87;->V(ILd84;Lg94;)Llp1;
-
-    .line 234
-    .line 235
-    .line 236
-    move-result-object v14
-
-    .line 237
-    const-string v15, "pencil"
-
-    .line 238
-    .line 239
-    invoke-static {v15, v1, v14, v4, v0}, Ldrd;->j(Ljava/lang/String;Lhz6;Llp1;Lg94;I)V
-
-    .line 240
-    .line 241
-    .line 242
-    iget-wide v14, v6, Lzrd;->C:D
-
-    .line 243
-    .line 244
-    move-object/from16 v1, v18
-
-    .line 245
-    .line 246
-    const-wide/16 v17, 0x0
-
-    .line 247
-    .line 248
-    move-object v13, v1
-
-    .line 249
-    invoke-static/range {v13 .. v20}, Lisd;->i(Lhz6;DFJZI)Lhz6;
-
-    .line 250
-    .line 251
-    .line 252
-    move-result-object v1
-
-    .line 253
-    move-object/from16 v32, v4
-
-    .line 254
-    .line 255
-    move-object v14, v13
-
-    .line 256
-    move/from16 v13, v19
-
-    .line 257
-    .line 258
-    iget-wide v3, v6, Lzrd;->C:D
-
-    .line 259
-    .line 260
-    invoke-static {v1, v3, v4, v9, v10}, Lisd;->g(Lhz6;DD)Lhz6;
-
-    .line 261
-    .line 262
-    .line 263
-    move-result-object v1
-
-    .line 264
-    sget-object v3, Ll16;->m:Llp1;
-
-    .line 265
-    .line 266
-    const-string v4, "camera.viewfinder"
-
-    .line 267
-    .line 268
-    move-object/from16 v15, v32
-
-    .line 269
-    .line 270
-    invoke-static {v4, v1, v3, v15, v0}, Ldrd;->j(Ljava/lang/String;Lhz6;Llp1;Lg94;I)V
-
-    .line 271
-    .line 272
-    .line 273
-    const v1, 0x7f100470
-
-    .line 274
-    .line 275
-    .line 276
-    const/4 v3, 0x0
-
-    .line 277
-    new-array v4, v3, [Ljava/lang/Object;
-
-    .line 278
-    .line 279
-    invoke-static {v1, v4}, Lkk6;->w(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    .line 280
-    .line 281
-    .line 282
-    move-result-object v1
-
-    .line 283
-    invoke-static {v1}, Lysd;->d(Ljava/lang/String;)Ljava/util/ArrayList;
-
-    .line 284
-    .line 285
-    .line 286
-    move-result-object v16
-
-    .line 287
-    iget-wide v3, v6, Lzrd;->E:D
-
-    .line 288
-    .line 289
-    sget-wide v19, Ldrd;->a:J
-
-    .line 290
-    .line 291
-    sget-object v21, Lep7;->b:Lp14;
-
-    .line 292
-    .line 293
-    const/16 v22, 0x8
-
-    .line 294
-    .line 295
-    move-wide/from16 v17, v3
-
-    .line 296
-    .line 297
-    invoke-static/range {v16 .. v22}, Llab;->o(Ljava/util/ArrayList;DJLj14;I)Lyt;
-
-    .line 298
-    .line 299
-    .line 300
-    move-result-object v1
-
-    .line 301
-    const/high16 v3, 0x41500000    # 13.0f
-
-    .line 302
-    .line 303
-    const/4 v4, 0x6
-
-    .line 304
-    const/4 v0, 0x0
-
-    .line 305
-    invoke-static {v3, v0, v0, v4}, Ldrd;->l(FLm24;Lj14;I)Lmyb;
-
-    .line 306
-    .line 307
-    .line 308
-    move-result-object v27
-
-    .line 309
-    const/16 v0, 0x13
-
-    .line 310
-    .line 311
-    invoke-static {v0}, Ldda;->i0(I)J
-
-    .line 312
-    .line 313
-    .line 314
-    move-result-wide v38
-
-    .line 315
-    const/16 v41, 0x0
-
-    .line 316
-    .line 317
-    const v42, 0xfdffff
-
-    .line 318
-    .line 319
-    .line 320
-    const-wide/16 v28, 0x0
-
-    .line 321
-    .line 322
-    const-wide/16 v30, 0x0
-
-    .line 323
-    .line 324
-    const/16 v32, 0x0
-
-    .line 325
-    .line 326
-    const/16 v33, 0x0
-
-    .line 327
-    .line 328
-    const/16 v34, 0x0
-
-    .line 329
-    .line 330
-    const-wide/16 v35, 0x0
-
-    .line 331
-    .line 332
-    const/16 v37, 0x0
-
-    .line 333
-    .line 334
-    const/16 v40, 0x0
-
-    .line 335
-    .line 336
-    invoke-static/range {v27 .. v42}, Lmyb;->a(Lmyb;JJLm24;Lj14;Ljava/lang/String;JIJLvt5;II)Lmyb;
-
-    .line 337
-    .line 338
-    .line 339
-    move-result-object v31
-
-    .line 340
-    const/high16 v0, 0x3f800000    # 1.0f
-
-    .line 341
-    .line 342
-    invoke-static {v14, v0}, Ll8b;->f(Lhz6;F)Lhz6;
-
-    .line 343
-    .line 344
-    .line 345
-    move-result-object v24
-
-    .line 346
-    const/high16 v28, 0x40800000    # 4.0f
-
-    .line 347
-    .line 348
-    const/16 v29, 0x5
-
-    .line 349
-    .line 350
-    const/16 v25, 0x0
-
-    .line 351
-    .line 352
-    const/16 v27, 0x0
-
-    .line 353
-    .line 354
-    invoke-static/range {v24 .. v29}, Lsca;->o0(Lhz6;FFFFI)Lhz6;
-
-    .line 355
-    .line 356
-    .line 357
-    move-result-object v0
-
-    .line 358
-    move/from16 v36, v26
-
-    .line 359
-    .line 360
-    iget-wide v3, v6, Lzrd;->D:D
-
-    .line 361
-    .line 362
-    invoke-static {v0, v3, v4, v9, v10}, Lisd;->g(Lhz6;DD)Lhz6;
-
-    .line 363
-    .line 364
-    .line 365
-    move-result-object v0
-
-    .line 366
-    const/16 v34, 0x0
-
-    .line 367
-    .line 368
-    const v35, 0x3fffc
-
-    .line 369
-    .line 370
-    .line 371
-    const-wide/16 v16, 0x0
-
-    .line 372
-    .line 373
-    const-wide/16 v18, 0x0
-
-    .line 374
-    .line 375
-    const-wide/16 v20, 0x0
-
-    .line 376
-    .line 377
-    const/16 v22, 0x0
-
-    .line 378
-    .line 379
-    const-wide/16 v23, 0x0
-
-    .line 380
-    .line 381
-    const/16 v25, 0x0
-
-    .line 382
-    .line 383
-    const/16 v26, 0x0
-
-    .line 384
-    .line 385
-    const/16 v27, 0x0
-
-    .line 386
-    .line 387
-    const/16 v28, 0x0
-
-    .line 388
-    .line 389
-    const/16 v29, 0x0
-
-    .line 390
-    .line 391
-    const/16 v30, 0x0
-
-    .line 392
-    .line 393
-    const/16 v33, 0x0
-
-    .line 394
-    .line 395
-    move-object/from16 v32, v14
-
-    .line 396
-    .line 397
-    move-object v14, v1
-
-    .line 398
-    move-object/from16 v1, v32
-
-    .line 399
-    .line 400
-    move-object/from16 v32, v15
-
-    .line 401
-    .line 402
-    move-object v15, v0
-
-    .line 403
-    invoke-static/range {v14 .. v35}, Llxb;->c(Lyt;Lhz6;JJJLprb;JIZIILjava/util/Map;Lo74;Lmyb;Lg94;III)V
-
-    .line 404
-    .line 405
-    .line 406
-    move-object/from16 v4, v32
-
-    .line 407
-    .line 408
-    const v0, 0x7f100471
-
-    .line 409
-    .line 410
-    .line 411
-    const/4 v3, 0x0
-
-    .line 412
-    new-array v3, v3, [Ljava/lang/Object;
-
-    .line 413
-    .line 414
-    invoke-static {v0, v3}, Lkk6;->w(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    .line 415
-    .line 416
-    .line 417
-    move-result-object v0
-
-    .line 418
-    move-object/from16 v18, v1
-
-    .line 419
-    .line 420
-    sget-object v1, Lbtd;->c0:Lbtd;
-
-    .line 421
-    .line 422
-    const/16 v22, 0x0
-
-    .line 423
-    .line 424
-    const/16 v23, 0xd
-
-    .line 425
-    .line 426
-    const/16 v19, 0x0
-
-    .line 427
-    .line 428
-    const/high16 v20, 0x41600000    # 14.0f
-
-    .line 429
-    .line 430
-    const/16 v21, 0x0
-
-    .line 431
-    .line 432
-    invoke-static/range {v18 .. v23}, Lsca;->o0(Lhz6;FFFFI)Lhz6;
-
-    .line 433
-    .line 434
-    .line 435
-    move-result-object v3
-
-    .line 436
-    move-wide/from16 v16, v7
-
-    .line 437
-    .line 438
-    move-wide v14, v9
-
-    .line 439
-    iget-wide v8, v6, Lzrd;->F:D
-
-    .line 440
-    .line 441
-    const/high16 v10, 0x40c00000    # 6.0f
-
-    .line 442
-    .line 443
-    move-wide/from16 v19, v14
-
-    .line 444
-    .line 445
-    const/16 v14, 0x14
-
-    .line 446
-    .line 447
-    move-object/from16 p0, v0
-
-    .line 448
-    .line 449
-    move-object/from16 p2, v1
-
-    .line 450
-    .line 451
-    move-object v7, v3
-
-    .line 452
-    move-wide/from16 v43, v16
-
-    .line 453
-    .line 454
-    move-wide/from16 v0, v19
-
-    .line 455
-    .line 456
-    invoke-static/range {v7 .. v14}, Lisd;->i(Lhz6;DFJZI)Lhz6;
-
-    .line 457
-    .line 458
-    .line 459
-    move-result-object v3
-
-    .line 460
-    iget-wide v7, v6, Lzrd;->F:D
-
-    .line 461
-    .line 462
-    invoke-static {v3, v7, v8, v0, v1}, Lisd;->g(Lhz6;DD)Lhz6;
-
-    .line 463
-    .line 464
-    .line 465
-    move-result-object v3
-
-    .line 466
-    move-wide v7, v0
-
-    .line 467
-    const/16 v9, 0x186
-
-    .line 468
-    .line 469
-    move-object/from16 v0, p0
-
-    .line 470
-    .line 471
-    move-object/from16 v1, p2
-
-    .line 472
-    .line 473
-    invoke-static/range {v0 .. v5}, Ldrd;->a(Ljava/lang/String;Lbtd;Lctd;Lhz6;Lg94;I)V
-
-    .line 474
-    .line 475
-    .line 476
-    const/16 v19, 0x0
-
-    .line 477
-    .line 478
-    move/from16 v20, v36
-
-    .line 479
-    .line 480
-    invoke-static/range {v18 .. v23}, Lsca;->o0(Lhz6;FFFFI)Lhz6;
-
-    .line 481
-    .line 482
-    .line 483
-    move-result-object v0
-
-    .line 484
-    iget-wide v14, v6, Lzrd;->G:D
-
-    .line 485
-    .line 486
-    const-wide/16 v17, 0x0
-
-    .line 487
-    .line 488
-    const/16 v20, 0x3c
-
-    .line 489
-    .line 490
-    const/high16 v16, 0x40800000    # 4.0f
-
-    .line 491
-    .line 492
-    move/from16 v19, v13
-
-    .line 493
-    .line 494
-    move-object v13, v0
-
-    .line 495
-    invoke-static/range {v13 .. v20}, Lisd;->i(Lhz6;DFJZI)Lhz6;
-
-    .line 496
-    .line 497
-    .line 498
-    move-result-object v0
-
-    .line 499
-    move/from16 v13, v19
-
-    .line 500
-    .line 501
-    iget-wide v1, v6, Lzrd;->G:D
-
-    .line 502
-    .line 503
-    invoke-static {v0, v1, v2, v7, v8}, Lisd;->g(Lhz6;DD)Lhz6;
-
-    .line 504
-    .line 505
-    .line 506
-    move-result-object v0
-
-    .line 507
-    new-instance v1, Lyqd;
-
-    .line 508
-    .line 509
-    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
-
-    .line 510
-    .line 511
-    .line 512
-    move-wide/from16 v7, v43
-
-    .line 513
-    .line 514
-    iput-wide v7, v1, Lyqd;->X:D
-
-    .line 515
-    .line 516
-    iput-boolean v13, v1, Lyqd;->Y:Z
-
-    .line 517
-    .line 518
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 519
-    .line 520
-    .line 521
-    const v2, 0x5e4a2707
-
-    .line 522
-    .line 523
-    .line 524
-    invoke-static {v2, v1, v4}, Ls87;->V(ILd84;Lg94;)Llp1;
-
-    .line 525
-    .line 526
-    .line 527
-    move-result-object v1
-
-    .line 528
-    const-string v2, "terminal"
-
-    .line 529
-    .line 530
-    invoke-static {v2, v0, v1, v4, v9}, Ldrd;->j(Ljava/lang/String;Lhz6;Llp1;Lg94;I)V
-
-    .line 531
-    .line 532
-    .line 533
-    goto :goto_1
-
-    .line 534
-    :cond_1
-    invoke-virtual {v4}, Lg94;->a0()V
-
-    .line 535
-    .line 536
-    .line 537
-    :goto_1
-    sget-object v0, Lelc;->a:Lelc;
-
-    .line 538
-    .line 539
-    return-object v0
+    return-object p0
 .end method

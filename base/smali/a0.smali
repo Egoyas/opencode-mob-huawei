@@ -1,10 +1,10 @@
 .class public abstract La0;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
 .implements Ljava/util/Collection;
-.implements Lii5;
+.implements Ltj5;
 
 
 # virtual methods
@@ -123,7 +123,7 @@
     move-result-object v0
 
     .line 23
-    invoke-static {v0, p1}, Lrd5;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+    invoke-static {v0, p1}, Lef5;->a0(Ljava/lang/Object;Ljava/lang/Object;)Z
 
     .line 24
     .line 25
@@ -344,7 +344,7 @@
     .locals 0
 
     .line 9
-    invoke-static {p0}, Lao8;->Q0(Ljava/util/Collection;)[Ljava/lang/Object;
+    invoke-static {p0}, Lda8;->T(Ljava/util/Collection;)[Ljava/lang/Object;
 
     move-result-object p0
 
@@ -360,7 +360,7 @@
     .line 2
     .line 3
     .line 4
-    invoke-static {p0, p1}, Lao8;->R0(Ljava/util/Collection;[Ljava/lang/Object;)[Ljava/lang/Object;
+    invoke-static {p0, p1}, Lda8;->U(Ljava/util/Collection;[Ljava/lang/Object;)[Ljava/lang/Object;
 
     .line 5
     .line 6
@@ -391,7 +391,6 @@
 
     .line 8
     .line 9
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 10
     .line 11
@@ -415,7 +414,7 @@
     move-object v0, p0
 
     .line 21
-    invoke-static/range {v0 .. v5}, Lol1;->P0(Ljava/lang/Iterable;Ljava/lang/CharSequence;Ljava/lang/String;Ljava/lang/String;Lo74;I)Ljava/lang/String;
+    invoke-static/range {v0 .. v5}, Lcm1;->k1(Ljava/lang/Iterable;Ljava/lang/CharSequence;Ljava/lang/String;Ljava/lang/String;Li84;I)Ljava/lang/String;
 
     .line 22
     .line 23

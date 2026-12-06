@@ -1,16 +1,16 @@
 .class public Landroidx/emoji2/text/EmojiCompatInitializer;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
-.implements Lq85;
+.implements Laa5;
 
 
 # annotations
 .annotation system Ldalvik/annotation/Signature;
     value = {
         "Ljava/lang/Object;",
-        "Lq85;"
+        "Laa5;"
     }
 .end annotation
 
@@ -53,11 +53,11 @@
     .locals 2
 
     .line 1
-    new-instance p0, Lw14;
+    new-instance p0, Lr24;
 
     .line 2
     .line 3
-    new-instance v0, Lko0;
+    new-instance v0, Lwo0;
 
     .line 4
     .line 5
@@ -74,16 +74,15 @@
     move-result-object v1
 
     .line 12
-    iput-object v1, v0, Lko0;->a:Landroid/content/Context;
+    iput-object v1, v0, Lwo0;->a:Landroid/content/Context;
 
     .line 13
     .line 14
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 15
     .line 16
     .line 17
-    invoke-direct {p0, v0}, Lw14;-><init>(Ltf3;)V
+    invoke-direct {p0, v0}, Lcg3;-><init>(Lfg3;)V
 
     .line 18
     .line 19
@@ -91,11 +90,11 @@
     const/4 v0, 0x1
 
     .line 21
-    iput-boolean v0, p0, Lw14;->b:Z
+    iput-boolean v0, p0, Lcg3;->a:Z
 
     .line 22
     .line 23
-    sget-object v0, Luf3;->j:Luf3;
+    sget-object v0, Lgg3;->j:Lgg3;
 
     .line 24
     .line 25
@@ -103,7 +102,7 @@
 
     .line 26
     .line 27
-    sget-object v0, Luf3;->i:Ljava/lang/Object;
+    sget-object v0, Lgg3;->i:Ljava/lang/Object;
 
     .line 28
     .line 29
@@ -111,7 +110,7 @@
 
     .line 30
     :try_start_0
-    sget-object v1, Luf3;->j:Luf3;
+    sget-object v1, Lgg3;->j:Lgg3;
 
     .line 31
     .line 32
@@ -119,16 +118,16 @@
 
     .line 33
     .line 34
-    new-instance v1, Luf3;
+    new-instance v1, Lgg3;
 
     .line 35
     .line 36
-    invoke-direct {v1, p0}, Luf3;-><init>(Lw14;)V
+    invoke-direct {v1, p0}, Lgg3;-><init>(Lr24;)V
 
     .line 37
     .line 38
     .line 39
-    sput-object v1, Luf3;->j:Luf3;
+    sput-object v1, Lgg3;->j:Lgg3;
 
     .line 40
     .line 41
@@ -161,7 +160,7 @@
     .line 48
     :cond_1
     :goto_2
-    invoke-static {p1}, Laz;->z(Landroid/content/Context;)Laz;
+    invoke-static {p1}, Ldz;->x(Landroid/content/Context;)Ldz;
 
     .line 49
     .line 50
@@ -178,7 +177,7 @@
     .line 55
     .line 56
     .line 57
-    sget-object v0, Laz;->e0:Ljava/lang/Object;
+    sget-object v0, Ldz;->e0:Ljava/lang/Object;
 
     .line 58
     .line 59
@@ -186,7 +185,7 @@
 
     .line 60
     :try_start_1
-    iget-object v1, p0, Laz;->Y:Ljava/lang/Object;
+    iget-object v1, p0, Ldz;->Y:Ljava/lang/Object;
 
     .line 61
     .line 62
@@ -215,7 +214,7 @@
     .line 73
     .line 74
     .line 75
-    invoke-virtual {p0, p1, v1}, Laz;->u(Ljava/lang/Class;Ljava/util/HashSet;)Ljava/lang/Object;
+    invoke-virtual {p0, p1, v1}, Ldz;->r(Ljava/lang/Class;Ljava/util/HashSet;)Ljava/lang/Object;
 
     .line 76
     .line 77
@@ -240,11 +239,11 @@
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
     .line 83
-    check-cast v1, Lys5;
+    check-cast v1, Liu5;
 
     .line 84
     .line 85
-    invoke-interface {v1}, Lys5;->g()Lbt5;
+    invoke-interface {v1}, Liu5;->g()Llu5;
 
     .line 86
     .line 87
@@ -252,7 +251,7 @@
     move-result-object p0
 
     .line 89
-    new-instance p1, Lvf3;
+    new-instance p1, Lhg3;
 
     .line 90
     .line 91
@@ -261,16 +260,15 @@
     .line 92
     .line 93
     .line 94
-    iput-object p0, p1, Lvf3;->X:Lbt5;
+    iput-object p0, p1, Lhg3;->X:Llu5;
 
     .line 95
     .line 96
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 97
     .line 98
     .line 99
-    invoke-virtual {p0, p1}, Lbt5;->a(Lxs5;)V
+    invoke-virtual {p0, p1}, Llu5;->a(Lhu5;)V
 
     .line 100
     .line 101

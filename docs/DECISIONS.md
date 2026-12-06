@@ -265,3 +265,63 @@ WindowManager (HOME→back, реальное закрытие IME) — тако�
 плотности, чистота манифеста, `check_built` (65 426+390+579 методов, minSdk 31).
 Дым-тест на Pura 70: установка одним файлом поверх набора сплитов — Success,
 сплиты заменены, русская локализация на месте, крашей нет.
+
+## 15. Диктовка: облачный путь Google TTS на Pura 70 (API 31)
+
+On-device распознавание (`createOnDeviceSpeechRecognizer`, API 33) на Pura 70
+не работает: Google TTS (GMS = microG) не ставит офлайн-пакет ru-RU, Soda падает
+с `LANGUAGE_PACK_ERROR` (код 12) → «Не удалось распознать диктовку (ошибка 12)».
+Решение — перевести диктовку на облачный путь: 3 сайта
+`createOnDeviceSpeechRecognizer(Context)` (`ab.smali` ×2 — проба
+`checkRecognitionSupport` и основной распознаватель обёртки `ne6`; `mwa.smali`
+×1 — второй поток диктовки) заменены на `createSpeechRecognizer(Context)` — тот
+же контракт, облачное распознавание Google TTS работает через сеть.
+
+Дальше по итогам тестов на устройстве:
+
+- **Системный распознаватель.** `createSpeechRecognizer(Context)` без компонента
+  резолвит `Settings.Secure.voice_recognition_service`, которым на Pura 70
+  оказалась заглушка
+  `com.huawei.hiassistantoversea/.voice.service.FakeRecognitionService`
+  (принимает `startListening`, результатов не возвращает → спиннер → fail).
+  Рабочий путь — обратимая системная настройка (не в приложении):
+  `adb shell settings put secure voice_recognition_service
+  com.google.android.tts/...GoogleTTSRecognitionService`; настройка обязательна
+  для этого пути и должна оставаться активной. Как вариант на будущее —
+  перегрузка `createSpeechRecognizer(Context, ComponentName)`.
+- **`PREFER_OFFLINE`.** Приложение само ставит в интент `startListening`
+  `android.speech.extra.PREFER_OFFLINE=true` (`mf.smali`, метод `v`, сайт у
+  `putExtra(PREFER_OFFLINE)`, строки ~4339); Google TTS выполняет её и включает
+  офлайн-движок Soda без запасного пути в облако → снова `LANGUAGE_PACK_ERROR`.
+  Правка: значение `PREFER_OFFLINE` заменено с v7(1) на 0 —
+  `const/4 v7, 0x0` перед `putExtra` (`PARTIAL_RESULTS` на той же v7 не
+  трогается).
+- **Регрессия `v7`.** В `mf.v()` регистр `v7` без переназначений сквозной:
+  `PARTIAL_RESULTS` → `PREFER_OFFLINE` → `AUDIO_SOURCE_CHANNEL_COUNT`. Замена v7
+  на 0 обнуляла и channel count → Google TTS (`kvt.smali`) при канале ≠ 1/2
+  отбрасывал FD-источник (`EXTRA_AUDIO_SOURCE`), открывал свой микрофон → HPS
+  глушил его (лог `[HPS] com.google.android.tts is silenced, not on
+  Recording`) → облако получало тишину и `NO_SPEECH_DETECTED` (0 гипотез).
+  Фикс: сразу после `putExtra(PREFER_OFFLINE, false)` восстановлен
+  `const/4 v7, 0x1` перед блоком `android.speech.extra.AUDIO_SOURCE`;
+  `CHANNEL_COUNT` снова = 1.
+- **Ключи аудио на API 31.** Стандартный `android.speech.extra.AUDIO_SOURCE`
+  (PFD) Google TTS читает только при `cbs.b() == true`, а тот возвращает true
+  только на SDK ≥ 32 (Android 12L+); на API 31 ветка чтения пропускается без
+  логов, FD берётся только из `com.google.recognition.extra.*`. Правка в
+  `mf.smali` (тот же сайт): помимо стандартных дублируются
+  `com.google.recognition.extra.AUDIO_SOURCE` (читающий конец пайпа, `pipe[0]`),
+  `AUDIO_SOURCE_CHANNEL_COUNT` = 1 и `AUDIO_SOURCE_SAMPLING_RATE` = 0x3e80
+  (16000). После правки Google TTS принимает пайп:
+  `ALT.ExtSessionProvider: #audio# create external(PFD) session`,
+  `ALT.PFDAudioSource: open audio source` / `createAudioPfdStream`, свой
+  микрофон не открывает (строк «is silenced» нет), `onStartOfSpeech`/
+  `onEndOfSpeech` срабатывают, облако возвращает `FinalS3RespProcessor: final
+  result, 1 hypothesis` → `#onResults withSpeech: true` — текст диктовки
+  появляется в поле ввода.
+
+Связанные факты: `RecognitionSupport.getInstalledOnDeviceLanguages` возвращает
+локаль устройства (иначе `skb.b()` бросает ps2 до распознавания); репак-заглушка
+`A31.triggerModelDownload(..., ModelDownloadListener)` вызывает `onError(5)`
+(«Couldn't install the dictation language (5)») — оставлена как есть, т.к.
+реальная установка пакета на этом устройстве невозможна.

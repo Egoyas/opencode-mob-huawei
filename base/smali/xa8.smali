@@ -1,10 +1,10 @@
 .class public abstract Lxa8;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
 # static fields
-.field public static final a:Lfnb;
+.field public static final a:Lgub;
 
 
 # direct methods
@@ -25,16 +25,16 @@
     .line 6
     .line 7
     .line 8
-    new-instance v1, Lfnb;
+    new-instance v1, Lgub;
 
     .line 9
     .line 10
-    invoke-direct {v1, v0}, Lfnb;-><init>(Lm74;)V
+    invoke-direct {v1, v0}, Lgub;-><init>(Lg84;)V
 
     .line 11
     .line 12
     .line 13
-    sput-object v1, Lxa8;->a:Lfnb;
+    sput-object v1, Lxa8;->a:Lgub;
 
     .line 14
     .line 15
@@ -50,7 +50,7 @@
     .line 2
     .line 3
     .line 4
-    invoke-static {}, Ltj5;->a()Z
+    invoke-static {}, Lel5;->a()Z
 
     .line 5
     .line 6
@@ -62,7 +62,7 @@
 
     .line 9
     .line 10
-    sget-boolean v0, Lf3e;->w:Z
+    sget-boolean v0, Lni0;->u:Z
 
     .line 11
     .line 12
@@ -94,7 +94,7 @@
     move-result-object v3
 
     .line 26
-    invoke-static {v2, v3}, Lrd5;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+    invoke-static {v2, v3}, Lef5;->a0(Ljava/lang/Object;Ljava/lang/Object;)Z
 
     .line 27
     .line 28
@@ -119,11 +119,11 @@
 
     .line 38
     :cond_0
-    sget-object v2, Lxa8;->a:Lfnb;
+    sget-object v2, Lxa8;->a:Lgub;
 
     .line 39
     .line 40
-    invoke-virtual {v2}, Lfnb;->getValue()Ljava/lang/Object;
+    invoke-virtual {v2}, Lgub;->getValue()Ljava/lang/Object;
 
     .line 41
     .line 42
@@ -135,31 +135,30 @@
 
     .line 45
     .line 46
-    new-instance v3, Lv21;
+    new-instance v3, Li31;
 
     .line 47
     .line 48
     const/4 v4, 0x2
 
     .line 49
-    invoke-direct {v3, v4}, Lv21;-><init>(B)V
+    invoke-direct {v3, v4}, Li31;-><init>(B)V
 
     .line 50
     .line 51
     .line 52
-    iput-object p0, v3, Lv21;->Z:Ljava/lang/Object;
+    iput-object p0, v3, Li31;->Z:Ljava/lang/Object;
 
     .line 53
     .line 54
-    iput-wide v0, v3, Lv21;->Y:J
+    iput-wide v0, v3, Li31;->Y:J
 
     .line 55
     .line 56
-    iput-object p1, v3, Lv21;->c0:Ljava/lang/Object;
+    iput-object p1, v3, Li31;->c0:Ljava/lang/Object;
 
     .line 57
     .line 58
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 59
     .line 60

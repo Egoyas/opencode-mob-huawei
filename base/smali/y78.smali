@@ -1,144 +1,211 @@
 .class public final Ly78;
-.super Llz6;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.super Ly07;
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
-
-# annotations
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "Llz6;"
-    }
-.end annotation
+# interfaces
+.implements Lrm5;
 
 
 # instance fields
-.field public X:Le4;
+.field public n0:F
+
+.field public o0:Lp78;
 
 
 # virtual methods
-.method public final b()Lgz6;
-    .locals 1
+.method public final g(Lxm6;Lom6;J)Lum6;
+    .locals 4
 
     .line 1
-    new-instance v0, Lx78;
+    iget-object v0, p0, Ly78;->o0:Lp78;
 
     .line 2
     .line 3
-    iget-object p0, p0, Ly78;->X:Le4;
+    const v1, 0x7fffffff
 
     .line 4
     .line 5
-    invoke-direct {v0}, Lgz6;-><init>()V
-
     .line 6
-    .line 7
-    .line 8
-    iput-object p0, v0, Lx78;->n0:Le4;
-
-    .line 9
-    .line 10
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 11
-    .line 12
-    .line 13
-    return-object v0
-.end method
-
-.method public final c(Lgz6;)V
-    .locals 0
-
-    .line 1
-    check-cast p1, Lx78;
-
-    .line 2
-    .line 3
-    iget-object p0, p0, Ly78;->X:Le4;
-
-    .line 4
-    .line 5
-    iput-object p0, p1, Lx78;->n0:Le4;
-
-    .line 6
-    .line 7
-    invoke-static {p1}, Leqa;->e0(Ldt9;)V
-
-    .line 8
-    .line 9
-    .line 10
-    return-void
-.end method
-
-.method public final equals(Ljava/lang/Object;)Z
-    .locals 1
-
-    .line 1
-    if-ne p0, p1, :cond_0
-
-    .line 2
-    .line 3
-    goto :goto_0
-
-    .line 4
-    :cond_0
-    instance-of v0, p1, Ly78;
-
-    .line 5
-    .line 6
-    if-nez v0, :cond_1
+    if-eqz v0, :cond_0
 
     .line 7
     .line 8
-    goto :goto_1
+    invoke-virtual {v0}, Lp78;->getValue()Ljava/lang/Object;
 
     .line 9
-    :cond_1
-    iget-object p0, p0, Ly78;->X:Le4;
-
     .line 10
     .line 11
-    check-cast p1, Ly78;
+    move-result-object v2
 
     .line 12
-    .line 13
-    iget-object p1, p1, Ly78;->X:Le4;
+    check-cast v2, Ljava/lang/Number;
 
+    .line 13
     .line 14
-    .line 15
-    if-ne p0, p1, :cond_2
+    invoke-virtual {v2}, Ljava/lang/Number;->intValue()I
 
+    .line 15
     .line 16
     .line 17
-    :goto_0
-    const/4 p0, 0x1
+    move-result v2
 
     .line 18
-    return p0
+    if-eq v2, v1, :cond_0
 
     .line 19
-    :cond_2
-    :goto_1
-    const/4 p0, 0x0
-
     .line 20
-    return p0
-.end method
+    invoke-virtual {v0}, Lp78;->getValue()Ljava/lang/Object;
 
-.method public final hashCode()I
-    .locals 0
+    .line 21
+    .line 22
+    .line 23
+    move-result-object v0
 
-    .line 1
-    iget-object p0, p0, Ly78;->X:Le4;
+    .line 24
+    check-cast v0, Ljava/lang/Number;
 
-    .line 2
-    .line 3
-    invoke-virtual {p0}, Ljava/lang/Object;->hashCode()I
+    .line 25
+    .line 26
+    invoke-virtual {v0}, Ljava/lang/Number;->floatValue()F
 
-    .line 4
-    .line 5
-    .line 6
+    .line 27
+    .line 28
+    .line 29
+    move-result v0
+
+    .line 30
+    iget p0, p0, Ly78;->n0:F
+
+    .line 31
+    .line 32
+    mul-float/2addr v0, p0
+
+    .line 33
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    .line 34
+    .line 35
+    .line 36
     move-result p0
 
-    .line 7
-    return p0
+    .line 37
+    goto :goto_0
+
+    .line 38
+    :cond_0
+    move p0, v1
+
+    .line 39
+    :goto_0
+    invoke-static {p3, p4}, Lh52;->l(J)I
+
+    .line 40
+    .line 41
+    .line 42
+    move-result v0
+
+    .line 43
+    if-eq p0, v1, :cond_1
+
+    .line 44
+    .line 45
+    move v2, p0
+
+    .line 46
+    goto :goto_1
+
+    .line 47
+    :cond_1
+    invoke-static {p3, p4}, Lh52;->k(J)I
+
+    .line 48
+    .line 49
+    .line 50
+    move-result v2
+
+    .line 51
+    :goto_1
+    invoke-static {p3, p4}, Lh52;->j(J)I
+
+    .line 52
+    .line 53
+    .line 54
+    move-result v3
+
+    .line 55
+    if-eq p0, v1, :cond_2
+
+    .line 56
+    .line 57
+    goto :goto_2
+
+    .line 58
+    :cond_2
+    invoke-static {p3, p4}, Lh52;->i(J)I
+
+    .line 59
+    .line 60
+    .line 61
+    move-result p0
+
+    .line 62
+    :goto_2
+    invoke-static {v0, v3, v2, p0}, Li52;->a(IIII)J
+
+    .line 63
+    .line 64
+    .line 65
+    move-result-wide p3
+
+    .line 66
+    invoke-interface {p2, p3, p4}, Lom6;->y(J)Lye8;
+
+    .line 67
+    .line 68
+    .line 69
+    move-result-object p0
+
+    .line 70
+    iget p2, p0, Lye8;->X:I
+
+    .line 71
+    .line 72
+    iget p3, p0, Lye8;->Y:I
+
+    .line 73
+    .line 74
+    new-instance p4, Lf0;
+
+    .line 75
+    .line 76
+    const/16 v0, 0x14
+
+    .line 77
+    .line 78
+    invoke-direct {p4, v0}, Lf0;-><init>(B)V
+
+    .line 79
+    .line 80
+    .line 81
+    iput-object p0, p4, Lf0;->Y:Lye8;
+
+    .line 82
+    .line 83
+
+    .line 84
+    .line 85
+    .line 86
+    sget-object p0, Lwg3;->X:Lwg3;
+
+    .line 87
+    .line 88
+    invoke-interface {p1, p2, p3, p0, p4}, Lxm6;->V(IILjava/util/Map;Li84;)Lum6;
+
+    .line 89
+    .line 90
+    .line 91
+    move-result-object p0
+
+    .line 92
+    return-object p0
 .end method

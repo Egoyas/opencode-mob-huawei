@@ -1,6 +1,6 @@
 .class public final synthetic Leb8;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
 .implements Landroid/view/Window$OnFrameMetricsAvailableListener;
@@ -118,7 +118,7 @@
 
     .line 51
     .line 52
-    sget-object p0, Lgz;->j:Lgz;
+    sget-object p0, Ljz;->j:Ljz;
 
     .line 53
     .line 54
@@ -138,12 +138,11 @@
 
     .line 61
     .line 62
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 63
     .line 64
     .line 65
-    invoke-virtual {p0, p1}, Lgz;->c(Lm74;)V
+    invoke-virtual {p0, p1}, Ljz;->c(Lg84;)V
 
     .line 66
     .line 67

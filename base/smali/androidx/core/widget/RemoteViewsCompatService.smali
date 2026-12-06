@@ -1,6 +1,6 @@
 .class public final Landroidx/core/widget/RemoteViewsCompatService;
 .super Landroid/widget/RemoteViewsService;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
 # direct methods
@@ -65,7 +65,7 @@
 
     .line 21
     .line 22
-    new-instance v1, Ld39;
+    new-instance v1, La59;
 
     .line 23
     .line 24
@@ -74,27 +74,26 @@
     .line 25
     .line 26
     .line 27
-    iput-object p0, v1, Ld39;->a:Landroidx/core/widget/RemoteViewsCompatService;
+    iput-object p0, v1, La59;->a:Landroidx/core/widget/RemoteViewsCompatService;
 
     .line 28
     .line 29
-    iput v0, v1, Ld39;->b:I
+    iput v0, v1, La59;->b:I
 
     .line 30
     .line 31
-    iput p1, v1, Ld39;->c:I
+    iput p1, v1, La59;->c:I
 
     .line 32
     .line 33
-    sget-object p0, Ld39;->e:La39;
+    sget-object p0, La59;->e:Lx49;
 
     .line 34
     .line 35
-    iput-object p0, v1, Ld39;->d:La39;
+    iput-object p0, v1, La59;->d:Lx49;
 
     .line 36
     .line 37
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 38
     .line 39
@@ -107,7 +106,7 @@
 
     .line 42
     .line 43
-    invoke-static {p0}, Lub3;->h(Ljava/lang/String;)V
+    invoke-static {p0}, Lfc3;->i(Ljava/lang/String;)V
 
     .line 44
     .line 45
@@ -120,7 +119,7 @@
 
     .line 48
     .line 49
-    invoke-static {p0}, Lub3;->h(Ljava/lang/String;)V
+    invoke-static {p0}, Lfc3;->i(Ljava/lang/String;)V
 
     .line 50
     .line 51

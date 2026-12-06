@@ -1,226 +1,187 @@
 .class public final Lyr5;
-.super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
-
-# interfaces
-.implements Luf8;
+.super Lrha;
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
 # instance fields
-.field public a:Landroid/view/View;
+.field public v:Ltn;
 
-.field public b:Lw95;
-
-.field public c:Lo74;
-
-.field public d:Lo74;
-
-.field public e:Lwr5;
-
-.field public f:Luvb;
-
-.field public g:Lcsc;
-
-.field public h:Lxwb;
-
-.field public i:Lf45;
-
-.field public j:Ljava/util/ArrayList;
-
-.field public k:Lkn5;
-
-.field public l:Landroid/graphics/Rect;
-
-.field public m:Lnr5;
+.field public w:Lb57;
 
 
-# virtual methods
-.method public final a(Landroid/view/inputmethod/EditorInfo;)Landroid/view/inputmethod/InputConnection;
-    .locals 8
+# direct methods
+.method public static synthetic c1(Lyr5;Ljava/lang/String;Lxp1;I)V
+    .locals 1
 
     .line 1
-    iget-object v0, p0, Lyr5;->h:Lxwb;
+    and-int/lit8 p3, p3, 0x1
 
     .line 2
     .line 3
-    iget-object v1, v0, Lxwb;->a:Lyt;
+    const/4 v0, 0x0
 
     .line 4
-    .line 5
-    iget-object v3, v1, Lyt;->Y:Ljava/lang/String;
+    if-eqz p3, :cond_0
 
+    .line 5
     .line 6
+    move-object p1, v0
+
     .line 7
-    iget-wide v4, v0, Lxwb;->b:J
+    :cond_0
+    invoke-virtual {p0, p1, v0, p2}, Lyr5;->b1(Ljava/lang/Object;Ljava/lang/String;Lxp1;)V
 
     .line 8
     .line 9
-    iget-object v6, p0, Lyr5;->i:Lf45;
-
     .line 10
+    return-void
+.end method
+
+
+# virtual methods
+.method public final b1(Ljava/lang/Object;Ljava/lang/String;Lxp1;)V
+    .locals 4
+
+    .line 1
+    iget-object p0, p0, Lyr5;->v:Ltn;
+
+    .line 2
+    .line 3
+    new-instance v0, Lxr5;
+
+    .line 4
+    .line 5
+    const/4 v1, 0x3
+
+    .line 6
+    if-eqz p1, :cond_0
+
+    .line 7
+    .line 8
+    new-instance v2, Lls;
+
+    .line 9
+    .line 10
+    invoke-direct {v2, v1}, Lls;-><init>(B)V
+
     .line 11
-    const/4 v7, 0x0
-
     .line 12
-    move-object v2, p1
-
     .line 13
-    invoke-static/range {v2 .. v7}, Leba;->w0(Landroid/view/inputmethod/EditorInfo;Ljava/lang/CharSequence;JLf45;[Ljava/lang/String;)V
+    iput-object p1, v2, Lls;->Y:Ljava/lang/Object;
 
     .line 14
     .line 15
-    .line 16
-    sget-object p1, Ltr5;->a:Lsr5;
 
+    .line 16
     .line 17
     .line 18
-    invoke-static {}, Luf3;->d()Z
+    goto :goto_0
 
     .line 19
-    .line 20
-    .line 21
-    move-result p1
+    :cond_0
+    const/4 v2, 0x0
 
+    .line 20
+    :goto_0
+    new-instance p1, Lls;
+
+    .line 21
     .line 22
-    if-nez p1, :cond_0
+    invoke-direct {p1, v1}, Lls;-><init>(B)V
 
     .line 23
     .line 24
-    goto :goto_0
-
     .line 25
-    :cond_0
-    invoke-static {}, Luf3;->a()Luf3;
+    iput-object p2, p1, Lls;->Y:Ljava/lang/Object;
 
     .line 26
     .line 27
+
     .line 28
-    move-result-object p1
-
     .line 29
-    invoke-virtual {p1, v2}, Luf3;->h(Landroid/view/inputmethod/EditorInfo;)V
-
     .line 30
+    new-instance p2, Ll13;
+
     .line 31
     .line 32
-    :goto_0
-    iget-object p1, p0, Lyr5;->h:Lxwb;
+    const/4 v1, 0x2
 
     .line 33
-    .line 34
-    iget-object v0, p0, Lyr5;->i:Lf45;
+    invoke-direct {p2, v1}, Ll13;-><init>(B)V
 
+    .line 34
     .line 35
     .line 36
-    iget-boolean v0, v0, Lf45;->c:Z
+    iput-object p3, p2, Ll13;->Y:Lxp1;
 
     .line 37
     .line 38
-    new-instance v1, Ld42;
 
     .line 39
     .line 40
-    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
-
     .line 41
+    new-instance p3, Lxp1;
+
     .line 42
     .line 43
-    iput-object p0, v1, Ld42;->X:Ljava/lang/Object;
+    const v1, -0x331bf287
 
     .line 44
     .line 45
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
     .line 46
-    .line 47
-    .line 48
-    iget-object v2, p0, Lyr5;->e:Lwr5;
+    const/4 v3, 0x1
 
+    .line 47
+    invoke-direct {p3, v1, v3, p2}, Lxp1;-><init>(IZLx84;)V
+
+    .line 48
     .line 49
     .line 50
-    iget-object v3, p0, Lyr5;->f:Luvb;
+    invoke-direct {v0, v2, p1, p3}, Lxr5;-><init>(Li84;Li84;Lxp1;)V
 
     .line 51
     .line 52
-    iget-object v4, p0, Lyr5;->g:Lcsc;
-
     .line 53
-    .line 54
-    new-instance v5, Ls09;
+    invoke-virtual {p0, v3, v0}, Ltn;->c(ILoq5;)V
 
+    .line 54
     .line 55
     .line 56
-    invoke-direct {v5}, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
 
-    .line 57
-    .line 58
-    .line 59
-    iput-object v1, v5, Ls09;->a:Ld42;
+.method public final d1(ILi84;Li84;Lxp1;)V
+    .locals 1
 
-    .line 60
-    .line 61
-    iput-boolean v0, v5, Ls09;->b:Z
+    .line 1
+    iget-object p0, p0, Lyr5;->v:Ltn;
 
-    .line 62
-    .line 63
-    iput-object v2, v5, Ls09;->c:Lwr5;
+    .line 2
+    .line 3
+    new-instance v0, Lxr5;
 
-    .line 64
-    .line 65
-    iput-object v3, v5, Ls09;->d:Luvb;
+    .line 4
+    .line 5
+    invoke-direct {v0, p2, p3, p4}, Lxr5;-><init>(Li84;Li84;Lxp1;)V
 
-    .line 66
-    .line 67
-    iput-object v4, v5, Ls09;->e:Lcsc;
+    .line 6
+    .line 7
+    .line 8
+    invoke-virtual {p0, p1, v0}, Ltn;->c(ILoq5;)V
 
-    .line 68
-    .line 69
-    iput-object p1, v5, Ls09;->g:Lxwb;
+    .line 9
+    .line 10
+    .line 11
+    return-void
+.end method
 
-    .line 70
-    .line 71
-    new-instance p1, Ljava/util/ArrayList;
+.method public final f0()Ltn;
+    .locals 0
 
-    .line 72
-    .line 73
-    invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
+    .line 1
+    iget-object p0, p0, Lyr5;->v:Ltn;
 
-    .line 74
-    .line 75
-    .line 76
-    iput-object p1, v5, Ls09;->j:Ljava/util/ArrayList;
-
-    .line 77
-    .line 78
-    const/4 p1, 0x1
-
-    .line 79
-    iput-boolean p1, v5, Ls09;->k:Z
-
-    .line 80
-    .line 81
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 82
-    .line 83
-    .line 84
-    iget-object p0, p0, Lyr5;->j:Ljava/util/ArrayList;
-
-    .line 85
-    .line 86
-    new-instance p1, Ljava/lang/ref/WeakReference;
-
-    .line 87
-    .line 88
-    invoke-direct {p1, v5}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
-
-    .line 89
-    .line 90
-    .line 91
-    invoke-virtual {p0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 92
-    .line 93
-    .line 94
-    return-object v5
+    .line 2
+    .line 3
+    return-object p0
 .end method

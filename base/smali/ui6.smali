@@ -1,208 +1,233 @@
 .class public final synthetic Lui6;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
-.implements Lo74;
+.implements Lw84;
 
 
 # instance fields
 .field public final synthetic X:B
 
-.field public synthetic Y:Lsw5;
+.field public synthetic Y:Lai/opencode/app/MainActivity;
 
 
 # direct methods
-.method public synthetic constructor <init>()V
-    .locals 1
-
-    .line 10
-    const/4 v0, 0x0
-
-    iput-byte v0, p0, Lui6;->X:B
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    return-void
-.end method
-
-.method public synthetic constructor <init>(Lsw5;)V
-    .locals 1
+.method public synthetic constructor <init>(B)V
+    .locals 0
 
     .line 1
-    const/4 v0, 0x1
+    iput-byte p1, p0, Lui6;->X:B
 
     .line 2
-    iput-byte v0, p0, Lui6;->X:B
-
     .line 3
-    .line 4
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
+    .line 4
     .line 5
     .line 6
-    .line 7
-    iput-object p1, p0, Lui6;->Y:Lsw5;
-
-    .line 8
-    .line 9
     return-void
 .end method
 
 
 # virtual methods
-.method public final b(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 2
+.method public final p(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 5
 
     .line 1
     iget-byte v0, p0, Lui6;->X:B
 
     .line 2
     .line 3
-    iget-object p0, p0, Lui6;->Y:Lsw5;
+    sget-object v1, Lisc;->a:Lisc;
 
     .line 4
     .line 5
-    packed-switch v0, :pswitch_data_0
+    const/4 v2, 0x2
 
     .line 6
+    const/4 v3, 0x0
+
     .line 7
+    const/4 v4, 0x1
+
     .line 8
-    check-cast p1, Lza9;
+    iget-object p0, p0, Lui6;->Y:Lai/opencode/app/MainActivity;
 
     .line 9
     .line 10
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    check-cast p1, Laa4;
 
     .line 11
     .line 12
+    check-cast p2, Ljava/lang/Integer;
+
     .line 13
-    new-instance p1, Lx8c;
-
     .line 14
-    .line 15
-    invoke-direct {p1}, Ljava/lang/Object;-><init>()V
+    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
 
+    .line 15
     .line 16
     .line 17
+    move-result p2
+
     .line 18
-    iput-object p0, p1, Lx8c;->a:Lsw5;
+    packed-switch v0, :pswitch_data_0
 
     .line 19
     .line 20
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
     .line 21
+    sget v0, Lai/opencode/app/MainActivity;->C0:I
+
     .line 22
     .line 23
-    return-object p1
+    and-int/lit8 v0, p2, 0x3
 
     .line 24
-    :pswitch_0
-    check-cast p1, Ljava/lang/String;
-
     .line 25
+    if-eq v0, v2, :cond_0
+
     .line 26
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
     .line 27
+    move v0, v4
+
     .line 28
-    .line 29
-    invoke-static {p1}, Leg4;->x(Ljava/lang/String;)Lzw5;
-
-    .line 30
-    .line 31
-    .line 32
-    move-result-object p1
-
-    .line 33
-    if-nez p1, :cond_0
-
-    .line 34
-    .line 35
     goto :goto_0
 
-    .line 36
+    .line 29
     :cond_0
-    iget-object v0, p0, Lsw5;->i:Ljava/util/HashMap;
+    move v0, v3
 
+    .line 30
+    :goto_0
+    and-int/2addr p2, v4
+
+    .line 31
+    invoke-virtual {p1, p2, v0}, Laa4;->Y(IZ)Z
+
+    .line 32
+    .line 33
+    .line 34
+    move-result p2
+
+    .line 35
+    if-eqz p2, :cond_1
+
+    .line 36
     .line 37
-    .line 38
-    invoke-interface {p1}, Lzw5;->getUrl()Ljava/lang/String;
+    invoke-virtual {p0}, Lai/opencode/app/MainActivity;->l()Ltnb;
 
+    .line 38
     .line 39
     .line 40
+    move-result-object p0
+
     .line 41
-    move-result-object v1
+    invoke-static {p0, p1, v3}, Lupc;->b(Ltnb;Laa4;I)V
 
     .line 42
-    invoke-virtual {v0, v1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
     .line 43
     .line 44
-    .line 45
-    move-result-object v0
-
-    .line 46
-    check-cast v0, Lo7b;
-
-    .line 47
-    .line 48
-    if-eqz v0, :cond_1
-
-    .line 49
-    .line 50
     goto :goto_1
 
-    .line 51
+    .line 45
     :cond_1
-    sget-object v0, Lp7b;->a:Ljava/util/Map;
+    invoke-virtual {p1}, Laa4;->b0()V
+
+    .line 46
+    .line 47
+    .line 48
+    :goto_1
+    return-object v1
+
+    .line 49
+    :pswitch_0
+    sget v0, Lai/opencode/app/MainActivity;->C0:I
+
+    .line 50
+    .line 51
+    and-int/lit8 v0, p2, 0x3
 
     .line 52
     .line 53
-    invoke-interface {p1}, Lzw5;->getUrl()Ljava/lang/String;
+    if-eq v0, v2, :cond_2
 
     .line 54
     .line 55
+    move v3, v4
+
     .line 56
-    move-result-object p1
+    :cond_2
+    and-int/2addr p2, v4
 
     .line 57
-    invoke-static {p1}, Lp7b;->a(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {p1, p2, v3}, Laa4;->Y(IZ)Z
 
     .line 58
     .line 59
     .line 60
-    move-result-object p1
+    move-result p2
 
     .line 61
-    if-nez p1, :cond_2
+    if-eqz p2, :cond_3
 
     .line 62
     .line 63
-    :goto_0
-    const/4 v0, 0x0
+    new-instance p2, Lui6;
 
     .line 64
-    goto :goto_1
-
     .line 65
-    :cond_2
-    invoke-virtual {p0, p1}, Lsw5;->d(Ljava/lang/String;)Lo7b;
+    invoke-direct {p2, v4}, Lui6;-><init>(B)V
 
     .line 66
     .line 67
     .line 68
-    move-result-object v0
+    iput-object p0, p2, Lui6;->Y:Lai/opencode/app/MainActivity;
 
     .line 69
-    :goto_1
-    return-object v0
-
     .line 70
-    nop
 
     .line 71
+    .line 72
+    .line 73
+    const p0, 0x553c9a0a
+
+    .line 74
+    .line 75
+    .line 76
+    invoke-static {p0, p2, p1}, Lgy8;->D(ILx84;Laa4;)Lxp1;
+
+    .line 77
+    .line 78
+    .line 79
+    move-result-object p0
+
+    .line 80
+    const/16 p2, 0x30
+
+    .line 81
+    .line 82
+    const/4 v0, 0x0
+
+    .line 83
+    invoke-static {v0, p0, p1, p2}, Loq0;->d(Lz07;Lxp1;Laa4;I)V
+
+    .line 84
+    .line 85
+    .line 86
+    goto :goto_2
+
+    .line 87
+    :cond_3
+    invoke-virtual {p1}, Laa4;->b0()V
+
+    .line 88
+    .line 89
+    .line 90
+    :goto_2
+    return-object v1
+
+    .line 91
     :pswitch_data_0
     .packed-switch 0x0
         :pswitch_0

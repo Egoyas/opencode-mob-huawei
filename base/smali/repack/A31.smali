@@ -1276,3 +1276,227 @@
     return-object v0
 .end method
 
+
+# ===== AGSL RuntimeShader/RenderEffect (класс-член API 33) =====
+# На Huawei в boot classpath есть урезанный android.graphics.RuntimeShader без
+# конструктора и сеттеров, RenderEffect/RenderNode.setRenderEffect отсутствуют.
+# Прямые вызовы падают NoSuchMethodError (крах смены сессии: o2.a -> RuntimeShader
+# <init>). Обёртки: создание — честным вызовом на API 33+ (Build$VERSION.SDK_INT
+# статический, проверка верификатору не мешает), ниже или при ошибке — null;
+# сеттеры при null-получателе пропускаются, Paint.setShader(null) легален.
+
+# android.graphics.RuntimeShader -> <init>(String) (API 33), фолбэк: null
+.method public static runtimeShader(Ljava/lang/String;)Landroid/graphics/RuntimeShader;
+    .locals 2
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x21
+
+    if-lt v0, v1, :cond_0
+
+    :try_start_0
+    new-instance v0, Landroid/graphics/RuntimeShader;
+
+    invoke-direct {v0, p0}, Landroid/graphics/RuntimeShader;-><init>(Ljava/lang/String;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-object v0
+
+    :catchall_0
+    :cond_0
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+# android.graphics.RuntimeShader -> setFloatUniform(String, float) (API 33), фолбэк: void
+.method public static rsSetFloatUniform(Landroid/graphics/RuntimeShader;Ljava/lang/String;F)V
+    .locals 0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0, p1, p2}, Landroid/graphics/RuntimeShader;->setFloatUniform(Ljava/lang/String;F)V
+
+    :cond_0
+    return-void
+.end method
+
+# android.graphics.RuntimeShader -> setFloatUniform(String, float, float) (API 33), фолбэк: void
+.method public static rsSetFloatUniform2(Landroid/graphics/RuntimeShader;Ljava/lang/String;FF)V
+    .locals 0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0, p1, p2, p3}, Landroid/graphics/RuntimeShader;->setFloatUniform(Ljava/lang/String;FF)V
+
+    :cond_0
+    return-void
+.end method
+
+# android.graphics.RuntimeShader -> setFloatUniform(String, float x4) (API 33), фолбэк: void.
+# Порядок (recv, str, f1..f4) совпадает с окном сайтов {vR .. vR+5}
+# (recv=vR, str=vR+1, f1..f4=vR+2..vR+5), вызывается invoke-static/range тем же окном.
+.method public static rsSetFloatUniform4(Landroid/graphics/RuntimeShader;Ljava/lang/String;FFFF)V
+    .locals 0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual/range {p0 .. p5}, Landroid/graphics/RuntimeShader;->setFloatUniform(Ljava/lang/String;FFFF)V
+
+    :cond_0
+    return-void
+.end method
+
+# android.graphics.RuntimeShader -> setFloatUniform(String, float x3) (API 33), фолбэк: void.
+# Порядок (recv, str, f1..f3) = окно {vR .. vR+4}, называется invoke-static тем же окном.
+.method public static rsSetFloatUniform3(Landroid/graphics/RuntimeShader;Ljava/lang/String;FFF)V
+    .locals 0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0, p1, p2, p3, p4}, Landroid/graphics/RuntimeShader;->setFloatUniform(Ljava/lang/String;FFF)V
+
+    :cond_0
+    return-void
+.end method
+
+# android.graphics.RuntimeShader -> setFloatUniform(String, float[]) (API 33), фолбэк: void
+.method public static rsSetFloatUniformArray(Landroid/graphics/RuntimeShader;Ljava/lang/String;[F)V
+    .locals 0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0, p1, p2}, Landroid/graphics/RuntimeShader;->setFloatUniform(Ljava/lang/String;[F)V
+
+    :cond_0
+    return-void
+.end method
+
+# android.graphics.RuntimeShader -> setColorUniform(String, int) (API 33), фолбэк: void
+.method public static rsSetColorUniform(Landroid/graphics/RuntimeShader;Ljava/lang/String;I)V
+    .locals 0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0, p1, p2}, Landroid/graphics/RuntimeShader;->setColorUniform(Ljava/lang/String;I)V
+
+    :cond_0
+    return-void
+.end method
+
+# android.graphics.RuntimeShader -> setInputBuffer(String, BitmapShader) (API 33), фолбэк: void
+.method public static rsSetInputBuffer(Landroid/graphics/RuntimeShader;Ljava/lang/String;Landroid/graphics/BitmapShader;)V
+    .locals 0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0, p1, p2}, Landroid/graphics/RuntimeShader;->setInputBuffer(Ljava/lang/String;Landroid/graphics/BitmapShader;)V
+
+    :cond_0
+    return-void
+.end method
+
+# android.graphics.RuntimeShader -> setInputShader(String, Shader) (API 33), фолбэк: void
+.method public static rsSetInputShader(Landroid/graphics/RuntimeShader;Ljava/lang/String;Landroid/graphics/Shader;)V
+    .locals 0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0, p1, p2}, Landroid/graphics/RuntimeShader;->setInputShader(Ljava/lang/String;Landroid/graphics/Shader;)V
+
+    :cond_0
+    return-void
+.end method
+
+# android.graphics.RenderEffect -> createOffsetEffect(float, float) (API 33), фолбэк: null
+.method public static createOffsetEffect(FF)Landroid/graphics/RenderEffect;
+    .locals 2
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x21
+
+    if-lt v0, v1, :cond_0
+
+    invoke-static {p0, p1}, Landroid/graphics/RenderEffect;->createOffsetEffect(FF)Landroid/graphics/RenderEffect;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+# android.graphics.RenderEffect -> createBlurEffect(float, float, TileMode) (API 33), фолбэк: null
+.method public static createBlurEffect(FFLandroid/graphics/Shader$TileMode;)Landroid/graphics/RenderEffect;
+    .locals 2
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x21
+
+    if-lt v0, v1, :cond_0
+
+    invoke-static {p0, p1, p2}, Landroid/graphics/RenderEffect;->createBlurEffect(FFLandroid/graphics/Shader$TileMode;)Landroid/graphics/RenderEffect;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+# android.graphics.RenderEffect -> createRuntimeShaderEffect(RuntimeShader, String) (API 33),
+# фолбэк: null (при null-шейдере не вызывается вовсе)
+.method public static createRuntimeShaderEffect(Landroid/graphics/RuntimeShader;Ljava/lang/String;)Landroid/graphics/RenderEffect;
+    .locals 2
+
+    if-eqz p0, :cond_0
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x21
+
+    if-lt v0, v1, :cond_0
+
+    invoke-static {p0, p1}, Landroid/graphics/RenderEffect;->createRuntimeShaderEffect(Landroid/graphics/RuntimeShader;Ljava/lang/String;)Landroid/graphics/RenderEffect;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+# android.graphics.RenderNode -> setRenderEffect(RenderEffect) (API 33), фолбэк: false
+.method public static setRenderEffect(Landroid/graphics/RenderNode;Landroid/graphics/RenderEffect;)Z
+    .locals 2
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x21
+
+    if-lt v0, v1, :cond_0
+
+    invoke-virtual {p0, p1}, Landroid/graphics/RenderNode;->setRenderEffect(Landroid/graphics/RenderEffect;)Z
+
+    move-result v0
+
+    return v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return v0
+.end method

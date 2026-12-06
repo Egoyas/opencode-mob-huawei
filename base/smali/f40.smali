@@ -1,635 +1,418 @@
-.class public final synthetic Lf40;
-.super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.class public final Lf40;
+.super Ly07;
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
-.implements Lc84;
+.implements Lc43;
+.implements Lz02;
 
 
 # instance fields
-.field public synthetic X:Lyt;
+.field public n0:Lfjc;
 
-.field public synthetic Y:Lo47;
+.field public o0:Lhjc;
 
-.field public synthetic Z:Lhz6;
+.field public p0:Lq78;
 
-.field public synthetic c0:Z
+.field public q0:Lci4;
 
-.field public synthetic d0:Lda2;
-
-.field public synthetic e0:Lo47;
-
-.field public synthetic f0:Lcsc;
-
-.field public synthetic g0:Luk8;
-
-.field public synthetic h0:Lpac;
-
-.field public synthetic i0:Lvbc;
-
-.field public synthetic j0:Ljava/util/List;
-
-.field public synthetic k0:Ls78;
-
-.field public synthetic l0:Lfcc;
-
-.field public synthetic m0:Ljh4;
-
-.field public synthetic n0:Ljava/lang/Double;
-
-.field public synthetic o0:Laz;
-
-.field public synthetic p0:F
-
-.field public synthetic q0:Ltg1;
-
-.field public synthetic r0:Lcsc;
-
-.field public synthetic s0:Lda2;
-
-.field public synthetic t0:J
-
-.field public synthetic u0:Z
-
-.field public synthetic v0:Lo74;
-
-.field public synthetic w0:Lmyb;
-
-.field public synthetic x0:Lo47;
+.field public r0:Lyh4;
 
 
 # virtual methods
-.method public final o(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 30
+.method public final G0(Lbn5;)V
+    .locals 12
 
     .line 1
-    move-object/from16 v0, p0
+    iget-object v0, p1, Lbn5;->X:Ln91;
 
     .line 2
     .line 3
-    iget-object v1, v0, Lf40;->X:Lyt;
+    iget-object v1, p0, Lf40;->n0:Lfjc;
 
     .line 4
     .line 5
-    iget-object v2, v0, Lf40;->Y:Lo47;
+    if-eqz v1, :cond_0
 
     .line 6
     .line 7
-    iget-object v3, v0, Lf40;->Z:Lhz6;
+    iget-object v2, p0, Lf40;->p0:Lq78;
 
     .line 8
     .line 9
-    iget-boolean v4, v0, Lf40;->c0:Z
+    invoke-virtual {v2}, Lq78;->h()J
 
     .line 10
     .line 11
-    iget-object v5, v0, Lf40;->d0:Lda2;
-
     .line 12
+    :cond_0
+    if-nez v1, :cond_1
+
     .line 13
-    iget-object v6, v0, Lf40;->e0:Lo47;
-
     .line 14
-    .line 15
-    iget-object v7, v0, Lf40;->f0:Lcsc;
+    const/high16 v1, 0x3f800000    # 1.0f
 
+    .line 15
     .line 16
+    goto :goto_0
+
     .line 17
-    iget-object v8, v0, Lf40;->g0:Luk8;
+    :cond_1
+    iget-object v2, p0, Lf40;->o0:Lhjc;
 
     .line 18
     .line 19
-    iget-object v9, v0, Lf40;->h0:Lpac;
+    iget-object v2, v2, Lhjc;->a:Lbhc;
 
     .line 20
     .line 21
-    iget-object v10, v0, Lf40;->i0:Lvbc;
+    invoke-virtual {v2}, Lbhc;->a()Ljava/lang/Object;
 
     .line 22
     .line 23
-    iget-object v11, v0, Lf40;->j0:Ljava/util/List;
-
     .line 24
+    move-result-object v2
+
     .line 25
-    iget-object v12, v0, Lf40;->k0:Ls78;
+    check-cast v2, Ljava/lang/Number;
 
     .line 26
     .line 27
-    iget-object v13, v0, Lf40;->l0:Lfcc;
+    invoke-virtual {v2}, Ljava/lang/Number;->doubleValue()D
 
     .line 28
     .line 29
-    iget-object v14, v0, Lf40;->m0:Ljh4;
-
     .line 30
+    move-result-wide v2
+
     .line 31
-    iget-object v15, v0, Lf40;->n0:Ljava/lang/Double;
+    iget-wide v4, v1, Lfjc;->b:D
 
     .line 32
     .line 33
-    move-object/from16 v16, v1
+    sub-double/2addr v2, v4
 
     .line 34
-    .line 35
-    iget-object v1, v0, Lf40;->o0:Laz;
+    const-wide v4, 0x3f847ae147ae147bL    # 0.01
 
+    .line 35
     .line 36
     .line 37
-    move-object/from16 v17, v3
-
     .line 38
     .line 39
-    iget v3, v0, Lf40;->p0:F
+    iget-wide v6, v1, Lfjc;->c:D
 
     .line 40
     .line 41
-    move/from16 v18, v4
+    invoke-static {v4, v5, v6, v7}, Ljava/lang/Math;->max(DD)D
 
     .line 42
     .line 43
-    iget-object v4, v0, Lf40;->q0:Ltg1;
-
     .line 44
+    move-result-wide v4
+
     .line 45
-    move-object/from16 v19, v5
+    div-double v6, v2, v4
 
     .line 46
     .line 47
-    iget-object v5, v0, Lf40;->r0:Lcsc;
+    const-wide/16 v8, 0x0
 
     .line 48
     .line 49
-    move-object/from16 v20, v5
+    const-wide/high16 v10, 0x3ff0000000000000L    # 1.0
 
     .line 50
     .line 51
-    iget-object v5, v0, Lf40;->s0:Lda2;
+    invoke-static/range {v6 .. v11}, Ljc5;->n(DDD)D
 
     .line 52
     .line 53
-    move-object/from16 v21, v4
-
     .line 54
+    move-result-wide v1
+
     .line 55
-    move-object/from16 v22, v5
+    const-wide/high16 v3, 0x3ff0000000000000L    # 1.0
 
     .line 56
     .line 57
-    iget-wide v4, v0, Lf40;->t0:J
+    sub-double v1, v3, v1
 
     .line 58
     .line 59
-    move-wide/from16 v23, v4
+    mul-double/2addr v1, v1
 
     .line 60
+    sub-double/2addr v3, v1
+
     .line 61
-    iget-boolean v4, v0, Lf40;->u0:Z
+    double-to-float v1, v3
 
     .line 62
-    .line 63
-    iget-object v5, v0, Lf40;->v0:Lo74;
+    :goto_0
+    const v2, 0x3f7fbe77    # 0.999f
 
+    .line 63
     .line 64
     .line 65
-    move-object/from16 v25, v5
+    cmpl-float v2, v1, v2
 
     .line 66
     .line 67
-    iget-object v5, v0, Lf40;->w0:Lmyb;
+    if-gez v2, :cond_5
 
     .line 68
     .line 69
-    iget-object v0, v0, Lf40;->x0:Lo47;
+    invoke-interface {v0}, Ld43;->i()J
 
     .line 70
     .line 71
-    move-object/from16 p0, v0
-
     .line 72
+    move-result-wide v2
+
     .line 73
-    move-object/from16 v0, p1
+    const/16 v4, 0x20
 
     .line 74
     .line 75
-    check-cast v0, Lg94;
+    shr-long/2addr v2, v4
 
     .line 76
+    long-to-int v2, v2
+
     .line 77
-    move-object/from16 v26, p2
+    invoke-static {v2}, Ljava/lang/Float;->intBitsToFloat(I)F
 
     .line 78
     .line 79
-    check-cast v26, Ljava/lang/Integer;
-
     .line 80
+    move-result v2
+
     .line 81
-    invoke-virtual/range {v26 .. v26}, Ljava/lang/Integer;->intValue()I
+    const/4 v3, 0x0
 
     .line 82
+    cmpg-float v2, v2, v3
+
     .line 83
     .line 84
-    move-result v26
+    if-lez v2, :cond_5
 
     .line 85
-    move-object/from16 v27, v5
-
     .line 86
-    .line 87
-    and-int/lit8 v5, v26, 0x3
+    invoke-interface {v0}, Ld43;->i()J
 
+    .line 87
     .line 88
     .line 89
-    move/from16 v28, v4
+    move-result-wide v4
 
     .line 90
+    const-wide v6, 0xffffffffL
+
     .line 91
-    const/4 v4, 0x2
-
     .line 92
-    const/16 v29, 0x1
-
     .line 93
     .line 94
-    if-eq v5, v4, :cond_0
-
     .line 95
+    and-long/2addr v4, v6
+
     .line 96
-    move/from16 v4, v29
+    long-to-int v0, v4
 
     .line 97
+    invoke-static {v0}, Ljava/lang/Float;->intBitsToFloat(I)F
+
     .line 98
-    goto :goto_0
-
     .line 99
-    :cond_0
-    const/4 v4, 0x0
-
     .line 100
-    :goto_0
-    and-int/lit8 v5, v26, 0x1
+    move-result v0
 
     .line 101
-    .line 102
-    invoke-virtual {v0, v5, v4}, Lg94;->X(IZ)Z
+    cmpg-float v0, v0, v3
 
+    .line 102
     .line 103
+    if-gtz v0, :cond_2
+
     .line 104
     .line 105
-    move-result v4
+    goto :goto_1
 
     .line 106
-    if-eqz v4, :cond_5
+    :cond_2
+    sget-object v0, Lf12;->c:Ll12;
 
     .line 107
     .line 108
-    invoke-virtual {v0}, Lg94;->S()Ljava/lang/Object;
+    invoke-static {p0, v0}, Lupc;->F(Lz02;Les8;)Ljava/lang/Object;
 
     .line 109
     .line 110
     .line 111
-    move-result-object v4
+    move-result-object v0
 
     .line 112
-    sget-object v5, Lyq1;->a:Llab;
+    check-cast v0, Lyh4;
 
     .line 113
     .line 114
-    if-ne v4, v5, :cond_1
+    iget-object v2, p0, Lf40;->r0:Lyh4;
 
     .line 115
     .line 116
-    new-instance v4, Lua;
+    if-eq v2, v0, :cond_3
 
     .line 117
     .line 118
-    move/from16 v26, v3
+    invoke-virtual {p0}, Lf40;->n1()V
 
     .line 119
     .line 120
-    const/4 v3, 0x6
-
     .line 121
-    invoke-direct {v4, v3}, Lua;-><init>(B)V
+    :cond_3
+    iget-object v2, p0, Lf40;->q0:Lci4;
 
     .line 122
     .line 123
+    if-nez v2, :cond_4
+
     .line 124
-    iput-object v6, v4, Lua;->Y:Lo47;
-
     .line 125
-    .line 126
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    invoke-interface {v0}, Lyh4;->c()Lci4;
 
+    .line 126
     .line 127
     .line 128
+    move-result-object v2
+
     .line 129
-    invoke-virtual {v0, v4}, Lg94;->r0(Ljava/lang/Object;)V
+    iput-object v2, p0, Lf40;->q0:Lci4;
 
     .line 130
     .line 131
-    .line 132
-    goto :goto_1
+    iput-object v0, p0, Lf40;->r0:Lyh4;
 
+    .line 132
     .line 133
-    :cond_1
-    move/from16 v26, v3
+    :cond_4
+    invoke-virtual {v2, v1}, Lci4;->h(F)V
 
     .line 134
     .line 135
-    :goto_1
-    check-cast v4, Lm74;
-
     .line 136
+    new-instance p0, Le40;
+
     .line 137
-    invoke-virtual {v0, v2}, Lg94;->h(Ljava/lang/Object;)Z
-
     .line 138
+    const/4 v0, 0x0
+
     .line 139
+    invoke-direct {p0, v0}, Le40;-><init>(B)V
+
     .line 140
-    move-result v3
-
     .line 141
-    move/from16 p1, v3
-
     .line 142
-    .line 143
-    invoke-virtual {v0}, Lg94;->S()Ljava/lang/Object;
+    iput-object p1, p0, Le40;->Y:Lbn5;
 
+    .line 143
     .line 144
+
     .line 145
     .line 146
-    move-result-object v3
-
     .line 147
-    if-nez p1, :cond_2
+    invoke-static {p1, v2, p0}, Ld43;->o(Ld43;Lci4;Li84;)V
 
     .line 148
     .line 149
-    if-ne v3, v5, :cond_3
-
     .line 150
-    .line 151
-    :cond_2
-    new-instance v3, Lma;
+    invoke-static {p1, v2}, Lbja;->u(Ld43;Lci4;)V
 
+    .line 151
     .line 152
     .line 153
-    const/4 v5, 0x4
+    return-void
 
     .line 154
-    invoke-direct {v3, v5}, Lma;-><init>(B)V
+    :cond_5
+    :goto_1
+    invoke-virtual {p0}, Lf40;->n1()V
 
     .line 155
     .line 156
     .line 157
-    iput-object v2, v3, Lma;->Y:Lo47;
+    invoke-virtual {p1}, Lbn5;->a()V
 
     .line 158
     .line 159
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
     .line 160
-    .line 161
-    .line 162
-    invoke-virtual {v0, v3}, Lg94;->r0(Ljava/lang/Object;)V
+    return-void
+.end method
 
-    .line 163
-    .line 164
-    .line 165
-    :cond_3
-    check-cast v3, Lo74;
+.method public final g1()V
+    .locals 0
 
-    .line 166
-    .line 167
-    if-eqz v18, :cond_4
+    .line 1
+    invoke-virtual {p0}, Lf40;->n1()V
 
-    .line 168
-    .line 169
-    invoke-static/range {v19 .. v19}, Lrd5;->P(Ljava/lang/Object;)Ljava/util/List;
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
 
-    .line 170
-    .line 171
-    .line 172
-    move-result-object v5
+.method public final h1()V
+    .locals 0
 
-    .line 173
-    :goto_2
-    move-object/from16 p1, v3
+    .line 1
+    invoke-virtual {p0}, Lf40;->n1()V
 
-    .line 174
-    .line 175
-    goto :goto_3
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
 
-    .line 176
-    :cond_4
-    sget-object v5, Ljg3;->X:Ljg3;
+.method public final n1()V
+    .locals 3
 
-    .line 177
-    .line 178
-    goto :goto_2
+    .line 1
+    iget-object v0, p0, Lf40;->q0:Lci4;
 
-    .line 179
-    :goto_3
-    new-instance v3, Lg40;
+    .line 2
+    .line 3
+    if-nez v0, :cond_0
 
-    .line 180
-    .line 181
-    invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+    .line 4
+    .line 5
+    return-void
 
-    .line 182
-    .line 183
-    .line 184
-    iput-object v7, v3, Lg40;->X:Lcsc;
+    .line 6
+    :cond_0
+    const/4 v1, 0x0
 
-    .line 185
-    .line 186
-    iput-object v8, v3, Lg40;->Y:Luk8;
+    .line 7
+    iput-object v1, p0, Lf40;->q0:Lci4;
 
-    .line 187
-    .line 188
-    iput-object v9, v3, Lg40;->Z:Lpac;
+    .line 8
+    .line 9
+    iget-object v2, p0, Lf40;->r0:Lyh4;
 
-    .line 189
-    .line 190
-    iput-object v10, v3, Lg40;->c0:Lvbc;
+    .line 10
+    .line 11
+    if-eqz v2, :cond_1
 
-    .line 191
-    .line 192
-    iput-object v11, v3, Lg40;->d0:Ljava/util/List;
+    .line 12
+    .line 13
+    invoke-interface {v2, v0}, Lyh4;->a(Lci4;)V
 
-    .line 193
-    .line 194
-    iput-object v12, v3, Lg40;->e0:Ls78;
+    .line 14
+    .line 15
+    .line 16
+    :cond_1
+    iput-object v1, p0, Lf40;->r0:Lyh4;
 
-    .line 195
-    .line 196
-    iput-object v13, v3, Lg40;->f0:Lfcc;
-
-    .line 197
-    .line 198
-    iput-object v14, v3, Lg40;->g0:Ljh4;
-
-    .line 199
-    .line 200
-    iput-object v15, v3, Lg40;->h0:Ljava/lang/Double;
-
-    .line 201
-    .line 202
-    iput-object v1, v3, Lg40;->i0:Laz;
-
-    .line 203
-    .line 204
-    move/from16 v1, v26
-
-    .line 205
-    .line 206
-    iput v1, v3, Lg40;->j0:F
-
-    .line 207
-    .line 208
-    move-object/from16 v1, v21
-
-    .line 209
-    .line 210
-    iput-object v1, v3, Lg40;->k0:Ltg1;
-
-    .line 211
-    .line 212
-    move-object/from16 v1, v20
-
-    .line 213
-    .line 214
-    iput-object v1, v3, Lg40;->l0:Lcsc;
-
-    .line 215
-    .line 216
-    iput-object v2, v3, Lg40;->m0:Lo47;
-
-    .line 217
-    .line 218
-    move-object/from16 v1, v22
-
-    .line 219
-    .line 220
-    iput-object v1, v3, Lg40;->n0:Lda2;
-
-    .line 221
-    .line 222
-    move-wide/from16 v1, v23
-
-    .line 223
-    .line 224
-    iput-wide v1, v3, Lg40;->o0:J
-
-    .line 225
-    .line 226
-    move/from16 v1, v28
-
-    .line 227
-    .line 228
-    iput-boolean v1, v3, Lg40;->p0:Z
-
-    .line 229
-    .line 230
-    move-object/from16 v1, v25
-
-    .line 231
-    .line 232
-    iput-object v1, v3, Lg40;->q0:Lo74;
-
-    .line 233
-    .line 234
-    move-object/from16 v1, v27
-
-    .line 235
-    .line 236
-    iput-object v1, v3, Lg40;->r0:Lmyb;
-
-    .line 237
-    .line 238
-    iput-object v6, v3, Lg40;->s0:Lo47;
-
-    .line 239
-    .line 240
-    move-object/from16 v1, p0
-
-    .line 241
-    .line 242
-    iput-object v1, v3, Lg40;->t0:Lo47;
-
-    .line 243
-    .line 244
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 245
-    .line 246
-    .line 247
-    const v1, -0x182b41ae
-
-    .line 248
-    .line 249
-    .line 250
-    invoke-static {v1, v3, v0}, Ls87;->V(ILd84;Lg94;)Llp1;
-
-    .line 251
-    .line 252
-    .line 253
-    move-result-object v1
-
-    .line 254
-    const v7, 0x30030
-
-    .line 255
-    .line 256
-    .line 257
-    move-object v2, v5
-
-    .line 258
-    move-object v5, v1
-
-    .line 259
-    move-object v1, v4
-
-    .line 260
-    move-object v4, v2
-
-    .line 261
-    move-object/from16 v2, p1
-
-    .line 262
-    .line 263
-    move-object v6, v0
-
-    .line 264
-    move-object/from16 v0, v16
-
-    .line 265
-    .line 266
-    move-object/from16 v3, v17
-
-    .line 267
-    .line 268
-    invoke-static/range {v0 .. v7}, Lru5;->a(Lyt;Lm74;Lo74;Lhz6;Ljava/util/List;Llp1;Lg94;I)V
-
-    .line 269
-    .line 270
-    .line 271
-    goto :goto_4
-
-    .line 272
-    :cond_5
-    move-object v6, v0
-
-    .line 273
-    invoke-virtual {v6}, Lg94;->a0()V
-
-    .line 274
-    .line 275
-    .line 276
-    :goto_4
-    sget-object v0, Lelc;->a:Lelc;
-
-    .line 277
-    .line 278
-    return-object v0
+    .line 17
+    .line 18
+    return-void
 .end method

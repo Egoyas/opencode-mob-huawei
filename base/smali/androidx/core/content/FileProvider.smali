@@ -1,6 +1,6 @@
 .class public Landroidx/core/content/FileProvider;
 .super Landroid/content/ContentProvider;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
 # static fields
@@ -18,7 +18,7 @@
 
 .field public Z:Ljava/lang/String;
 
-.field public c0:Lyp3;
+.field public c0:Lpq3;
 
 
 # direct methods
@@ -119,7 +119,7 @@
     return-void
 .end method
 
-.method public static b(ILandroid/content/Context;Ljava/lang/String;)Lyp3;
+.method public static b(ILandroid/content/Context;Ljava/lang/String;)Lpq3;
     .locals 2
 
     .line 1
@@ -139,7 +139,7 @@
     move-result-object v1
 
     .line 8
-    check-cast v1, Lyp3;
+    check-cast v1, Lpq3;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -150,7 +150,7 @@
     .line 11
     .line 12
     :try_start_1
-    invoke-static {p0, p1, p2}, Landroidx/core/content/FileProvider;->d(ILandroid/content/Context;Ljava/lang/String;)Lyp3;
+    invoke-static {p0, p1, p2}, Landroidx/core/content/FileProvider;->d(ILandroid/content/Context;Ljava/lang/String;)Lpq3;
 
     .line 13
     .line 14
@@ -242,7 +242,7 @@
     const/4 v0, 0x0
 
     .line 2
-    invoke-static {v0, p0, p1}, Landroidx/core/content/FileProvider;->b(ILandroid/content/Context;Ljava/lang/String;)Lyp3;
+    invoke-static {v0, p0, p1}, Landroidx/core/content/FileProvider;->b(ILandroid/content/Context;Ljava/lang/String;)Lpq3;
 
     .line 3
     .line 4
@@ -264,7 +264,7 @@
     .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
 
     .line 11
-    iget-object v0, p0, Lyp3;->b:Ljava/util/HashMap;
+    iget-object v0, p0, Lpq3;->b:Ljava/util/HashMap;
 
     .line 12
     .line 13
@@ -587,7 +587,7 @@
     move-result-object p2
 
     .line 170
-    iget-object p0, p0, Lyp3;->a:Ljava/lang/String;
+    iget-object p0, p0, Lpq3;->a:Ljava/lang/String;
 
     .line 171
     .line 172
@@ -623,7 +623,7 @@
 
     .line 186
     .line 187
-    invoke-static {p0, p2}, Li31;->l(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0, p2}, Lv31;->m(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     .line 188
     .line 189
@@ -631,7 +631,7 @@
     move-result-object p0
 
     .line 191
-    invoke-static {p0}, Lub3;->n(Ljava/lang/String;)V
+    invoke-static {p0}, Lfc3;->n(Ljava/lang/String;)V
 
     .line 192
     .line 193
@@ -644,7 +644,7 @@
 
     .line 196
     .line 197
-    invoke-static {p2, p0}, Lhz4;->o(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p2, p0}, La15;->p(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 198
     .line 199
@@ -652,11 +652,11 @@
     return-object p1
 .end method
 
-.method public static d(ILandroid/content/Context;Ljava/lang/String;)Lyp3;
+.method public static d(ILandroid/content/Context;Ljava/lang/String;)Lpq3;
     .locals 7
 
     .line 1
-    new-instance v0, Lyp3;
+    new-instance v0, Lpq3;
 
     .line 2
     .line 3
@@ -674,15 +674,14 @@
     .line 9
     .line 10
     .line 11
-    iput-object v1, v0, Lyp3;->b:Ljava/util/HashMap;
+    iput-object v1, v0, Lpq3;->b:Ljava/util/HashMap;
 
     .line 12
     .line 13
-    iput-object p2, v0, Lyp3;->a:Ljava/lang/String;
+    iput-object p2, v0, Lpq3;->a:Ljava/lang/String;
 
     .line 14
     .line 15
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 16
     .line 17
@@ -1113,7 +1112,7 @@
     .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
 
     .line 217
-    iget-object v4, v0, Lyp3;->b:Ljava/util/HashMap;
+    iget-object v4, v0, Lpq3;->b:Ljava/util/HashMap;
 
     .line 218
     .line 219
@@ -1173,7 +1172,7 @@
 
     .line 246
     .line 247
-    invoke-static {p0}, Lub3;->n(Ljava/lang/String;)V
+    invoke-static {p0}, Lfc3;->n(Ljava/lang/String;)V
 
     .line 248
     .line 249
@@ -1190,7 +1189,7 @@
 
     .line 253
     .line 254
-    invoke-static {p0}, Lub3;->n(Ljava/lang/String;)V
+    invoke-static {p0}, Lfc3;->n(Ljava/lang/String;)V
 
     .line 255
     .line 256
@@ -1203,7 +1202,7 @@
 
     .line 259
     .line 260
-    invoke-static {p0, p2}, Li31;->l(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0, p2}, Lv31;->m(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     .line 261
     .line 262
@@ -1211,7 +1210,7 @@
     move-result-object p0
 
     .line 264
-    invoke-static {p0}, Lub3;->n(Ljava/lang/String;)V
+    invoke-static {p0}, Lfc3;->n(Ljava/lang/String;)V
 
     .line 265
     .line 266
@@ -1292,7 +1291,7 @@
 
 
 # virtual methods
-.method public final a()Lyp3;
+.method public final a()Lpq3;
     .locals 4
 
     .line 1
@@ -1316,7 +1315,7 @@
 
     .line 9
     .line 10
-    iget-object v1, p0, Landroidx/core/content/FileProvider;->c0:Lyp3;
+    iget-object v1, p0, Landroidx/core/content/FileProvider;->c0:Lpq3;
 
     .line 11
     .line 12
@@ -1340,7 +1339,7 @@
 
     .line 21
     .line 22
-    invoke-static {v3, v1, v2}, Landroidx/core/content/FileProvider;->b(ILandroid/content/Context;Ljava/lang/String;)Lyp3;
+    invoke-static {v3, v1, v2}, Landroidx/core/content/FileProvider;->b(ILandroid/content/Context;Ljava/lang/String;)Lpq3;
 
     .line 23
     .line 24
@@ -1348,7 +1347,7 @@
     move-result-object v1
 
     .line 26
-    iput-object v1, p0, Landroidx/core/content/FileProvider;->c0:Lyp3;
+    iput-object v1, p0, Landroidx/core/content/FileProvider;->c0:Lpq3;
 
     .line 27
     .line 28
@@ -1584,7 +1583,7 @@
     .locals 0
 
     .line 1
-    invoke-virtual {p0}, Landroidx/core/content/FileProvider;->a()Lyp3;
+    invoke-virtual {p0}, Landroidx/core/content/FileProvider;->a()Lpq3;
 
     .line 2
     .line 3
@@ -1592,7 +1591,7 @@
     move-result-object p0
 
     .line 5
-    invoke-virtual {p0, p1}, Lyp3;->a(Landroid/net/Uri;)Ljava/io/File;
+    invoke-virtual {p0, p1}, Lpq3;->a(Landroid/net/Uri;)Ljava/io/File;
 
     .line 6
     .line 7
@@ -1615,7 +1614,7 @@
     .locals 1
 
     .line 1
-    invoke-virtual {p0}, Landroidx/core/content/FileProvider;->a()Lyp3;
+    invoke-virtual {p0}, Landroidx/core/content/FileProvider;->a()Lpq3;
 
     .line 2
     .line 3
@@ -1623,7 +1622,7 @@
     move-result-object p0
 
     .line 5
-    invoke-virtual {p0, p1}, Lyp3;->a(Landroid/net/Uri;)Ljava/io/File;
+    invoke-virtual {p0, p1}, Lpq3;->a(Landroid/net/Uri;)Ljava/io/File;
 
     .line 6
     .line 7
@@ -1751,7 +1750,7 @@
     .locals 0
 
     .line 1
-    invoke-virtual {p0}, Landroidx/core/content/FileProvider;->a()Lyp3;
+    invoke-virtual {p0}, Landroidx/core/content/FileProvider;->a()Lpq3;
 
     .line 2
     .line 3
@@ -1759,7 +1758,7 @@
     move-result-object p0
 
     .line 5
-    invoke-virtual {p0, p1}, Lyp3;->a(Landroid/net/Uri;)Ljava/io/File;
+    invoke-virtual {p0, p1}, Lpq3;->a(Landroid/net/Uri;)Ljava/io/File;
 
     .line 6
     .line 7
@@ -1903,7 +1902,7 @@
 
     .line 71
     .line 72
-    invoke-static {p0, p2}, Li31;->l(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0, p2}, Lv31;->m(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     .line 73
     .line 74
@@ -1911,7 +1910,7 @@
     move-result-object p0
 
     .line 76
-    invoke-static {p0}, Lub3;->n(Ljava/lang/String;)V
+    invoke-static {p0}, Lfc3;->n(Ljava/lang/String;)V
 
     .line 77
     .line 78
@@ -1944,7 +1943,7 @@
     .locals 6
 
     .line 1
-    invoke-virtual {p0}, Landroidx/core/content/FileProvider;->a()Lyp3;
+    invoke-virtual {p0}, Landroidx/core/content/FileProvider;->a()Lpq3;
 
     .line 2
     .line 3
@@ -1952,7 +1951,7 @@
     move-result-object p0
 
     .line 5
-    invoke-virtual {p0, p1}, Lyp3;->a(Landroid/net/Uri;)Ljava/io/File;
+    invoke-virtual {p0, p1}, Lpq3;->a(Landroid/net/Uri;)Ljava/io/File;
 
     .line 6
     .line 7

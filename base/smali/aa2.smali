@@ -1,319 +1,428 @@
-.class public final synthetic Laa2;
+.class public final Laa2;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
-
-# interfaces
-.implements Lqc4;
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
-# static fields
-.field public static final a:Laa2;
+# instance fields
+.field public a:Ljava/lang/CharSequence;
 
-.field private static final descriptor:Ldu9;
+.field public b:Landroid/graphics/Bitmap;
+
+.field public c:Landroid/text/Layout$Alignment;
+
+.field public d:Landroid/text/Layout$Alignment;
+
+.field public e:F
+
+.field public f:I
+
+.field public g:I
+
+.field public h:F
+
+.field public i:I
+
+.field public j:I
+
+.field public k:F
+
+.field public l:F
+
+.field public m:F
+
+.field public n:Z
+
+.field public o:I
+
+.field public p:I
+
+.field public q:F
+
+.field public r:I
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 4
+.method public constructor <init>()V
+    .locals 2
 
     .line 1
-    new-instance v0, Laa2;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 2
     .line 3
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
     .line 4
+    const/4 v0, 0x0
+
     .line 5
+    iput-object v0, p0, Laa2;->a:Ljava/lang/CharSequence;
+
     .line 6
-    sput-object v0, Laa2;->a:Laa2;
-
     .line 7
+    iput-object v0, p0, Laa2;->b:Landroid/graphics/Bitmap;
+
     .line 8
-    new-instance v1, Loh8;
-
     .line 9
+    iput-object v0, p0, Laa2;->c:Landroid/text/Layout$Alignment;
+
     .line 10
-    const-string v2, "ai.opencode.server.live.CursorPayload"
-
     .line 11
-    .line 12
-    const/4 v3, 0x1
+    iput-object v0, p0, Laa2;->d:Landroid/text/Layout$Alignment;
 
+    .line 12
     .line 13
-    invoke-direct {v1, v2, v0, v3}, Loh8;-><init>(Ljava/lang/String;Lqc4;I)V
+    const v0, -0x800001
 
     .line 14
     .line 15
     .line 16
-    const-string v0, "next"
+    iput v0, p0, Laa2;->e:F
 
     .line 17
     .line 18
-    invoke-virtual {v1, v0, v3}, Loh8;->l(Ljava/lang/String;Z)V
+    const/high16 v1, -0x80000000
 
     .line 19
     .line 20
-    .line 21
-    sput-object v1, Laa2;->descriptor:Ldu9;
+    iput v1, p0, Laa2;->f:I
 
+    .line 21
     .line 22
+    iput v1, p0, Laa2;->g:I
+
     .line 23
+    .line 24
+    iput v0, p0, Laa2;->h:F
+
+    .line 25
+    .line 26
+    iput v1, p0, Laa2;->i:I
+
+    .line 27
+    .line 28
+    iput v1, p0, Laa2;->j:I
+
+    .line 29
+    .line 30
+    iput v0, p0, Laa2;->k:F
+
+    .line 31
+    .line 32
+    iput v0, p0, Laa2;->l:F
+
+    .line 33
+    .line 34
+    iput v0, p0, Laa2;->m:F
+
+    .line 35
+    .line 36
+    const/4 v0, 0x0
+
+    .line 37
+    iput-boolean v0, p0, Laa2;->n:Z
+
+    .line 38
+    .line 39
+    const/high16 v0, -0x1000000
+
+    .line 40
+    .line 41
+    iput v0, p0, Laa2;->o:I
+
+    .line 42
+    .line 43
+    iput v1, p0, Laa2;->p:I
+
+    .line 44
+    .line 45
     return-void
 .end method
 
 
 # virtual methods
-.method public final a(Lud2;)Ljava/lang/Object;
-    .locals 8
+.method public final a()Lba2;
+    .locals 20
 
     .line 1
-    sget-object p0, Laa2;->descriptor:Ldu9;
+    move-object/from16 v0, p0
 
     .line 2
     .line 3
-    invoke-interface {p1, p0}, Lud2;->c(Ldu9;)Lvz1;
+    new-instance v1, Lba2;
 
     .line 4
     .line 5
-    .line 6
-    move-result-object p1
+    iget-object v2, v0, Laa2;->a:Ljava/lang/CharSequence;
 
+    .line 6
     .line 7
-    const/4 v0, 0x1
+    iget-object v3, v0, Laa2;->c:Landroid/text/Layout$Alignment;
 
     .line 8
-    const/4 v1, 0x0
-
     .line 9
-    const/4 v2, 0x0
+    iget-object v4, v0, Laa2;->d:Landroid/text/Layout$Alignment;
 
     .line 10
-    move v3, v0
-
     .line 11
-    move v4, v1
+    iget-object v5, v0, Laa2;->b:Landroid/graphics/Bitmap;
 
     .line 12
-    move-object v5, v2
-
     .line 13
-    :goto_0
-    if-eqz v3, :cond_2
+    iget v6, v0, Laa2;->e:F
 
     .line 14
     .line 15
-    invoke-interface {p1, p0}, Lvz1;->j(Ldu9;)I
+    iget v7, v0, Laa2;->f:I
 
     .line 16
     .line 17
-    .line 18
-    move-result v6
+    iget v8, v0, Laa2;->g:I
 
+    .line 18
     .line 19
-    const/4 v7, -0x1
+    iget v9, v0, Laa2;->h:F
 
     .line 20
-    if-eq v6, v7, :cond_1
-
     .line 21
+    iget v10, v0, Laa2;->i:I
+
     .line 22
-    if-nez v6, :cond_0
-
     .line 23
+    iget v11, v0, Laa2;->j:I
+
     .line 24
-    sget-object v4, Lyhb;->a:Lyhb;
-
     .line 25
-    .line 26
-    invoke-interface {p1, p0, v1, v4, v5}, Lvz1;->x(Ldu9;ILqi5;Ljava/lang/Object;)Ljava/lang/Object;
+    iget v12, v0, Laa2;->k:F
 
+    .line 26
     .line 27
+    iget v13, v0, Laa2;->l:F
+
     .line 28
     .line 29
-    move-result-object v4
+    iget v14, v0, Laa2;->m:F
 
     .line 30
-    move-object v5, v4
-
     .line 31
-    check-cast v5, Ljava/lang/String;
+    iget-boolean v15, v0, Laa2;->n:Z
 
     .line 32
     .line 33
-    move v4, v0
+    move/from16 v16, v12
 
     .line 34
-    goto :goto_0
-
     .line 35
-    :cond_0
-    invoke-static {v6}, Lhz4;->f(I)V
+    iget v12, v0, Laa2;->o:I
 
     .line 36
     .line 37
-    .line 38
-    return-object v2
+    move/from16 v17, v11
 
+    .line 38
     .line 39
-    :cond_1
-    move v3, v1
+    iget v11, v0, Laa2;->p:I
 
     .line 40
-    goto :goto_0
-
     .line 41
-    :cond_2
-    invoke-interface {p1, p0}, Lvz1;->a(Ldu9;)V
+    move/from16 v18, v11
 
     .line 42
     .line 43
+    iget v11, v0, Laa2;->q:F
+
     .line 44
-    new-instance p0, Lca2;
-
     .line 45
-    .line 46
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    iget v0, v0, Laa2;->r:I
 
+    .line 46
     .line 47
+    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+
     .line 48
     .line 49
-    if-nez v4, :cond_3
-
     .line 50
+    if-nez v2, :cond_0
+
     .line 51
-    iput-object v2, p0, Lca2;->a:Ljava/lang/String;
-
     .line 52
-    .line 53
-    :goto_1
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
+    .line 53
     .line 54
     .line 55
-    .line 56
-    return-object p0
+    :goto_0
+    move/from16 v19, v0
 
+    .line 56
     .line 57
-    :cond_3
-    iput-object v5, p0, Lca2;->a:Ljava/lang/String;
+    goto :goto_2
 
     .line 58
+    :cond_0
+    if-nez v5, :cond_1
+
     .line 59
+    .line 60
+    const/16 v19, 0x1
+
+    .line 61
+    .line 62
     goto :goto_1
-.end method
 
-.method public final c()[Lqi5;
-    .locals 2
+    .line 63
+    :cond_1
+    const/16 v19, 0x0
 
-    .line 1
-    sget-object p0, Lyhb;->a:Lyhb;
+    .line 64
+    .line 65
+    :goto_1
+    invoke-static/range {v19 .. v19}, Lzl6;->A(Z)V
 
-    .line 2
-    .line 3
-    invoke-static {p0}, Ly40;->H(Lqi5;)Lqi5;
-
-    .line 4
-    .line 5
-    .line 6
-    move-result-object p0
-
-    .line 7
-    const/4 v0, 0x1
-
-    .line 8
-    new-array v0, v0, [Lqi5;
-
-    .line 9
-    .line 10
-    const/4 v1, 0x0
-
-    .line 11
-    aput-object p0, v0, v1
-
-    .line 12
-    .line 13
-    return-object v0
-.end method
-
-.method public final d(Lsg3;Ljava/lang/Object;)V
-    .locals 2
-
-    .line 1
-    check-cast p2, Lca2;
-
-    .line 2
-    .line 3
-    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 4
-    .line 5
-    .line 6
-    iget-object p0, p2, Lca2;->a:Ljava/lang/String;
-
-    .line 7
-    .line 8
-    sget-object p2, Laa2;->descriptor:Ldu9;
-
-    .line 9
-    .line 10
-    invoke-interface {p1, p2}, Lsg3;->c(Ldu9;)Lwz1;
-
-    .line 11
-    .line 12
-    .line 13
-    move-result-object p1
-
-    .line 14
-    invoke-interface {p1, p2}, Lwz1;->e(Ldu9;)Z
-
-    .line 15
-    .line 16
-    .line 17
-    move-result v0
-
-    .line 18
-    if-eqz v0, :cond_0
-
-    .line 19
-    .line 20
+    .line 66
+    .line 67
+    .line 68
     goto :goto_0
 
-    .line 21
-    :cond_0
-    if-eqz p0, :cond_1
+    .line 69
+    :goto_2
+    instance-of v0, v2, Landroid/text/Spanned;
 
-    .line 22
-    .line 23
-    :goto_0
-    sget-object v0, Lyhb;->a:Lyhb;
+    .line 70
+    .line 71
+    if-eqz v0, :cond_2
 
-    .line 24
-    .line 25
-    const/4 v1, 0x0
+    .line 72
+    .line 73
+    invoke-static {v2}, Landroid/text/SpannedString;->valueOf(Ljava/lang/CharSequence;)Landroid/text/SpannedString;
 
-    .line 26
-    invoke-interface {p1, p2, v1, v0, p0}, Lwz1;->y(Ldu9;ILqi5;Ljava/lang/Object;)V
+    .line 74
+    .line 75
+    .line 76
+    move-result-object v0
 
-    .line 27
-    .line 28
-    .line 29
-    :cond_1
-    invoke-interface {p1, p2}, Lwz1;->a(Ldu9;)V
+    .line 77
+    iput-object v0, v1, Lba2;->a:Ljava/lang/CharSequence;
 
-    .line 30
-    .line 31
-    .line 32
-    return-void
-.end method
+    .line 78
+    .line 79
+    goto :goto_3
 
-.method public final e()Ldu9;
-    .locals 0
+    .line 80
+    :cond_2
+    if-eqz v2, :cond_3
 
-    .line 1
-    sget-object p0, Laa2;->descriptor:Ldu9;
+    .line 81
+    .line 82
+    invoke-interface {v2}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 
-    .line 2
-    .line 3
-    return-object p0
+    .line 83
+    .line 84
+    .line 85
+    move-result-object v0
+
+    .line 86
+    iput-object v0, v1, Lba2;->a:Ljava/lang/CharSequence;
+
+    .line 87
+    .line 88
+    goto :goto_3
+
+    .line 89
+    :cond_3
+    const/4 v0, 0x0
+
+    .line 90
+    iput-object v0, v1, Lba2;->a:Ljava/lang/CharSequence;
+
+    .line 91
+    .line 92
+    :goto_3
+    iput-object v3, v1, Lba2;->b:Landroid/text/Layout$Alignment;
+
+    .line 93
+    .line 94
+    iput-object v4, v1, Lba2;->c:Landroid/text/Layout$Alignment;
+
+    .line 95
+    .line 96
+    iput-object v5, v1, Lba2;->d:Landroid/graphics/Bitmap;
+
+    .line 97
+    .line 98
+    iput v6, v1, Lba2;->e:F
+
+    .line 99
+    .line 100
+    iput v7, v1, Lba2;->f:I
+
+    .line 101
+    .line 102
+    iput v8, v1, Lba2;->g:I
+
+    .line 103
+    .line 104
+    iput v9, v1, Lba2;->h:F
+
+    .line 105
+    .line 106
+    iput v10, v1, Lba2;->i:I
+
+    .line 107
+    .line 108
+    iput v13, v1, Lba2;->j:F
+
+    .line 109
+    .line 110
+    iput v14, v1, Lba2;->k:F
+
+    .line 111
+    .line 112
+    iput-boolean v15, v1, Lba2;->l:Z
+
+    .line 113
+    .line 114
+    iput v12, v1, Lba2;->m:I
+
+    .line 115
+    .line 116
+    move/from16 v0, v17
+
+    .line 117
+    .line 118
+    iput v0, v1, Lba2;->n:I
+
+    .line 119
+    .line 120
+    move/from16 v0, v16
+
+    .line 121
+    .line 122
+    iput v0, v1, Lba2;->o:F
+
+    .line 123
+    .line 124
+    move/from16 v0, v18
+
+    .line 125
+    .line 126
+    iput v0, v1, Lba2;->p:I
+
+    .line 127
+    .line 128
+    iput v11, v1, Lba2;->q:F
+
+    .line 129
+    .line 130
+    move/from16 v0, v19
+
+    .line 131
+    .line 132
+    iput v0, v1, Lba2;->r:I
+
+    .line 133
+    .line 134
+
+    .line 135
+    .line 136
+    .line 137
+    return-object v1
 .end method

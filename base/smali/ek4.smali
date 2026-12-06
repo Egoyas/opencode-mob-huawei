@@ -1,317 +1,188 @@
-.class public final Lek4;
+.class public final synthetic Lek4;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
+
+# interfaces
+.implements Landroid/view/Choreographer$FrameCallback;
 
 
 # instance fields
-.field public a:B
+.field public final synthetic X:B
+
+.field public synthetic Y:Ljava/lang/Object;
 
 
 # direct methods
-.method public static final synthetic a(I)Lek4;
-    .locals 1
+.method public synthetic constructor <init>(B)V
+    .locals 0
 
     .line 1
-    new-instance v0, Lek4;
+    iput-byte p1, p0, Lek4;->X:B
 
     .line 2
     .line 3
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 4
     .line 5
     .line 6
-    iput-byte p0, v0, Lek4;->a:B
-
-    .line 7
-    .line 8
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 9
-    .line 10
-    .line 11
-    return-object v0
+    return-void
 .end method
 
 
 # virtual methods
-.method public final equals(Ljava/lang/Object;)Z
-    .locals 1
+.method public final doFrame(J)V
+    .locals 3
 
     .line 1
-    iget-byte p0, p0, Lek4;->a:B
+    iget-byte v0, p0, Lek4;->X:B
 
     .line 2
     .line 3
-    instance-of v0, p1, Lek4;
+    iget-object p0, p0, Lek4;->Y:Ljava/lang/Object;
 
     .line 4
     .line 5
-    if-nez v0, :cond_0
+    packed-switch v0, :pswitch_data_0
 
     .line 6
     .line 7
-    goto :goto_0
-
     .line 8
-    :cond_0
-    check-cast p1, Lek4;
+    check-cast p0, Lorg/webrtc/RenderSynchronizer;
 
     .line 9
     .line 10
-    iget-byte p1, p1, Lek4;->a:B
+    invoke-static {p0, p1, p2}, Lorg/webrtc/RenderSynchronizer;->a(Lorg/webrtc/RenderSynchronizer;J)V
 
     .line 11
     .line 12
-    if-eq p0, p1, :cond_1
-
     .line 13
-    .line 14
-    :goto_0
-    const/4 p0, 0x0
-
-    .line 15
-    return p0
-
-    .line 16
-    :cond_1
-    const/4 p0, 0x1
-
-    .line 17
-    return p0
-.end method
-
-.method public final hashCode()I
-    .locals 0
-
-    .line 1
-    iget-byte p0, p0, Lek4;->a:B
-
-    .line 2
-    .line 3
-    invoke-static {p0}, Ljava/lang/Integer;->hashCode(I)I
-
-    .line 4
-    .line 5
-    .line 6
-    move-result p0
-
-    .line 7
-    return p0
-.end method
-
-.method public final toString()Ljava/lang/String;
-    .locals 1
-
-    .line 1
-    iget-byte p0, p0, Lek4;->a:B
-
-    .line 2
-    .line 3
-    const/16 v0, 0x10
-
-    .line 4
-    .line 5
-    if-ne p0, v0, :cond_0
-
-    .line 6
-    .line 7
-    const-string p0, "Confirm"
-
-    .line 8
-    .line 9
-    return-object p0
-
-    .line 10
-    :cond_0
-    const/4 v0, 0x6
-
-    .line 11
-    if-ne p0, v0, :cond_1
-
-    .line 12
-    .line 13
-    const-string p0, "ContextClick"
+    return-void
 
     .line 14
-    .line 15
-    return-object p0
+    :pswitch_0
+    check-cast p0, Landroid/content/Context;
 
+    .line 15
     .line 16
-    :cond_1
-    const/16 v0, 0xd
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 
     .line 17
     .line 18
-    if-ne p0, v0, :cond_2
-
     .line 19
+    move-result-object p1
+
     .line 20
-    const-string p0, "GestureEnd"
+    invoke-static {p1}, Landroid/os/Handler;->createAsync(Landroid/os/Looper;)Landroid/os/Handler;
 
     .line 21
     .line 22
-    return-object p0
-
     .line 23
-    :cond_2
-    const/16 v0, 0x17
+    move-result-object p1
 
     .line 24
+    new-instance p2, Ljava/util/Random;
+
     .line 25
-    if-ne p0, v0, :cond_3
-
     .line 26
-    .line 27
-    const-string p0, "GestureThresholdActivate"
+    invoke-direct {p2}, Ljava/util/Random;-><init>()V
 
+    .line 27
     .line 28
     .line 29
-    return-object p0
+    const/16 v0, 0x3e8
 
     .line 30
-    :cond_3
-    const/4 v0, 0x3
-
     .line 31
-    if-ne p0, v0, :cond_4
+    const/4 v1, 0x1
 
     .line 32
-    .line 33
-    const-string p0, "KeyboardTap"
+    invoke-static {v0, v1}, Ljava/lang/Math;->max(II)I
 
+    .line 33
     .line 34
     .line 35
-    return-object p0
+    move-result v0
 
     .line 36
-    :cond_4
-    if-nez p0, :cond_5
+    invoke-virtual {p2, v0}, Ljava/util/Random;->nextInt(I)I
 
     .line 37
     .line 38
-    const-string p0, "LongPress"
-
     .line 39
+    move-result p2
+
     .line 40
-    return-object p0
+    new-instance v0, Len8;
 
     .line 41
-    :cond_5
-    const/16 v0, 0x11
-
     .line 42
+    const/4 v1, 0x0
+
     .line 43
-    if-ne p0, v0, :cond_6
+    invoke-direct {v0, v1}, Len8;-><init>(B)V
 
     .line 44
     .line 45
-    const-string p0, "Reject"
-
     .line 46
-    .line 47
-    return-object p0
+    iput-object p0, v0, Len8;->Y:Landroid/content/Context;
 
+    .line 47
     .line 48
-    :cond_6
-    const/16 v0, 0x1b
 
     .line 49
     .line 50
-    if-ne p0, v0, :cond_7
-
     .line 51
-    .line 52
-    const-string p0, "SegmentFrequentTick"
+    add-int/lit16 p2, p2, 0x1388
 
+    .line 52
     .line 53
+    int-to-long v1, p2
+
     .line 54
-    return-object p0
+    invoke-virtual {p1, v0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
     .line 55
-    :cond_7
-    const/16 v0, 0x1a
-
     .line 56
     .line 57
-    if-ne p0, v0, :cond_8
+    return-void
 
     .line 58
+    :pswitch_1
+    check-cast p0, Lg91;
+
     .line 59
-    const-string p0, "SegmentTick"
-
     .line 60
-    .line 61
-    return-object p0
+    sget-object v0, Lrx2;->a:Lhh2;
 
+    .line 61
     .line 62
-    :cond_8
-    const/16 v0, 0x9
+    sget-object v0, Ldj6;->a:Ldk4;
 
     .line 63
     .line 64
-    if-ne p0, v0, :cond_9
+    invoke-static {p1, p2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     .line 65
     .line 66
-    const-string p0, "TextHandleMove"
-
     .line 67
+    move-result-object p1
+
     .line 68
-    return-object p0
+    invoke-virtual {p0, v0, p1}, Lg91;->E(Lq82;Ljava/lang/Object;)V
 
     .line 69
-    :cond_9
-    const/16 v0, 0x16
-
     .line 70
     .line 71
-    if-ne p0, v0, :cond_a
+    return-void
 
     .line 72
+    nop
+
     .line 73
-    const-string p0, "ToggleOff"
-
-    .line 74
-    .line 75
-    return-object p0
-
-    .line 76
-    :cond_a
-    const/16 v0, 0x15
-
-    .line 77
-    .line 78
-    if-ne p0, v0, :cond_b
-
-    .line 79
-    .line 80
-    const-string p0, "ToggleOn"
-
-    .line 81
-    .line 82
-    return-object p0
-
-    .line 83
-    :cond_b
-    const/4 v0, 0x1
-
-    .line 84
-    if-ne p0, v0, :cond_c
-
-    .line 85
-    .line 86
-    const-string p0, "VirtualKey"
-
-    .line 87
-    .line 88
-    return-object p0
-
-    .line 89
-    :cond_c
-    const-string p0, "Invalid"
-
-    .line 90
-    .line 91
-    return-object p0
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

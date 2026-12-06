@@ -1,96 +1,542 @@
-.class public final synthetic Lgh6;
+.class public final Lgh6;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
-.implements Landroid/view/ViewTreeObserver$OnTouchModeChangeListener;
+.implements Lqk1;
+.implements Ljava/lang/Iterable;
+.implements Ltj5;
 
 
 # instance fields
-.field public synthetic X:Lai/opencode/app/MainActivity;
+.field public X:J
+
+.field public Y:J
+
+.field public Z:Z
 
 
-# virtual methods
-.method public final onTouchModeChanged(Z)V
-    .locals 3
+# direct methods
+.method static constructor <clinit>()V
+    .locals 5
 
     .line 1
-    iget-object p0, p0, Lgh6;->X:Lai/opencode/app/MainActivity;
+    new-instance v0, Lgh6;
 
     .line 2
     .line 3
-    if-eqz p1, :cond_0
+    const-wide/16 v1, 0x1
 
     .line 4
     .line 5
-    const/4 p1, 0x0
+    const-wide/16 v3, 0x0
 
     .line 6
-    goto :goto_1
-
     .line 7
-    :cond_0
-    sget p1, Lai/opencode/app/MainActivity;->C0:I
+    invoke-direct {v0, v1, v2, v3, v4}, Lgh6;-><init>(JJ)V
 
     .line 8
     .line 9
-    new-instance p1, Lujb;
+    .line 10
+    return-void
+.end method
+
+.method public constructor <init>(JJ)V
+    .locals 7
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-wide p1, p0, Lgh6;->X:J
+
+    .line 5
+    .line 6
+    cmp-long v0, p1, p3
+
+    .line 7
+    .line 8
+    if-ltz v0, :cond_0
+
+    .line 9
+    .line 10
+    goto :goto_3
+
+    .line 11
+    :cond_0
+    const-wide/16 v0, 0x1
+
+    .line 12
+    .line 13
+    rem-long v2, p3, v0
+
+    .line 14
+    .line 15
+    const-wide/16 v4, 0x0
+
+    .line 16
+    .line 17
+    cmp-long v6, v2, v4
+
+    .line 18
+    .line 19
+    if-ltz v6, :cond_1
+
+    .line 20
+    .line 21
+    goto :goto_0
+
+    .line 22
+    :cond_1
+    add-long/2addr v2, v0
+
+    .line 23
+    :goto_0
+    rem-long/2addr p1, v0
+
+    .line 24
+    cmp-long v6, p1, v4
+
+    .line 25
+    .line 26
+    if-ltz v6, :cond_2
+
+    .line 27
+    .line 28
+    goto :goto_1
+
+    .line 29
+    :cond_2
+    add-long/2addr p1, v0
+
+    .line 30
+    :goto_1
+    sub-long/2addr v2, p1
+
+    .line 31
+    rem-long/2addr v2, v0
+
+    .line 32
+    cmp-long p1, v2, v4
+
+    .line 33
+    .line 34
+    if-ltz p1, :cond_3
+
+    .line 35
+    .line 36
+    goto :goto_2
+
+    .line 37
+    :cond_3
+    add-long/2addr v2, v0
+
+    .line 38
+    :goto_2
+    sub-long/2addr p3, v2
+
+    .line 39
+    :goto_3
+    iput-wide p3, p0, Lgh6;->Y:J
+
+    .line 40
+    .line 41
+    const/4 p1, 0x1
+
+    .line 42
+    iput-boolean p1, p0, Lgh6;->Z:Z
+
+    .line 43
+    .line 44
+    return-void
+.end method
+
+
+# virtual methods
+.method public final b()Ljava/lang/Comparable;
+    .locals 2
+
+    .line 1
+    iget-wide v0, p0, Lgh6;->X:J
+
+    .line 2
+    .line 3
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object p0
+
+    .line 7
+    return-object p0
+.end method
+
+.method public final e()Ljava/lang/Comparable;
+    .locals 2
+
+    .line 1
+    iget-wide v0, p0, Lgh6;->Y:J
+
+    .line 2
+    .line 3
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object p0
+
+    .line 7
+    return-object p0
+.end method
+
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 4
+
+    .line 1
+    instance-of v0, p1, Lgh6;
+
+    .line 2
+    .line 3
+    if-eqz v0, :cond_2
+
+    .line 4
+    .line 5
+    invoke-virtual {p0}, Lgh6;->isEmpty()Z
+
+    .line 6
+    .line 7
+    .line 8
+    move-result v0
+
+    .line 9
+    if-eqz v0, :cond_0
 
     .line 10
     .line 11
-    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+    move-object v0, p1
+
+    .line 12
+    check-cast v0, Lgh6;
+
+    .line 13
+    .line 14
+    invoke-virtual {v0}, Lgh6;->isEmpty()Z
+
+    .line 15
+    .line 16
+    .line 17
+    move-result v0
+
+    .line 18
+    if-nez v0, :cond_1
+
+    .line 19
+    .line 20
+    :cond_0
+    iget-wide v0, p0, Lgh6;->X:J
+
+    .line 21
+    .line 22
+    check-cast p1, Lgh6;
+
+    .line 23
+    .line 24
+    iget-wide v2, p1, Lgh6;->X:J
+
+    .line 25
+    .line 26
+    cmp-long v0, v0, v2
+
+    .line 27
+    .line 28
+    if-nez v0, :cond_2
+
+    .line 29
+    .line 30
+    iget-wide v0, p0, Lgh6;->Y:J
+
+    .line 31
+    .line 32
+    iget-wide p0, p1, Lgh6;->Y:J
+
+    .line 33
+    .line 34
+    cmp-long p0, v0, p0
+
+    .line 35
+    .line 36
+    if-nez p0, :cond_2
+
+    .line 37
+    .line 38
+    :cond_1
+    const/4 p0, 0x1
+
+    .line 39
+    return p0
+
+    .line 40
+    :cond_2
+    const/4 p0, 0x0
+
+    .line 41
+    return p0
+.end method
+
+.method public final hashCode()I
+    .locals 3
+
+    .line 1
+    invoke-virtual {p0}, Lgh6;->isEmpty()Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result v0
+
+    .line 5
+    if-eqz v0, :cond_0
+
+    .line 6
+    .line 7
+    const/4 p0, -0x1
+
+    .line 8
+    return p0
+
+    .line 9
+    :cond_0
+    iget-wide v0, p0, Lgh6;->X:J
+
+    .line 10
+    .line 11
+    invoke-static {v0, v1}, Ljava/lang/Long;->hashCode(J)I
 
     .line 12
     .line 13
     .line 14
-    move-result-wide v0
+    move-result v0
 
     .line 15
-    invoke-virtual {p0}, Landroid/app/Activity;->getCurrentFocus()Landroid/view/View;
+    mul-int/lit8 v0, v0, 0x1f
 
     .line 16
     .line 17
-    .line 18
-    move-result-object v2
+    iget-wide v1, p0, Lgh6;->Y:J
 
+    .line 18
     .line 19
-    if-eqz v2, :cond_1
+    invoke-static {v1, v2}, Ljava/lang/Long;->hashCode(J)I
 
     .line 20
     .line 21
-    const/4 v2, 0x1
-
     .line 22
-    goto :goto_0
+    move-result p0
 
     .line 23
-    :cond_1
-    const/4 v2, 0x0
+    add-int/2addr p0, v0
 
     .line 24
-    :goto_0
-    invoke-direct {p1}, Ljava/lang/Object;-><init>()V
+    return p0
+.end method
+
+.method public final isEmpty()Z
+    .locals 4
+
+    .line 1
+    iget-wide v0, p0, Lgh6;->X:J
+
+    .line 2
+    .line 3
+    iget-wide v2, p0, Lgh6;->Y:J
+
+    .line 4
+    .line 5
+    cmp-long p0, v0, v2
+
+    .line 6
+    .line 7
+    if-lez p0, :cond_0
+
+    .line 8
+    .line 9
+    const/4 p0, 0x1
+
+    .line 10
+    return p0
+
+    .line 11
+    :cond_0
+    const/4 p0, 0x0
+
+    .line 12
+    return p0
+.end method
+
+.method public final iterator()Ljava/util/Iterator;
+    .locals 9
+
+    .line 1
+    new-instance v0, Lfh6;
+
+    .line 2
+    .line 3
+    iget-wide v1, p0, Lgh6;->X:J
+
+    .line 4
+    .line 5
+    iget-wide v3, p0, Lgh6;->Y:J
+
+    .line 6
+    .line 7
+    iget-boolean p0, p0, Lgh6;->Z:Z
+
+    .line 8
+    .line 9
+    int-to-long v5, p0
+
+    .line 10
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    .line 11
+    .line 12
+    .line 13
+    long-to-int p0, v5
+
+    .line 14
+    iput-boolean p0, v0, Lfh6;->X:Z
+
+    .line 15
+    .line 16
+    iput-wide v3, v0, Lfh6;->Y:J
+
+    .line 17
+    .line 18
+    const-wide/16 v7, 0x0
+
+    .line 19
+    .line 20
+    cmp-long p0, v5, v7
+
+    .line 21
+    .line 22
+    const/4 v5, 0x0
+
+    .line 23
+    const/4 v6, 0x1
+
+    .line 24
+    if-lez p0, :cond_0
 
     .line 25
     .line 26
+    cmp-long p0, v1, v3
+
     .line 27
-    iput-wide v0, p1, Lujb;->a:J
-
     .line 28
-    .line 29
-    iput-boolean v2, p1, Lujb;->b:Z
+    if-gtz p0, :cond_1
 
+    .line 29
     .line 30
+    :goto_0
+    move v5, v6
+
     .line 31
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    goto :goto_1
 
     .line 32
+    :cond_0
+    cmp-long p0, v1, v3
+
     .line 33
     .line 34
-    :goto_1
-    iput-object p1, p0, Lai/opencode/app/MainActivity;->B0:Lujb;
+    if-ltz p0, :cond_1
 
     .line 35
     .line 36
-    return-void
+    goto :goto_0
+
+    .line 37
+    :cond_1
+    :goto_1
+    iput-boolean v5, v0, Lfh6;->Z:Z
+
+    .line 38
+    .line 39
+    if-eqz v5, :cond_2
+
+    .line 40
+    .line 41
+    goto :goto_2
+
+    .line 42
+    :cond_2
+    move-wide v1, v3
+
+    .line 43
+    :goto_2
+    iput-wide v1, v0, Lfh6;->c0:J
+
+    .line 44
+    .line 45
+
+    .line 46
+    .line 47
+    .line 48
+    return-object v0
+.end method
+
+.method public final toString()Ljava/lang/String;
+    .locals 3
+
+    .line 1
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    iget-wide v1, p0, Lgh6;->X:J
+
+    .line 7
+    .line 8
+    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    .line 9
+    .line 10
+    .line 11
+    const-string v1, ".."
+
+    .line 12
+    .line 13
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 14
+    .line 15
+    .line 16
+    iget-wide v1, p0, Lgh6;->Y:J
+
+    .line 17
+    .line 18
+    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    .line 19
+    .line 20
+    .line 21
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 22
+    .line 23
+    .line 24
+    move-result-object p0
+
+    .line 25
+    return-object p0
 .end method

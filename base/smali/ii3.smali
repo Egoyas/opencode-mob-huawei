@@ -1,507 +1,421 @@
 .class public final Lii3;
-.super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
-
-# interfaces
-.implements Lumc;
+.super Lrh8;
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
 # instance fields
-.field public a:Lki3;
+.field public final l:Lw0a;
 
-.field public b:Lli3;
-
-.field public c:Lanc;
+.field public final m:Lgub;
 
 
-# virtual methods
-.method public final a(Z)Lco1;
-    .locals 8
+# direct methods
+.method public constructor <init>(Ljava/lang/String;I)V
+    .locals 2
 
     .line 1
     const/4 v0, 0x0
 
     .line 2
-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-direct {p0, p1, v0, p2}, Lrh8;-><init>(Ljava/lang/String;Lkd4;I)V
 
     .line 3
     .line 4
     .line 5
-    move-result-object v1
+    sget-object v0, Lw0a;->g:Lw0a;
 
     .line 6
-    iget-object v2, p0, Lii3;->a:Lki3;
-
     .line 7
+    iput-object v0, p0, Lii3;->l:Lw0a;
+
     .line 8
-    iget-object v3, v2, Lki3;->c:Landroid/util/Range;
-
     .line 9
-    .line 10
-    iget-boolean v4, v2, Lki3;->d:Z
+    new-instance v0, Lfz2;
 
+    .line 10
     .line 11
+    const/4 v1, 0x1
+
     .line 12
-    if-nez v4, :cond_0
+    invoke-direct {v0, v1}, Lfz2;-><init>(B)V
 
     .line 13
     .line 14
-    new-instance p0, Ljava/lang/IllegalArgumentException;
-
     .line 15
+    iput p2, v0, Lfz2;->Y:I
+
     .line 16
-    const-string p1, "ExposureCompensation is not supported"
-
     .line 17
-    .line 18
-    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    iput-object p1, v0, Lfz2;->Z:Ljava/lang/Object;
 
+    .line 18
     .line 19
+    iput-object p0, v0, Lfz2;->c0:Ljava/lang/Object;
+
     .line 20
     .line 21
-    invoke-static {}, Lg57;->o()Lco1;
 
     .line 22
     .line 23
     .line 24
-    move-result-object p1
+    new-instance p1, Lgub;
 
     .line 25
-    invoke-virtual {p1, p0}, Lco1;->u0(Ljava/lang/Throwable;)Z
+    .line 26
+    invoke-direct {p1, v0}, Lgub;-><init>(Lg84;)V
+
+    .line 27
+    .line 28
+    .line 29
+    iput-object p1, p0, Lii3;->m:Lgub;
+
+    .line 30
+    .line 31
+    return-void
+.end method
+
+
+# virtual methods
+.method public final e()Lx56;
+    .locals 0
+
+    .line 1
+    iget-object p0, p0, Lii3;->l:Lw0a;
+
+    .line 2
+    .line 3
+    return-object p0
+.end method
+
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 2
+
+    .line 1
+    if-ne p0, p1, :cond_0
+
+    .line 2
+    .line 3
+    goto :goto_1
+
+    .line 4
+    :cond_0
+    if-nez p1, :cond_1
+
+    .line 5
+    .line 6
+    goto :goto_0
+
+    .line 7
+    :cond_1
+    instance-of v0, p1, Lr0a;
+
+    .line 8
+    .line 9
+    if-nez v0, :cond_2
+
+    .line 10
+    .line 11
+    goto :goto_0
+
+    .line 12
+    :cond_2
+    check-cast p1, Lr0a;
+
+    .line 13
+    .line 14
+    invoke-interface {p1}, Lr0a;->e()Lx56;
+
+    .line 15
+    .line 16
+    .line 17
+    move-result-object v0
+
+    .line 18
+    sget-object v1, Lw0a;->g:Lw0a;
+
+    .line 19
+    .line 20
+    if-eq v0, v1, :cond_3
+
+    .line 21
+    .line 22
+    goto :goto_0
+
+    .line 23
+    :cond_3
+    iget-object v0, p0, Lrh8;->a:Ljava/lang/String;
+
+    .line 24
+    .line 25
+    invoke-interface {p1}, Lr0a;->a()Ljava/lang/String;
 
     .line 26
     .line 27
     .line 28
-    return-object p1
+    move-result-object v1
 
     .line 29
-    :cond_0
-    invoke-virtual {v3, v1}, Landroid/util/Range;->contains(Ljava/lang/Comparable;)Z
+    invoke-virtual {v0, v1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
     .line 30
     .line 31
     .line 32
-    move-result v4
+    move-result v0
 
     .line 33
-    if-nez v4, :cond_1
+    if-nez v0, :cond_4
 
     .line 34
     .line 35
-    new-instance p0, Ljava/lang/IllegalArgumentException;
+    goto :goto_0
 
     .line 36
-    .line 37
-    new-instance p1, Ljava/lang/StringBuilder;
+    :cond_4
+    invoke-static {p0}, Lvwa;->Z(Lr0a;)Ljava/util/Set;
 
+    .line 37
     .line 38
     .line 39
-    const-string v0, "Requested ExposureCompensation 0 is not within valid range ["
+    move-result-object p0
 
     .line 40
-    .line 41
-    invoke-direct {p1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-static {p1}, Lvwa;->Z(Lr0a;)Ljava/util/Set;
 
+    .line 41
     .line 42
     .line 43
+    move-result-object p1
+
     .line 44
-    invoke-virtual {v3}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
+    invoke-static {p0, p1}, Lef5;->a0(Ljava/lang/Object;Ljava/lang/Object;)Z
 
     .line 45
     .line 46
     .line 47
-    move-result-object v0
+    move-result p0
 
     .line 48
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    if-nez p0, :cond_5
 
     .line 49
     .line 50
+    :goto_0
+    const/4 p0, 0x0
+
     .line 51
-    const-string v0, " .. "
+    return p0
 
     .line 52
-    .line 53
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 54
-    .line 55
-    .line 56
-    invoke-virtual {v3}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
-
-    .line 57
-    .line 58
-    .line 59
-    move-result-object v0
-
-    .line 60
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    .line 61
-    .line 62
-    .line 63
-    const/16 v0, 0x5d
-
-    .line 64
-    .line 65
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    .line 66
-    .line 67
-    .line 68
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    .line 69
-    .line 70
-    .line 71
-    move-result-object p1
-
-    .line 72
-    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    .line 73
-    .line 74
-    .line 75
-    invoke-static {}, Lg57;->o()Lco1;
-
-    .line 76
-    .line 77
-    .line 78
-    move-result-object p1
-
-    .line 79
-    invoke-virtual {p1, p0}, Lco1;->u0(Ljava/lang/Throwable;)Z
-
-    .line 80
-    .line 81
-    .line 82
-    return-object p1
-
-    .line 83
-    :cond_1
-    iget-object v3, p0, Lii3;->c:Lanc;
-
-    .line 84
-    .line 85
-    if-eqz v3, :cond_5
-
-    .line 86
-    .line 87
-    iget-object v4, p0, Lii3;->b:Lli3;
-
-    .line 88
-    .line 89
-    iget-boolean v5, v4, Lli3;->a:Z
-
-    .line 90
-    .line 91
-    iget-object v6, v4, Lli3;->c:Landroid/util/Range;
-
-    .line 92
-    .line 93
-    iget-object v4, v4, Lli3;->d:Landroid/util/Rational;
-
-    .line 94
-    .line 95
-    invoke-virtual {v6}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 96
-    .line 97
-    .line 98
-    invoke-virtual {v4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 99
-    .line 100
-    .line 101
-    new-instance v7, Lli3;
-
-    .line 102
-    .line 103
-    invoke-direct {v7, v5, v0, v6, v4}, Lli3;-><init>(ZILandroid/util/Range;Landroid/util/Rational;)V
-
-    .line 104
-    .line 105
-    .line 106
-    iput-object v7, p0, Lii3;->b:Lli3;
-
-    .line 107
-    .line 108
-    iget-object p0, v2, Lki3;->b:Lin1;
-
-    .line 109
-    .line 110
-    invoke-static {}, Lg57;->o()Lco1;
-
-    .line 111
-    .line 112
-    .line 113
-    move-result-object v0
-
-    .line 114
-    iget-object v4, v2, Lki3;->f:Lco1;
-
-    .line 115
-    .line 116
-    if-eqz v4, :cond_3
-
-    .line 117
-    .line 118
-    if-eqz p1, :cond_2
-
-    .line 119
-    .line 120
-    const-string p1, "Cancelled by another setExposureCompensationIndex()"
-
-    .line 121
-    .line 122
-    invoke-static {p1, v4}, Lr00;->t(Ljava/lang/String;Lco1;)V
-
-    .line 123
-    .line 124
-    .line 125
-    goto :goto_0
-
-    .line 126
-    :cond_2
-    invoke-static {v0, v4}, Lfw4;->Y(Lji2;Lco1;)V
-
-    .line 127
-    .line 128
-    .line 129
-    :cond_3
-    :goto_0
-    iput-object v0, v2, Lki3;->f:Lco1;
-
-    .line 130
-    .line 131
-    iget-object p1, v2, Lki3;->g:Lji3;
-
-    .line 132
-    .line 133
-    if-eqz p1, :cond_4
-
-    .line 134
-    .line 135
-    invoke-virtual {p0, p1}, Lin1;->b(Le69;)V
-
-    .line 136
-    .line 137
-    .line 138
-    const/4 p1, 0x0
-
-    .line 139
-    iput-object p1, v2, Lki3;->g:Lji3;
-
-    .line 140
-    .line 141
-    :cond_4
-    sget-object p1, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AE_EXPOSURE_COMPENSATION:Landroid/hardware/camera2/CaptureRequest$Key;
-
-    .line 142
-    .line 143
-    invoke-static {p1, v1}, Ljava/util/Collections;->singletonMap(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;
-
-    .line 144
-    .line 145
-    .line 146
-    move-result-object p1
-
-    .line 147
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 148
-    .line 149
-    .line 150
-    invoke-static {v3, p1}, Lanc;->d(Lanc;Ljava/util/Map;)Lji2;
-
-    .line 151
-    .line 152
-    .line 153
-    new-instance p1, Lji3;
-
-    .line 154
-    .line 155
-    invoke-direct {p1}, Ljava/lang/Object;-><init>()V
-
-    .line 156
-    .line 157
-    .line 158
-    iput-object v0, p1, Lji3;->X:Lco1;
-
-    .line 159
-    .line 160
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 161
-    .line 162
-    .line 163
-    iget-object v1, v2, Lki3;->a:Lboc;
-
-    .line 164
-    .line 165
-    iget-object v1, v1, Lboc;->d:Lzl3;
-
-    .line 166
-    .line 167
-    invoke-virtual {p0, p1, v1}, Lin1;->a(Le69;Ljava/util/concurrent/Executor;)V
-
-    .line 168
-    .line 169
-    .line 170
-    new-instance p0, Lj72;
-
-    .line 171
-    .line 172
-    const/16 v1, 0x15
-
-    .line 173
-    .line 174
-    invoke-direct {p0, v1}, Lj72;-><init>(B)V
-
-    .line 175
-    .line 176
-    .line 177
-    iput-object v2, p0, Lj72;->Y:Ljava/lang/Object;
-
-    .line 178
-    .line 179
-    iput-object p1, p0, Lj72;->Z:Ljava/lang/Object;
-
-    .line 180
-    .line 181
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 182
-    .line 183
-    .line 184
-    invoke-virtual {v0, p0}, Lxf5;->Z(Lo74;)Lrx2;
-
-    .line 185
-    .line 186
-    .line 187
-    iput-object p1, v2, Lki3;->g:Lji3;
-
-    .line 188
-    .line 189
-    return-object v0
-
-    .line 190
     :cond_5
-    new-instance p0, Lfa0;
+    :goto_1
+    const/4 p0, 0x1
 
-    .line 191
-    .line 192
-    const-string p1, "Camera is not active."
-
-    .line 193
-    .line 194
-    invoke-direct {p0, p1}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
-
-    .line 195
-    .line 196
-    .line 197
-    iget-object p1, v2, Lki3;->f:Lco1;
-
-    .line 198
-    .line 199
-    if-eqz p1, :cond_6
-
-    .line 200
-    .line 201
-    invoke-virtual {p1, p0}, Lco1;->u0(Ljava/lang/Throwable;)Z
-
-    .line 202
-    .line 203
-    .line 204
-    :cond_6
-    invoke-static {}, Lg57;->o()Lco1;
-
-    .line 205
-    .line 206
-    .line 207
-    move-result-object p1
-
-    .line 208
-    invoke-virtual {p1, p0}, Lco1;->u0(Ljava/lang/Throwable;)Z
-
-    .line 209
-    .line 210
-    .line 211
-    return-object p1
+    .line 53
+    return p0
 .end method
 
-.method public final b(Lanc;)V
-    .locals 0
+.method public final hashCode()I
+    .locals 3
 
     .line 1
-    iput-object p1, p0, Lii3;->c:Lanc;
+    iget-object v0, p0, Lrh8;->a:Ljava/lang/String;
 
     .line 2
     .line 3
-    const/4 p1, 0x0
-
-    .line 4
-    invoke-virtual {p0, p1}, Lii3;->a(Z)Lco1;
-
-    .line 5
-    .line 6
-    .line 7
-    return-void
-.end method
-
-.method public final reset()V
-    .locals 5
-
-    .line 1
-    iget-object v0, p0, Lii3;->b:Lli3;
-
-    .line 2
-    .line 3
-    iget-boolean v1, v0, Lli3;->a:Z
+    invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
 
     .line 4
     .line 5
-    iget-object v2, v0, Lli3;->c:Landroid/util/Range;
-
     .line 6
+    move-result v0
+
     .line 7
-    iget-object v0, v0, Lli3;->d:Landroid/util/Rational;
+    new-instance v1, Lm0;
 
     .line 8
     .line 9
-    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const/4 v2, 0x2
+
+    .line 10
+    invoke-direct {v1, v2}, Lm0;-><init>(B)V
+
+    .line 11
+    .line 12
+    .line 13
+    iput-object p0, v1, Lm0;->Z:Ljava/lang/Object;
+
+    .line 14
+    .line 15
+    iget p0, p0, Lrh8;->c:I
+
+    .line 16
+    .line 17
+    iput p0, v1, Lm0;->Y:I
+
+    .line 18
+    .line 19
+
+    .line 20
+    .line 21
+    .line 22
+    const/4 p0, 0x1
+
+    .line 23
+    :goto_0
+    invoke-virtual {v1}, Lm0;->hasNext()Z
+
+    .line 24
+    .line 25
+    .line 26
+    move-result v2
+
+    .line 27
+    if-eqz v2, :cond_1
+
+    .line 28
+    .line 29
+    invoke-virtual {v1}, Lm0;->next()Ljava/lang/Object;
+
+    .line 30
+    .line 31
+    .line 32
+    move-result-object v2
+
+    .line 33
+    mul-int/lit8 p0, p0, 0x1f
+
+    .line 34
+    .line 35
+    check-cast v2, Ljava/lang/String;
+
+    .line 36
+    .line 37
+    if-eqz v2, :cond_0
+
+    .line 38
+    .line 39
+    invoke-virtual {v2}, Ljava/lang/Object;->hashCode()I
+
+    .line 40
+    .line 41
+    .line 42
+    move-result v2
+
+    .line 43
+    goto :goto_1
+
+    .line 44
+    :cond_0
+    const/4 v2, 0x0
+
+    .line 45
+    :goto_1
+    add-int/2addr p0, v2
+
+    .line 46
+    goto :goto_0
+
+    .line 47
+    :cond_1
+    mul-int/lit8 v0, v0, 0x1f
+
+    .line 48
+    .line 49
+    add-int/2addr v0, p0
+
+    .line 50
+    return v0
+.end method
+
+.method public final j(I)Lr0a;
+    .locals 0
+
+    .line 1
+    iget-object p0, p0, Lii3;->m:Lgub;
+
+    .line 2
+    .line 3
+    invoke-virtual {p0}, Lgub;->getValue()Ljava/lang/Object;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object p0
+
+    .line 7
+    check-cast p0, [Lr0a;
+
+    .line 8
+    .line 9
+    aget-object p0, p0, p1
+
+    .line 10
+    .line 11
+    return-object p0
+.end method
+
+.method public final toString()Ljava/lang/String;
+    .locals 6
+
+    .line 1
+    new-instance v0, Lc40;
+
+    .line 2
+    .line 3
+    const/4 v1, 0x3
+
+    .line 4
+    invoke-direct {v0, v1}, Lc40;-><init>(B)V
+
+    .line 5
+    .line 6
+    .line 7
+    iput-object p0, v0, Lc40;->Y:Ljava/lang/Object;
+
+    .line 8
+    .line 9
 
     .line 10
     .line 11
     .line 12
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    iget-object p0, p0, Lrh8;->a:Ljava/lang/String;
 
     .line 13
     .line 14
-    .line 15
-    new-instance v3, Lli3;
+    const-string v1, "("
 
+    .line 15
     .line 16
+    invoke-virtual {p0, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
     .line 17
+    .line 18
+    .line 19
+    move-result-object v2
+
+    .line 20
     const/4 v4, 0x0
 
-    .line 18
-    invoke-direct {v3, v1, v4, v2, v0}, Lli3;-><init>(ZILandroid/util/Range;Landroid/util/Rational;)V
-
-    .line 19
-    .line 20
     .line 21
-    iput-object v3, p0, Lii3;->b:Lli3;
+    const/16 v5, 0x38
 
     .line 22
     .line 23
-    const/4 v0, 0x1
+    const-string v1, ", "
 
     .line 24
-    invoke-virtual {p0, v0}, Lii3;->a(Z)Lco1;
-
     .line 25
+    const-string v3, ")"
+
     .line 26
     .line 27
-    return-void
+    invoke-static/range {v0 .. v5}, Lcm1;->k1(Ljava/lang/Iterable;Ljava/lang/CharSequence;Ljava/lang/String;Ljava/lang/String;Li84;I)Ljava/lang/String;
+
+    .line 28
+    .line 29
+    .line 30
+    move-result-object p0
+
+    .line 31
+    return-object p0
 .end method

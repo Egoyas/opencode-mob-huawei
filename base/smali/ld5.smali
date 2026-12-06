@@ -1,302 +1,339 @@
-.class public abstract Lld5;
-.super Lgz6;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.class public final synthetic Lld5;
+.super Ljava/lang/Object;
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
-.implements Lfl5;
+.implements Lkd4;
 
 
-# instance fields
-.field public final synthetic n0:B
+# static fields
+.field public static final a:Lld5;
+
+.field private static final descriptor:Lr0a;
 
 
 # direct methods
-.method public synthetic constructor <init>(B)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 4
 
     .line 1
-    iput-byte p1, p0, Lld5;->n0:B
+    new-instance v0, Lld5;
 
     .line 2
     .line 3
-    invoke-direct {p0}, Lgz6;-><init>()V
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     .line 4
     .line 5
     .line 6
+    sput-object v0, Lld5;->a:Lld5;
+
+    .line 7
+    .line 8
+    new-instance v1, Lrh8;
+
+    .line 9
+    .line 10
+    const-string v2, "ai.opencode.server.live.IntegrationMethodsPayload"
+
+    .line 11
+    .line 12
+    const/4 v3, 0x1
+
+    .line 13
+    invoke-direct {v1, v2, v0, v3}, Lrh8;-><init>(Ljava/lang/String;Lkd4;I)V
+
+    .line 14
+    .line 15
+    .line 16
+    const-string v0, "methods"
+
+    .line 17
+    .line 18
+    const/4 v2, 0x0
+
+    .line 19
+    invoke-virtual {v1, v0, v2}, Lrh8;->l(Ljava/lang/String;Z)V
+
+    .line 20
+    .line 21
+    .line 22
+    sput-object v1, Lld5;->descriptor:Lr0a;
+
+    .line 23
+    .line 24
     return-void
 .end method
 
 
 # virtual methods
-.method public A0(Ldg6;Lzk6;I)I
-    .locals 0
+.method public final a(Lhe2;)Ljava/lang/Object;
+    .locals 9
 
     .line 1
-    iget-byte p0, p0, Lld5;->n0:B
+    sget-object p0, Lld5;->descriptor:Lr0a;
 
     .line 2
     .line 3
-    packed-switch p0, :pswitch_data_0
+    invoke-interface {p1, p0}, Lhe2;->c(Lr0a;)Li02;
 
     .line 4
     .line 5
     .line 6
-    invoke-interface {p2, p3}, Lzk6;->W(I)I
+    move-result-object p1
 
     .line 7
+    sget-object v0, Lnd5;->b:[Lvo5;
+
     .line 8
     .line 9
-    move-result p0
+    const/4 v1, 0x1
 
     .line 10
-    return p0
+    const/4 v2, 0x0
 
     .line 11
-    :pswitch_0
-    invoke-interface {p2, p3}, Lzk6;->W(I)I
+    const/4 v3, 0x0
 
     .line 12
+    move v4, v1
+
     .line 13
+    move v5, v2
+
     .line 14
-    move-result p0
+    move-object v6, v3
 
     .line 15
-    return p0
-
-    .line 16
-    nop
-
-    .line 17
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
-.end method
-
-.method public L0(Ldg6;Lzk6;I)I
-    .locals 0
-
-    .line 1
-    iget-byte p0, p0, Lld5;->n0:B
-
-    .line 2
-    .line 3
-    packed-switch p0, :pswitch_data_0
-
-    .line 4
-    .line 5
-    .line 6
-    invoke-interface {p2, p3}, Lzk6;->p(I)I
-
-    .line 7
-    .line 8
-    .line 9
-    move-result p0
-
-    .line 10
-    return p0
-
-    .line 11
-    :pswitch_0
-    invoke-interface {p2, p3}, Lzk6;->p(I)I
-
-    .line 12
-    .line 13
-    .line 14
-    move-result p0
-
-    .line 15
-    return p0
-
-    .line 16
-    nop
-
-    .line 17
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
-.end method
-
-.method public g(Lil6;Lzk6;J)Lfl6;
-    .locals 2
-
-    .line 1
-    invoke-virtual {p0, p2, p3, p4}, Lld5;->n1(Lzk6;J)J
-
-    .line 2
-    .line 3
-    .line 4
-    move-result-wide v0
-
-    .line 5
-    invoke-virtual {p0}, Lld5;->o1()Z
-
-    .line 6
-    .line 7
-    .line 8
-    move-result p0
-
-    .line 9
-    if-eqz p0, :cond_0
-
-    .line 10
-    .line 11
-    invoke-static {p3, p4, v0, v1}, Lx42;->e(JJ)J
-
-    .line 12
-    .line 13
-    .line 14
-    move-result-wide v0
-
-    .line 15
-    :cond_0
-    invoke-interface {p2, v0, v1}, Lzk6;->y(J)Lxe8;
+    :goto_0
+    if-eqz v4, :cond_2
 
     .line 16
     .line 17
+    invoke-interface {p1, p0}, Li02;->j(Lr0a;)I
+
     .line 18
-    move-result-object p0
-
     .line 19
-    iget p2, p0, Lxe8;->X:I
-
     .line 20
+    move-result v7
+
     .line 21
-    iget p3, p0, Lxe8;->Y:I
+    const/4 v8, -0x1
 
     .line 22
+    if-eq v7, v8, :cond_1
+
     .line 23
-    new-instance p4, Lf0;
-
     .line 24
+    if-nez v7, :cond_0
+
     .line 25
-    const/16 v0, 0x11
-
     .line 26
-    .line 27
-    invoke-direct {p4, v0}, Lf0;-><init>(B)V
+    aget-object v5, v0, v2
 
+    .line 27
     .line 28
+    invoke-interface {v5}, Lvo5;->getValue()Ljava/lang/Object;
+
     .line 29
     .line 30
-    iput-object p0, p4, Lf0;->Y:Lxe8;
-
     .line 31
+    move-result-object v5
+
     .line 32
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    check-cast v5, Lbk5;
 
     .line 33
     .line 34
-    .line 35
-    sget-object p0, Lkg3;->X:Lkg3;
+    invoke-interface {p1, p0, v2, v5, v6}, Li02;->r(Lr0a;ILbk5;Ljava/lang/Object;)Ljava/lang/Object;
 
+    .line 35
     .line 36
     .line 37
-    invoke-interface {p1, p2, p3, p0, p4}, Lil6;->X(IILjava/util/Map;Lo74;)Lfl6;
+    move-result-object v5
 
     .line 38
+    move-object v6, v5
+
     .line 39
+    check-cast v6, Ljava/util/List;
+
     .line 40
+    .line 41
+    move v5, v1
+
+    .line 42
+    goto :goto_0
+
+    .line 43
+    :cond_0
+    invoke-static {v7}, La15;->f(I)V
+
+    .line 44
+    .line 45
+    .line 46
+    return-object v3
+
+    .line 47
+    :cond_1
+    move v4, v2
+
+    .line 48
+    goto :goto_0
+
+    .line 49
+    :cond_2
+    invoke-interface {p1, p0}, Li02;->a(Lr0a;)V
+
+    .line 50
+    .line 51
+    .line 52
+    new-instance p0, Lnd5;
+
+    .line 53
+    .line 54
+    if-ne v1, v5, :cond_3
+
+    .line 55
+    .line 56
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 57
+    .line 58
+    .line 59
+    iput-object v6, p0, Lnd5;->a:Ljava/util/List;
+
+    .line 60
+    .line 61
+
+    .line 62
+    .line 63
+    .line 64
+    return-object p0
+
+    .line 65
+    :cond_3
+    sget-object p0, Lld5;->descriptor:Lr0a;
+
+    .line 66
+    .line 67
+    invoke-static {v5, v1, p0}, Lw26;->z0(IILr0a;)V
+
+    .line 68
+    .line 69
+    .line 70
+    throw v3
+.end method
+
+.method public final c()[Lbk5;
+    .locals 2
+
+    .line 1
+    sget-object p0, Lnd5;->b:[Lvo5;
+
+    .line 2
+    .line 3
+    const/4 v0, 0x1
+
+    .line 4
+    new-array v0, v0, [Lbk5;
+
+    .line 5
+    .line 6
+    const/4 v1, 0x0
+
+    .line 7
+    aget-object p0, p0, v1
+
+    .line 8
+    .line 9
+    invoke-interface {p0}, Lvo5;->getValue()Ljava/lang/Object;
+
+    .line 10
+    .line 11
+    .line 12
     move-result-object p0
 
-    .line 41
+    .line 13
+    aput-object p0, v0, v1
+
+    .line 14
+    .line 15
+    return-object v0
+.end method
+
+.method public final d(Leh3;Ljava/lang/Object;)V
+    .locals 2
+
+    .line 1
+    check-cast p2, Lnd5;
+
+    .line 2
+    .line 3
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 4
+    .line 5
+    .line 6
+    sget-object p0, Lld5;->descriptor:Lr0a;
+
+    .line 7
+    .line 8
+    invoke-interface {p1, p0}, Leh3;->c(Lr0a;)Lj02;
+
+    .line 9
+    .line 10
+    .line 11
+    move-result-object p1
+
+    .line 12
+    sget-object v0, Lnd5;->b:[Lvo5;
+
+    .line 13
+    .line 14
+    const/4 v1, 0x0
+
+    .line 15
+    aget-object v0, v0, v1
+
+    .line 16
+    .line 17
+    invoke-interface {v0}, Lvo5;->getValue()Ljava/lang/Object;
+
+    .line 18
+    .line 19
+    .line 20
+    move-result-object v0
+
+    .line 21
+    check-cast v0, Lbk5;
+
+    .line 22
+    .line 23
+    iget-object p2, p2, Lnd5;->a:Ljava/util/List;
+
+    .line 24
+    .line 25
+    invoke-interface {p1, p0, v1, v0, p2}, Lj02;->n(Lr0a;ILbk5;Ljava/lang/Object;)V
+
+    .line 26
+    .line 27
+    .line 28
+    invoke-interface {p1, p0}, Lj02;->a(Lr0a;)V
+
+    .line 29
+    .line 30
+    .line 31
+    return-void
+.end method
+
+.method public final e()Lr0a;
+    .locals 0
+
+    .line 1
+    sget-object p0, Lld5;->descriptor:Lr0a;
+
+    .line 2
+    .line 3
     return-object p0
-.end method
-
-.method public k(Ldg6;Lzk6;I)I
-    .locals 0
-
-    .line 1
-    iget-byte p0, p0, Lld5;->n0:B
-
-    .line 2
-    .line 3
-    packed-switch p0, :pswitch_data_0
-
-    .line 4
-    .line 5
-    .line 6
-    invoke-interface {p2, p3}, Lzk6;->v(I)I
-
-    .line 7
-    .line 8
-    .line 9
-    move-result p0
-
-    .line 10
-    return p0
-
-    .line 11
-    :pswitch_0
-    invoke-interface {p2, p3}, Lzk6;->v(I)I
-
-    .line 12
-    .line 13
-    .line 14
-    move-result p0
-
-    .line 15
-    return p0
-
-    .line 16
-    nop
-
-    .line 17
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
-.end method
-
-.method public abstract n1(Lzk6;J)J
-.end method
-
-.method public abstract o1()Z
-.end method
-
-.method public q0(Ldg6;Lzk6;I)I
-    .locals 0
-
-    .line 1
-    iget-byte p0, p0, Lld5;->n0:B
-
-    .line 2
-    .line 3
-    packed-switch p0, :pswitch_data_0
-
-    .line 4
-    .line 5
-    .line 6
-    invoke-interface {p2, p3}, Lzk6;->c(I)I
-
-    .line 7
-    .line 8
-    .line 9
-    move-result p0
-
-    .line 10
-    return p0
-
-    .line 11
-    :pswitch_0
-    invoke-interface {p2, p3}, Lzk6;->c(I)I
-
-    .line 12
-    .line 13
-    .line 14
-    move-result p0
-
-    .line 15
-    return p0
-
-    .line 16
-    nop
-
-    .line 17
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
 .end method

@@ -1,23 +1,303 @@
-.class public final synthetic Lcd5;
+.class public Lcd5;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
-.implements Lqc4;
+.implements Ljava/lang/Iterable;
+.implements Ltj5;
 
 
-# static fields
-.field public static final a:Lcd5;
+# instance fields
+.field public final X:I
 
-.field private static final descriptor:Ldu9;
+.field public final Y:I
+
+.field public final Z:I
 
 
 # direct methods
-.method static constructor <clinit>()V
+.method public constructor <init>(III)V
+    .locals 1
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    if-eqz p3, :cond_1
+
+    .line 5
+    .line 6
+    const/high16 v0, -0x80000000
+
+    .line 7
+    .line 8
+    if-eq p3, v0, :cond_0
+
+    .line 9
+    .line 10
+    iput p1, p0, Lcd5;->X:I
+
+    .line 11
+    .line 12
+    invoke-static {p1, p2, p3}, Ldka;->J(III)I
+
+    .line 13
+    .line 14
+    .line 15
+    move-result p1
+
+    .line 16
+    iput p1, p0, Lcd5;->Y:I
+
+    .line 17
+    .line 18
+    iput p3, p0, Lcd5;->Z:I
+
+    .line 19
+    .line 20
+    return-void
+
+    .line 21
+    :cond_0
+    const-string p0, "Step must be greater than Int.MIN_VALUE to avoid overflow on negation."
+
+    .line 22
+    .line 23
+    invoke-static {p0}, Lfc3;->n(Ljava/lang/String;)V
+
+    .line 24
+    .line 25
+    .line 26
+    const/4 p0, 0x0
+
+    .line 27
+    throw p0
+
+    .line 28
+    :cond_1
+    const-string p0, "Step must be non-zero."
+
+    .line 29
+    .line 30
+    invoke-static {p0}, Lfc3;->n(Ljava/lang/String;)V
+
+    .line 31
+    .line 32
+    .line 33
+    const/4 p0, 0x0
+
+    .line 34
+    throw p0
+.end method
+
+
+# virtual methods
+.method public equals(Ljava/lang/Object;)Z
+    .locals 2
+
+    .line 1
+    instance-of v0, p1, Lcd5;
+
+    .line 2
+    .line 3
+    if-eqz v0, :cond_2
+
+    .line 4
+    .line 5
+    invoke-virtual {p0}, Lcd5;->isEmpty()Z
+
+    .line 6
+    .line 7
+    .line 8
+    move-result v0
+
+    .line 9
+    if-eqz v0, :cond_0
+
+    .line 10
+    .line 11
+    move-object v0, p1
+
+    .line 12
+    check-cast v0, Lcd5;
+
+    .line 13
+    .line 14
+    invoke-virtual {v0}, Lcd5;->isEmpty()Z
+
+    .line 15
+    .line 16
+    .line 17
+    move-result v0
+
+    .line 18
+    if-nez v0, :cond_1
+
+    .line 19
+    .line 20
+    :cond_0
+    check-cast p1, Lcd5;
+
+    .line 21
+    .line 22
+    iget v0, p1, Lcd5;->X:I
+
+    .line 23
+    .line 24
+    iget v1, p0, Lcd5;->X:I
+
+    .line 25
+    .line 26
+    if-ne v1, v0, :cond_2
+
+    .line 27
+    .line 28
+    iget v0, p0, Lcd5;->Y:I
+
+    .line 29
+    .line 30
+    iget v1, p1, Lcd5;->Y:I
+
+    .line 31
+    .line 32
+    if-ne v0, v1, :cond_2
+
+    .line 33
+    .line 34
+    iget p0, p0, Lcd5;->Z:I
+
+    .line 35
+    .line 36
+    iget p1, p1, Lcd5;->Z:I
+
+    .line 37
+    .line 38
+    if-ne p0, p1, :cond_2
+
+    .line 39
+    .line 40
+    :cond_1
+    const/4 p0, 0x1
+
+    .line 41
+    return p0
+
+    .line 42
+    :cond_2
+    const/4 p0, 0x0
+
+    .line 43
+    return p0
+.end method
+
+.method public hashCode()I
+    .locals 2
+
+    .line 1
+    invoke-virtual {p0}, Lcd5;->isEmpty()Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result v0
+
+    .line 5
+    if-eqz v0, :cond_0
+
+    .line 6
+    .line 7
+    const/4 p0, -0x1
+
+    .line 8
+    return p0
+
+    .line 9
+    :cond_0
+    iget v0, p0, Lcd5;->X:I
+
+    .line 10
+    .line 11
+    mul-int/lit8 v0, v0, 0x1f
+
+    .line 12
+    .line 13
+    iget v1, p0, Lcd5;->Y:I
+
+    .line 14
+    .line 15
+    add-int/2addr v0, v1
+
+    .line 16
+    mul-int/lit8 v0, v0, 0x1f
+
+    .line 17
+    .line 18
+    iget p0, p0, Lcd5;->Z:I
+
+    .line 19
+    .line 20
+    add-int/2addr v0, p0
+
+    .line 21
+    return v0
+.end method
+
+.method public isEmpty()Z
     .locals 4
 
     .line 1
-    new-instance v0, Lcd5;
+    const/4 v0, 0x0
+
+    .line 2
+    const/4 v1, 0x1
+
+    .line 3
+    iget v2, p0, Lcd5;->Y:I
+
+    .line 4
+    .line 5
+    iget v3, p0, Lcd5;->Z:I
+
+    .line 6
+    .line 7
+    iget p0, p0, Lcd5;->X:I
+
+    .line 8
+    .line 9
+    if-lez v3, :cond_1
+
+    .line 10
+    .line 11
+    if-le p0, v2, :cond_0
+
+    .line 12
+    .line 13
+    return v1
+
+    .line 14
+    :cond_0
+    return v0
+
+    .line 15
+    :cond_1
+    if-ge p0, v2, :cond_2
+
+    .line 16
+    .line 17
+    return v1
+
+    .line 18
+    :cond_2
+    return v0
+.end method
+
+.method public final iterator()Ljava/util/Iterator;
+    .locals 5
+
+    .line 1
+    new-instance v0, Ldd5;
 
     .line 2
     .line 3
@@ -26,256 +306,191 @@
     .line 4
     .line 5
     .line 6
-    sput-object v0, Lcd5;->a:Lcd5;
+    iget v1, p0, Lcd5;->Z:I
 
     .line 7
     .line 8
-    new-instance v1, Loh8;
+    iput v1, v0, Ldd5;->X:I
 
     .line 9
     .line 10
-    const-string v2, "ai.opencode.server.live.InterruptPayload"
+    iget v2, p0, Lcd5;->Y:I
 
     .line 11
     .line 12
-    const/4 v3, 0x1
+    iput v2, v0, Ldd5;->Y:I
 
     .line 13
-    invoke-direct {v1, v2, v0, v3}, Loh8;-><init>(Ljava/lang/String;Lqc4;I)V
-
     .line 14
+    iget p0, p0, Lcd5;->X:I
+
     .line 15
     .line 16
-    const-string v0, "interrupted"
+    const/4 v3, 0x0
 
     .line 17
+    const/4 v4, 0x1
+
     .line 18
-    const/4 v2, 0x0
+    if-lez v1, :cond_0
 
     .line 19
-    invoke-virtual {v1, v0, v2}, Loh8;->l(Ljava/lang/String;Z)V
-
     .line 20
+    if-gt p0, v2, :cond_1
+
     .line 21
     .line 22
-    sput-object v1, Lcd5;->descriptor:Ldu9;
+    :goto_0
+    move v3, v4
 
     .line 23
+    goto :goto_1
+
     .line 24
-    return-void
+    :cond_0
+    if-lt p0, v2, :cond_1
+
+    .line 25
+    .line 26
+    goto :goto_0
+
+    .line 27
+    :cond_1
+    :goto_1
+    iput-boolean v3, v0, Ldd5;->Z:Z
+
+    .line 28
+    .line 29
+    if-eqz v3, :cond_2
+
+    .line 30
+    .line 31
+    move v2, p0
+
+    .line 32
+    :cond_2
+    iput v2, v0, Ldd5;->c0:I
+
+    .line 33
+    .line 34
+
+    .line 35
+    .line 36
+    .line 37
+    return-object v0
 .end method
 
-
-# virtual methods
-.method public final a(Lud2;)Ljava/lang/Object;
-    .locals 8
+.method public toString()Ljava/lang/String;
+    .locals 4
 
     .line 1
-    sget-object p0, Lcd5;->descriptor:Ldu9;
+    const-string v0, " step "
 
     .line 2
     .line 3
-    invoke-interface {p1, p0}, Lud2;->c(Ldu9;)Lvz1;
+    iget v1, p0, Lcd5;->Y:I
 
     .line 4
     .line 5
-    .line 6
-    move-result-object p1
+    iget v2, p0, Lcd5;->Z:I
 
+    .line 6
     .line 7
-    const/4 v0, 0x1
+    iget p0, p0, Lcd5;->X:I
 
     .line 8
-    const/4 v1, 0x0
-
     .line 9
-    move v2, v0
+    new-instance v3, Ljava/lang/StringBuilder;
 
     .line 10
-    move v3, v1
-
     .line 11
-    move v4, v3
+    if-lez v2, :cond_0
 
     .line 12
-    :goto_0
-    const/4 v5, 0x0
-
     .line 13
-    if-eqz v2, :cond_2
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
     .line 14
     .line 15
-    invoke-interface {p1, p0}, Lvz1;->j(Ldu9;)I
-
     .line 16
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
     .line 17
     .line 18
-    move-result v6
-
     .line 19
-    const/4 v7, -0x1
+    const-string p0, ".."
 
     .line 20
-    if-eq v6, v7, :cond_1
-
     .line 21
-    .line 22
-    if-nez v6, :cond_0
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    .line 22
     .line 23
     .line 24
-    invoke-interface {p1, p0, v1}, Lvz1;->y(Ldu9;I)Z
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     .line 25
     .line 26
     .line 27
-    move-result v4
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 28
-    move v3, v0
-
     .line 29
-    goto :goto_0
-
     .line 30
-    :cond_0
-    invoke-static {v6}, Lhz4;->f(I)V
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     .line 31
     .line 32
     .line 33
-    return-object v5
+    :goto_0
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     .line 34
-    :cond_1
-    move v2, v1
-
     .line 35
-    goto :goto_0
-
     .line 36
-    :cond_2
-    invoke-interface {p1, p0}, Lvz1;->a(Ldu9;)V
+    move-result-object p0
 
     .line 37
-    .line 38
-    .line 39
-    new-instance p0, Led5;
+    return-object p0
 
+    .line 38
+    :cond_0
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 39
     .line 40
     .line 41
-    if-ne v0, v3, :cond_3
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     .line 42
     .line 43
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
     .line 44
+    const-string p0, " downTo "
+
     .line 45
     .line 46
-    iput-boolean v4, p0, Led5;->a:Z
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 47
     .line 48
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
     .line 49
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
     .line 50
     .line 51
-    return-object p0
-
     .line 52
-    :cond_3
-    sget-object p0, Lcd5;->descriptor:Ldu9;
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 53
     .line 54
-    invoke-static {v3, v0, p0}, Lqoc;->q0(IILdu9;)V
-
     .line 55
+    neg-int p0, v2
+
     .line 56
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
     .line 57
-    throw v5
-.end method
-
-.method public final c()[Lqi5;
-    .locals 2
-
-    .line 1
-    const/4 p0, 0x1
-
-    .line 2
-    new-array p0, p0, [Lqi5;
-
-    .line 3
-    .line 4
-    sget-object v0, Lgp0;->a:Lgp0;
-
-    .line 5
-    .line 6
-    const/4 v1, 0x0
-
-    .line 7
-    aput-object v0, p0, v1
-
-    .line 8
-    .line 9
-    return-object p0
-.end method
-
-.method public final d(Lsg3;Ljava/lang/Object;)V
-    .locals 1
-
-    .line 1
-    check-cast p2, Led5;
-
-    .line 2
-    .line 3
-    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 4
-    .line 5
-    .line 6
-    sget-object p0, Lcd5;->descriptor:Ldu9;
-
-    .line 7
-    .line 8
-    invoke-interface {p1, p0}, Lsg3;->c(Ldu9;)Lwz1;
-
-    .line 9
-    .line 10
-    .line 11
-    move-result-object p1
-
-    .line 12
-    const/4 v0, 0x0
-
-    .line 13
-    iget-boolean p2, p2, Led5;->a:Z
-
-    .line 14
-    .line 15
-    invoke-interface {p1, p0, v0, p2}, Lwz1;->m(Ldu9;IZ)V
-
-    .line 16
-    .line 17
-    .line 18
-    invoke-interface {p1, p0}, Lwz1;->a(Ldu9;)V
-
-    .line 19
-    .line 20
-    .line 21
-    return-void
-.end method
-
-.method public final e()Ldu9;
-    .locals 0
-
-    .line 1
-    sget-object p0, Lcd5;->descriptor:Ldu9;
-
-    .line 2
-    .line 3
-    return-object p0
+    .line 58
+    .line 59
+    goto :goto_0
 .end method

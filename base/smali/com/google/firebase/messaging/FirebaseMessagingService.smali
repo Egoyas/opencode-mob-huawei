@@ -1,6 +1,6 @@
 .class public Lcom/google/firebase/messaging/FirebaseMessagingService;
 .super Landroid/app/Service;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
 # static fields
@@ -10,7 +10,7 @@
 # instance fields
 .field public final X:Ljava/util/concurrent/ExecutorService;
 
-.field public Y:Lazd;
+.field public Y:Lu3e;
 
 .field public final Z:Ljava/lang/Object;
 
@@ -18,7 +18,7 @@
 
 .field public d0:I
 
-.field public e0:Lkg9;
+.field public e0:Lym9;
 
 
 # direct methods
@@ -55,7 +55,7 @@
     .line 2
     .line 3
     .line 4
-    new-instance v7, Lq57;
+    new-instance v7, Lh77;
 
     .line 5
     .line 6
@@ -63,7 +63,7 @@
 
     .line 7
     .line 8
-    invoke-direct {v7, v0}, Lq57;-><init>(Ljava/lang/String;)V
+    invoke-direct {v7, v0}, Lh77;-><init>(Ljava/lang/String;)V
 
     .line 9
     .line 10
@@ -150,7 +150,7 @@
 
     .line 2
     .line 3
-    invoke-static {p1}, Luzd;->A(Landroid/content/Intent;)V
+    invoke-static {p1}, Lzcb;->y(Landroid/content/Intent;)V
 
     .line 4
     .line 5
@@ -734,7 +734,7 @@
     .line 243
     .line 244
     :cond_d
-    new-instance v0, Lfa0;
+    new-instance v0, Lbb0;
 
     .line 245
     .line 246
@@ -785,7 +785,7 @@
 
     .line 269
     :pswitch_2
-    invoke-static {p1}, Lcba;->I(Landroid/content/Intent;)V
+    invoke-static {p1}, Ldka;->P(Landroid/content/Intent;)V
 
     .line 270
     .line 271
@@ -821,7 +821,7 @@
     .line 286
     .line 287
     .line 288
-    invoke-static {v0}, Lv51;->S(Landroid/os/Bundle;)Z
+    invoke-static {v0}, Lod7;->m(Landroid/os/Bundle;)Z
 
     .line 289
     .line 290
@@ -833,408 +833,402 @@
 
     .line 293
     .line 294
-    new-instance v4, Lv51;
+    new-instance v4, Lod7;
 
     .line 295
     .line 296
-    const/16 v5, 0x1c
+    invoke-direct {v4}, Ljava/lang/Object;-><init>()V
 
     .line 297
     .line 298
-    invoke-direct {v4, v5}, Lv51;-><init>(B)V
-
     .line 299
+    new-instance v5, Landroid/os/Bundle;
+
     .line 300
     .line 301
-    new-instance v5, Landroid/os/Bundle;
+    invoke-direct {v5, v0}, Landroid/os/Bundle;-><init>(Landroid/os/Bundle;)V
 
     .line 302
     .line 303
-    invoke-direct {v5, v0}, Landroid/os/Bundle;-><init>(Landroid/os/Bundle;)V
-
     .line 304
+    iput-object v5, v4, Lod7;->X:Ljava/lang/Object;
+
     .line 305
     .line 306
-    iput-object v5, v4, Lv51;->Y:Ljava/lang/Object;
 
     .line 307
     .line 308
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
     .line 309
+    new-instance v5, Lh77;
+
     .line 310
     .line 311
-    new-instance v5, Lq57;
+    const-string v8, "Firebase-Messaging-Network-Io"
 
     .line 312
     .line 313
-    const-string v8, "Firebase-Messaging-Network-Io"
+    invoke-direct {v5, v8}, Lh77;-><init>(Ljava/lang/String;)V
 
     .line 314
     .line 315
-    invoke-direct {v5, v8}, Lq57;-><init>(Ljava/lang/String;)V
-
     .line 316
-    .line 317
-    .line 318
     invoke-static {v5}, Ljava/util/concurrent/Executors;->newSingleThreadExecutor(Ljava/util/concurrent/ThreadFactory;)Ljava/util/concurrent/ExecutorService;
 
+    .line 317
+    .line 318
     .line 319
-    .line 320
-    .line 321
     move-result-object v5
 
+    .line 320
+    new-instance v8, Ldz;
+
+    .line 321
     .line 322
-    new-instance v8, Laz;
+    const/16 v9, 0x19
 
     .line 323
     .line 324
-    const/16 v9, 0x19
+    invoke-direct {v8, v9, v7}, Ldz;-><init>(BZ)V
 
     .line 325
     .line 326
-    invoke-direct {v8, v9, v7}, Laz;-><init>(BZ)V
-
     .line 327
+    iput-object v5, v8, Ldz;->Y:Ljava/lang/Object;
+
     .line 328
     .line 329
-    iput-object v5, v8, Laz;->Y:Ljava/lang/Object;
+    iput-object p0, v8, Ldz;->Z:Ljava/lang/Object;
 
     .line 330
     .line 331
-    iput-object p0, v8, Laz;->Z:Ljava/lang/Object;
+    iput-object v4, v8, Ldz;->c0:Ljava/lang/Object;
 
     .line 332
     .line 333
-    iput-object v4, v8, Laz;->c0:Ljava/lang/Object;
 
     .line 334
     .line 335
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
     .line 336
+    :try_start_0
+    invoke-virtual {v8}, Ldz;->C()Z
+
     .line 337
     .line 338
-    :try_start_0
-    invoke-virtual {v8}, Laz;->D()Z
-
     .line 339
-    .line 340
-    .line 341
     move-result v4
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 342
+    .line 340
     if-eqz v4, :cond_10
+
+    .line 341
+    .line 342
+    invoke-interface {v5}, Ljava/util/concurrent/ExecutorService;->shutdown()V
 
     .line 343
     .line 344
-    invoke-interface {v5}, Ljava/util/concurrent/ExecutorService;->shutdown()V
-
     .line 345
-    .line 346
-    .line 347
     goto :goto_4
 
-    .line 348
+    .line 346
     :cond_10
     invoke-interface {v5}, Ljava/util/concurrent/ExecutorService;->shutdown()V
 
+    .line 347
+    .line 348
     .line 349
+    invoke-static {p1}, Ldka;->n0(Landroid/content/Intent;)Z
+
     .line 350
     .line 351
-    invoke-static {p1}, Lcba;->P(Landroid/content/Intent;)Z
-
     .line 352
-    .line 353
-    .line 354
     move-result v4
 
-    .line 355
+    .line 353
     if-eqz v4, :cond_11
+
+    .line 354
+    .line 355
+    const-string v4, "_nf"
 
     .line 356
     .line 357
-    const-string v4, "_nf"
+    invoke-virtual {p1}, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;
 
     .line 358
     .line 359
-    invoke-virtual {p1}, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;
-
     .line 360
-    .line 361
-    .line 362
     move-result-object v5
 
-    .line 363
-    invoke-static {v4, v5}, Lcba;->J(Ljava/lang/String;Landroid/os/Bundle;)V
+    .line 361
+    invoke-static {v4, v5}, Ldka;->Q(Ljava/lang/String;Landroid/os/Bundle;)V
 
+    .line 362
+    .line 363
     .line 364
-    .line 365
-    .line 366
     goto :goto_3
 
-    .line 367
+    .line 365
     :catchall_0
     move-exception p0
 
-    .line 368
+    .line 366
     invoke-interface {v5}, Ljava/util/concurrent/ExecutorService;->shutdown()V
 
+    .line 367
+    .line 368
     .line 369
-    .line 370
-    .line 371
     throw p0
 
-    .line 372
+    .line 370
     :cond_11
     :goto_3
-    new-instance v4, Ly29;
+    new-instance v4, Lv49;
+
+    .line 371
+    .line 372
+    invoke-direct {v4, v0}, Lv49;-><init>(Landroid/os/Bundle;)V
 
     .line 373
     .line 374
-    invoke-direct {v4, v0}, Ly29;-><init>(Landroid/os/Bundle;)V
-
     .line 375
+    invoke-virtual {p0, v4}, Lcom/google/firebase/messaging/FirebaseMessagingService;->c(Lv49;)V
+
     .line 376
     .line 377
-    invoke-virtual {p0, v4}, Lcom/google/firebase/messaging/FirebaseMessagingService;->c(Ly29;)V
-
     .line 378
-    .line 379
-    .line 380
     :cond_12
     :goto_4
     :pswitch_3
-    iget-object v0, p0, Lcom/google/firebase/messaging/FirebaseMessagingService;->e0:Lkg9;
+    iget-object v0, p0, Lcom/google/firebase/messaging/FirebaseMessagingService;->e0:Lym9;
+
+    .line 379
+    .line 380
+    if-nez v0, :cond_13
 
     .line 381
     .line 382
-    if-nez v0, :cond_13
+    new-instance v0, Lym9;
 
     .line 383
     .line 384
-    new-instance v0, Lkg9;
+    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     .line 385
     .line 386
-    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
-
     .line 387
-    .line 388
-    .line 389
     move-result-object v4
 
-    .line 390
-    invoke-direct {v0, v4}, Lkg9;-><init>(Landroid/content/Context;)V
+    .line 388
+    invoke-direct {v0, v4}, Lym9;-><init>(Landroid/content/Context;)V
 
+    .line 389
+    .line 390
     .line 391
+    iput-object v0, p0, Lcom/google/firebase/messaging/FirebaseMessagingService;->e0:Lym9;
+
     .line 392
     .line 393
-    iput-object v0, p0, Lcom/google/firebase/messaging/FirebaseMessagingService;->e0:Lkg9;
+    :cond_13
+    iget-object p0, v0, Lym9;->c:Labe;
 
     .line 394
     .line 395
-    :cond_13
-    iget-object p0, v0, Lkg9;->c:Lp6e;
+    invoke-virtual {p0}, Labe;->b()I
 
     .line 396
     .line 397
-    invoke-virtual {p0}, Lp6e;->b()I
-
     .line 398
-    .line 399
-    .line 400
     move-result p0
 
-    .line 401
+    .line 399
     const v4, 0xdedfaa0
 
+    .line 400
+    .line 401
     .line 402
+    if-lt p0, v4, :cond_17
+
     .line 403
     .line 404
-    if-lt p0, v4, :cond_17
+    new-instance p0, Landroid/os/Bundle;
 
     .line 405
     .line 406
-    new-instance p0, Landroid/os/Bundle;
+    invoke-direct {p0}, Landroid/os/Bundle;-><init>()V
 
     .line 407
     .line 408
-    invoke-direct {p0}, Landroid/os/Bundle;-><init>()V
-
     .line 409
-    .line 410
-    .line 411
     invoke-virtual {p1, v3}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
+    .line 410
+    .line 411
     .line 412
-    .line 413
-    .line 414
     move-result-object v4
 
-    .line 415
+    .line 413
     if-nez v4, :cond_14
+
+    .line 414
+    .line 415
+    invoke-virtual {p1, v2}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
     .line 416
     .line 417
-    invoke-virtual {p1, v2}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
-
     .line 418
-    .line 419
-    .line 420
     move-result-object v4
 
-    .line 421
+    .line 419
     :cond_14
     invoke-virtual {p0, v3, v4}, Landroid/os/BaseBundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 
+    .line 420
+    .line 421
     .line 422
-    .line 423
-    .line 424
     invoke-virtual {p1, v1}, Landroid/content/Intent;->hasExtra(Ljava/lang/String;)Z
 
+    .line 423
+    .line 424
     .line 425
-    .line 426
-    .line 427
     move-result v2
 
-    .line 428
+    .line 426
     if-eqz v2, :cond_15
+
+    .line 427
+    .line 428
+    invoke-virtual {p1, v1, v7}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
     .line 429
     .line 430
-    invoke-virtual {p1, v1, v7}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
-
     .line 431
-    .line 432
-    .line 433
     move-result p1
 
-    .line 434
+    .line 432
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
+    .line 433
+    .line 434
     .line 435
-    .line 436
-    .line 437
     move-result-object p1
 
-    .line 438
+    .line 436
     goto :goto_5
 
-    .line 439
+    .line 437
     :cond_15
     const/4 p1, 0x0
 
-    .line 440
+    .line 438
     :goto_5
     if-eqz p1, :cond_16
 
-    .line 441
-    .line 442
+    .line 439
+    .line 440
     invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
 
+    .line 441
+    .line 442
     .line 443
-    .line 444
-    .line 445
     move-result p1
 
-    .line 446
+    .line 444
     invoke-virtual {p0, v1, p1}, Landroid/os/BaseBundle;->putInt(Ljava/lang/String;I)V
 
+    .line 445
+    .line 446
     .line 447
+    :cond_16
+    iget-object p1, v0, Lym9;->b:Landroid/content/Context;
+
     .line 448
     .line 449
-    :cond_16
-    iget-object p1, v0, Lkg9;->b:Landroid/content/Context;
+    invoke-static {p1}, Lyae;->u(Landroid/content/Context;)Lyae;
 
     .line 450
     .line 451
-    invoke-static {p1}, Ln6e;->n(Landroid/content/Context;)Ln6e;
-
     .line 452
-    .line 453
-    .line 454
     move-result-object p1
 
-    .line 455
-    new-instance v0, Ll6e;
+    .line 453
+    new-instance v0, Lwae;
 
-    .line 456
-    .line 457
+    .line 454
+    .line 455
     monitor-enter p1
 
-    .line 458
+    .line 456
     :try_start_1
-    iget v1, p1, Ln6e;->Y:I
+    iget v1, p1, Lyae;->Y:I
+
+    .line 457
+    .line 458
+    add-int/lit8 v2, v1, 0x1
 
     .line 459
     .line 460
-    add-int/lit8 v2, v1, 0x1
-
-    .line 461
-    .line 462
-    iput v2, p1, Ln6e;->Y:I
+    iput v2, p1, Lyae;->Y:I
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 463
-    .line 464
+    .line 461
+    .line 462
     monitor-exit p1
 
-    .line 465
-    invoke-direct {v0, v1, v6, p0, v7}, Ll6e;-><init>(IILandroid/os/Bundle;B)V
+    .line 463
+    invoke-direct {v0, v1, v6, p0, v7}, Lwae;-><init>(IILandroid/os/Bundle;B)V
 
+    .line 464
+    .line 465
     .line 466
+    invoke-virtual {p1, v0}, Lyae;->v(Lwae;)Lzae;
+
     .line 467
     .line 468
-    invoke-virtual {p1, v0}, Ln6e;->o(Ll6e;)Lo6e;
-
     .line 469
-    .line 470
-    .line 471
     return-void
 
-    .line 472
+    .line 470
     :catchall_1
     move-exception p0
 
-    .line 473
+    .line 471
     :try_start_2
     monitor-exit p1
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    .line 474
+    .line 472
     throw p0
 
-    .line 475
+    .line 473
     :cond_17
     new-instance p0, Ljava/io/IOException;
 
+    .line 474
+    .line 475
+    const-string p1, "SERVICE_NOT_AVAILABLE"
+
     .line 476
     .line 477
-    const-string p1, "SERVICE_NOT_AVAILABLE"
+    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     .line 478
     .line 479
-    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
     .line 480
+    invoke-static {p0}, Lw26;->C(Ljava/lang/Exception;)Lzae;
+
     .line 481
     .line 482
-    invoke-static {p0}, Lwl;->K(Ljava/lang/Exception;)Lo6e;
-
     .line 483
-    .line 484
-    .line 485
     return-void
 
-    .line 486
+    .line 484
     nop
 
-    .line 487
+    .line 485
     :sswitch_data_0
     .sparse-switch
         -0x7aedf14e -> :sswitch_3
@@ -1243,6 +1237,8 @@
         0x3090df23 -> :sswitch_0
     .end sparse-switch
 
+    .line 486
+    .line 487
     .line 488
     .line 489
     .line 490
@@ -1259,8 +1255,6 @@
     .line 501
     .line 502
     .line 503
-    .line 504
-    .line 505
     :pswitch_data_0
     .packed-switch 0x0
         :pswitch_3
@@ -1270,7 +1264,7 @@
     .end packed-switch
 .end method
 
-.method public c(Ly29;)V
+.method public c(Lv49;)V
     .locals 0
 
     .line 1
@@ -1336,7 +1330,7 @@
     .line 21
     :cond_0
     :goto_0
-    iget-object p1, p0, Lcom/google/firebase/messaging/FirebaseMessagingService;->Y:Lazd;
+    iget-object p1, p0, Lcom/google/firebase/messaging/FirebaseMessagingService;->Y:Lu3e;
 
     .line 22
     .line 23
@@ -1344,28 +1338,27 @@
 
     .line 24
     .line 25
-    new-instance p1, Lazd;
+    new-instance p1, Lu3e;
 
     .line 26
     .line 27
-    new-instance v0, Ldf9;
+    new-instance v0, Lrl9;
 
     .line 28
     .line 29
-    const/16 v1, 0x11
+    const/16 v1, 0x13
 
     .line 30
     .line 31
-    invoke-direct {v0, v1}, Ldf9;-><init>(B)V
+    invoke-direct {v0, v1}, Lrl9;-><init>(B)V
 
     .line 32
     .line 33
     .line 34
-    iput-object p0, v0, Ldf9;->Y:Ljava/lang/Object;
+    iput-object p0, v0, Lrl9;->Y:Ljava/lang/Object;
 
     .line 35
     .line 36
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 37
     .line 38
@@ -1375,16 +1368,15 @@
     .line 40
     .line 41
     .line 42
-    iput-object v0, p1, Lazd;->d:Ldf9;
+    iput-object v0, p1, Lu3e;->d:Lrl9;
 
     .line 43
     .line 44
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 45
     .line 46
     .line 47
-    iput-object p1, p0, Lcom/google/firebase/messaging/FirebaseMessagingService;->Y:Lazd;
+    iput-object p1, p0, Lcom/google/firebase/messaging/FirebaseMessagingService;->Y:Lu3e;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -1463,7 +1455,7 @@
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     .line 13
-    invoke-static {}, Lgz9;->x()Lgz9;
+    invoke-static {}, Ls5a;->x()Ls5a;
 
     .line 14
     .line 15
@@ -1471,7 +1463,7 @@
     move-result-object p2
 
     .line 17
-    iget-object p2, p2, Lgz9;->d0:Ljava/lang/Object;
+    iget-object p2, p2, Ls5a;->d0:Ljava/lang/Object;
 
     .line 18
     .line 19
@@ -1507,11 +1499,11 @@
 
     .line 34
     :cond_0
-    new-instance v1, Lsqb;
+    new-instance v1, Luxb;
 
     .line 35
     .line 36
-    invoke-direct {v1}, Lsqb;-><init>()V
+    invoke-direct {v1}, Luxb;-><init>()V
 
     .line 37
     .line 38
@@ -1545,7 +1537,6 @@
 
     .line 53
     .line 54
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 55
     .line 56
@@ -1555,11 +1546,11 @@
     .line 58
     .line 59
     .line 60
-    iget-object p2, v1, Lsqb;->a:Lo6e;
+    iget-object p2, v1, Luxb;->a:Lzae;
 
     .line 61
     .line 62
-    invoke-virtual {p2}, Lo6e;->i()Z
+    invoke-virtual {p2}, Lzae;->i()Z
 
     .line 63
     .line 64
@@ -1580,16 +1571,16 @@
 
     .line 72
     :cond_1
-    new-instance p3, Lp20;
+    new-instance p3, Ls20;
 
     .line 73
     .line 74
-    invoke-direct {p3, v0}, Lp20;-><init>(B)V
+    invoke-direct {p3, v0}, Ls20;-><init>(B)V
 
     .line 75
     .line 76
     .line 77
-    new-instance v0, La81;
+    new-instance v0, Ln81;
 
     .line 78
     .line 79
@@ -1597,25 +1588,24 @@
 
     .line 80
     .line 81
-    invoke-direct {v0, v1}, La81;-><init>(B)V
+    invoke-direct {v0, v1}, Ln81;-><init>(B)V
 
     .line 82
     .line 83
     .line 84
-    iput-object p0, v0, La81;->Y:Ljava/lang/Object;
+    iput-object p0, v0, Ln81;->Y:Ljava/lang/Object;
 
     .line 85
     .line 86
-    iput-object p1, v0, La81;->Z:Ljava/lang/Object;
+    iput-object p1, v0, Ln81;->Z:Ljava/lang/Object;
 
     .line 87
     .line 88
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 89
     .line 90
     .line 91
-    invoke-virtual {p2, p3, v0}, Lo6e;->b(Ljava/util/concurrent/Executor;Lbf7;)V
+    invoke-virtual {p2, p3, v0}, Lzae;->b(Ljava/util/concurrent/Executor;Ljg7;)V
 
     .line 92
     .line 93

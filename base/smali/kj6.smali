@@ -1,129 +1,299 @@
 .class public final Lkj6;
-.super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.super Lmj6;
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
-
-# static fields
-.field public static final c:Ltn3;
-
-.field public static final d:Lfnb;
+# interfaces
+.implements Ljava/util/Iterator;
+.implements Ltj5;
 
 
 # instance fields
-.field public final a:Ljj6;
-
-.field public final b:Ljj6;
+.field public final synthetic d0:B
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
+.method public constructor <init>(Lnj6;B)V
+    .locals 0
 
     .line 1
-    new-instance v0, Ltn3;
+    iput-byte p2, p0, Lkj6;->d0:B
 
     .line 2
     .line 3
-    const/16 v1, 0xc
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 4
     .line 5
-    invoke-direct {v0, v1}, Ltn3;-><init>(B)V
-
     .line 6
+    iput-object p1, p0, Lmj6;->c0:Ljava/lang/Object;
+
     .line 7
     .line 8
-    sput-object v0, Lkj6;->c:Ltn3;
+    const/4 p2, -0x1
 
     .line 9
+    iput p2, p0, Lmj6;->Y:I
+
     .line 10
-    new-instance v0, Lmd6;
-
     .line 11
+    iget p1, p1, Lnj6;->g0:I
+
     .line 12
-    const/16 v1, 0xd
-
     .line 13
-    .line 14
-    invoke-direct {v0, v1}, Lmd6;-><init>(B)V
+    iput p1, p0, Lmj6;->Z:I
 
+    .line 14
     .line 15
+    invoke-virtual {p0}, Lmj6;->c()V
+
     .line 16
     .line 17
-    new-instance v1, Lfnb;
-
     .line 18
-    .line 19
-    invoke-direct {v1, v0}, Lfnb;-><init>(Lm74;)V
-
-    .line 20
-    .line 21
-    .line 22
-    sput-object v1, Lkj6;->d:Lfnb;
-
-    .line 23
-    .line 24
     return-void
 .end method
 
-.method public constructor <init>(Loj6;)V
-    .locals 3
+
+# virtual methods
+.method public final next()Ljava/lang/Object;
+    .locals 4
 
     .line 1
-    new-instance v0, Ljj6;
+    iget-byte v0, p0, Lkj6;->d0:B
 
     .line 2
     .line 3
     const/4 v1, 0x0
 
     .line 4
-    invoke-direct {v0, v1}, Ljj6;-><init>(B)V
+    packed-switch v0, :pswitch_data_0
 
     .line 5
     .line 6
     .line 7
-    iput-object p1, v0, Ljj6;->Y:Loj6;
+    invoke-virtual {p0}, Lmj6;->b()V
 
     .line 8
     .line 9
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
     .line 10
+    iget v0, p0, Lmj6;->X:I
+
     .line 11
     .line 12
-    new-instance v1, Ljj6;
+    iget-object v2, p0, Lmj6;->c0:Ljava/lang/Object;
 
     .line 13
     .line 14
-    const/4 v2, 0x1
+    check-cast v2, Lnj6;
 
     .line 15
-    invoke-direct {v1, v2}, Ljj6;-><init>(B)V
-
     .line 16
+    iget v3, v2, Lnj6;->e0:I
+
     .line 17
     .line 18
-    iput-object p1, v1, Ljj6;->Y:Loj6;
+    if-ge v0, v3, :cond_0
 
     .line 19
     .line 20
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    add-int/lit8 v1, v0, 0x1
 
     .line 21
     .line 22
-    .line 23
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    iput v1, p0, Lmj6;->X:I
 
+    .line 23
     .line 24
+    iput v0, p0, Lmj6;->Y:I
+
     .line 25
     .line 26
-    iput-object v0, p0, Lkj6;->a:Ljj6;
+    iget-object v0, v2, Lnj6;->Y:[Ljava/lang/Object;
 
     .line 27
     .line 28
-    iput-object v1, p0, Lkj6;->b:Ljj6;
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     .line 29
     .line 30
-    return-void
+    .line 31
+    iget v1, p0, Lmj6;->Y:I
+
+    .line 32
+    .line 33
+    aget-object v1, v0, v1
+
+    .line 34
+    .line 35
+    invoke-virtual {p0}, Lmj6;->c()V
+
+    .line 36
+    .line 37
+    .line 38
+    goto :goto_0
+
+    .line 39
+    :cond_0
+    invoke-static {}, La15;->b()V
+
+    .line 40
+    .line 41
+    .line 42
+    :goto_0
+    return-object v1
+
+    .line 43
+    :pswitch_0
+    invoke-virtual {p0}, Lmj6;->b()V
+
+    .line 44
+    .line 45
+    .line 46
+    iget v0, p0, Lmj6;->X:I
+
+    .line 47
+    .line 48
+    iget-object v2, p0, Lmj6;->c0:Ljava/lang/Object;
+
+    .line 49
+    .line 50
+    check-cast v2, Lnj6;
+
+    .line 51
+    .line 52
+    iget v3, v2, Lnj6;->e0:I
+
+    .line 53
+    .line 54
+    if-ge v0, v3, :cond_1
+
+    .line 55
+    .line 56
+    add-int/lit8 v1, v0, 0x1
+
+    .line 57
+    .line 58
+    iput v1, p0, Lmj6;->X:I
+
+    .line 59
+    .line 60
+    iput v0, p0, Lmj6;->Y:I
+
+    .line 61
+    .line 62
+    iget-object v1, v2, Lnj6;->X:[Ljava/lang/Object;
+
+    .line 63
+    .line 64
+    aget-object v1, v1, v0
+
+    .line 65
+    .line 66
+    invoke-virtual {p0}, Lmj6;->c()V
+
+    .line 67
+    .line 68
+    .line 69
+    goto :goto_1
+
+    .line 70
+    :cond_1
+    invoke-static {}, La15;->b()V
+
+    .line 71
+    .line 72
+    .line 73
+    :goto_1
+    return-object v1
+
+    .line 74
+    :pswitch_1
+    invoke-virtual {p0}, Lmj6;->b()V
+
+    .line 75
+    .line 76
+    .line 77
+    iget v0, p0, Lmj6;->X:I
+
+    .line 78
+    .line 79
+    iget-object v2, p0, Lmj6;->c0:Ljava/lang/Object;
+
+    .line 80
+    .line 81
+    check-cast v2, Lnj6;
+
+    .line 82
+    .line 83
+    iget v3, v2, Lnj6;->e0:I
+
+    .line 84
+    .line 85
+    if-ge v0, v3, :cond_2
+
+    .line 86
+    .line 87
+    add-int/lit8 v1, v0, 0x1
+
+    .line 88
+    .line 89
+    iput v1, p0, Lmj6;->X:I
+
+    .line 90
+    .line 91
+    iput v0, p0, Lmj6;->Y:I
+
+    .line 92
+    .line 93
+    new-instance v1, Llj6;
+
+    .line 94
+    .line 95
+    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+
+    .line 96
+    .line 97
+    .line 98
+    iput-object v2, v1, Llj6;->X:Lnj6;
+
+    .line 99
+    .line 100
+    iput v0, v1, Llj6;->Y:I
+
+    .line 101
+    .line 102
+    iget v0, v2, Lnj6;->g0:I
+
+    .line 103
+    .line 104
+    iput v0, v1, Llj6;->Z:I
+
+    .line 105
+    .line 106
+
+    .line 107
+    .line 108
+    .line 109
+    invoke-virtual {p0}, Lmj6;->c()V
+
+    .line 110
+    .line 111
+    .line 112
+    goto :goto_2
+
+    .line 113
+    :cond_2
+    invoke-static {}, La15;->b()V
+
+    .line 114
+    .line 115
+    .line 116
+    :goto_2
+    return-object v1
+
+    .line 117
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

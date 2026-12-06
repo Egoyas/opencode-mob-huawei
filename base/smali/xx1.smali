@@ -1,385 +1,255 @@
 .class public final synthetic Lxx1;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
-.implements Lm74;
+.implements Ly84;
 
 
 # instance fields
-.field public synthetic X:Liu1;
+.field public synthetic X:Lt29;
 
-.field public synthetic Y:Lmhb;
+.field public synthetic Y:I
 
-.field public synthetic Z:Lqx1;
+.field public synthetic Z:I
 
-.field public synthetic c0:Ltwb;
+.field public synthetic c0:I
 
-.field public synthetic d0:Lo47;
-
-.field public synthetic e0:Lo47;
-
-.field public synthetic f0:Lko9;
-
-.field public synthetic g0:Luk2;
-
-.field public synthetic h0:Lo47;
-
-.field public synthetic i0:La04;
-
-.field public synthetic j0:Lqbb;
-
-.field public synthetic k0:Lo47;
-
-.field public synthetic l0:Lo47;
-
-.field public synthetic m0:Lo47;
-
-.field public synthetic n0:Lo47;
-
-.field public synthetic o0:Ljava/lang/String;
-
-.field public synthetic p0:Lm74;
-
-.field public synthetic q0:I
-
-.field public synthetic r0:Lmt1;
+.field public synthetic d0:Lf67;
 
 
 # virtual methods
-.method public final a()Ljava/lang/Object;
-    .locals 9
+.method public final f(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 8
 
     .line 1
-    new-instance v0, Lzz;
+    iget-object v0, p0, Lxx1;->X:Lt29;
 
     .line 2
     .line 3
-    const/16 v1, 0x9
+    iget v1, p0, Lxx1;->Y:I
 
     .line 4
     .line 5
-    invoke-direct {v0, v1}, Lzz;-><init>(B)V
+    iget v2, p0, Lxx1;->Z:I
 
     .line 6
     .line 7
+    iget v3, p0, Lxx1;->c0:I
+
     .line 8
-    iget-object v1, p0, Lxx1;->Z:Lqx1;
-
     .line 9
+    iget-object p0, p0, Lxx1;->d0:Lf67;
+
     .line 10
-    iput-object v1, v0, Lzz;->Z:Ljava/lang/Object;
-
     .line 11
+    check-cast p1, Lxm6;
+
     .line 12
-    iget-object v2, p0, Lxx1;->c0:Ltwb;
-
     .line 13
+    check-cast p2, Lom6;
+
     .line 14
-    iput-object v2, v0, Lzz;->c0:Ljava/lang/Object;
-
     .line 15
+    check-cast p3, Lh52;
+
     .line 16
-    iget-object v3, p0, Lxx1;->d0:Lo47;
-
     .line 17
-    .line 18
-    iput-object v3, v0, Lzz;->Y:Ljava/lang/Object;
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
+    .line 18
     .line 19
     .line 20
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     .line 21
     .line 22
     .line 23
-    iget-object v3, p0, Lxx1;->X:Liu1;
+    iget p3, v0, Lt29;->b:F
 
     .line 24
     .line 25
-    invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-interface {p0}, Lgmb;->getValue()Ljava/lang/Object;
 
     .line 26
     .line 27
     .line 28
-    iput-object v0, v3, Liu1;->a:Lm74;
+    move-result-object v4
 
     .line 29
+    check-cast v4, Lff7;
+
     .line 30
-    new-instance v0, Lwo;
-
     .line 31
-    .line 32
-    const/4 v4, 0x3
+    iget-wide v4, v4, Lff7;->a:J
 
+    .line 32
     .line 33
-    invoke-direct {v0, v4}, Lwo;-><init>(B)V
+    const-wide v6, 0xffffffffL
 
     .line 34
     .line 35
     .line 36
-    iput-object v1, v0, Lwo;->Y:Ljava/lang/Object;
-
     .line 37
     .line 38
-    iget-object v4, p0, Lxx1;->e0:Lo47;
+    and-long/2addr v4, v6
 
     .line 39
+    long-to-int v4, v4
+
     .line 40
-    iput-object v4, v0, Lwo;->Z:Ljava/lang/Object;
+    invoke-static {v4}, Ljava/lang/Float;->intBitsToFloat(I)F
 
     .line 41
     .line 42
-    iput-object v2, v0, Lwo;->c0:Ljava/lang/Object;
-
     .line 43
+    move-result v4
+
     .line 44
-    iget-object v5, p0, Lxx1;->f0:Lko9;
+    sub-float v4, p3, v4
 
     .line 45
     .line 46
-    iput-object v5, v0, Lwo;->d0:Ljava/lang/Object;
+    invoke-static {v4}, Lzl6;->u0(F)I
 
     .line 47
     .line 48
-    iget-object v5, p0, Lxx1;->g0:Luk2;
-
     .line 49
+    move-result v4
+
     .line 50
-    iput-object v5, v0, Lwo;->f0:Ljava/lang/Object;
+    sub-int/2addr v4, v1
 
     .line 51
+    int-to-float v2, v2
+
     .line 52
-    iget-object v6, p0, Lxx1;->h0:Lo47;
+    sub-float/2addr p3, v2
 
     .line 53
-    .line 54
-    iput-object v6, v0, Lwo;->e0:Ljava/lang/Object;
+    invoke-static {p3}, Lzl6;->u0(F)I
 
+    .line 54
     .line 55
     .line 56
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    move-result p3
 
     .line 57
+    sub-int/2addr p3, v3
+
     .line 58
+    sub-int/2addr p3, v1
+
     .line 59
-    iput-object v0, v3, Liu1;->b:Lo74;
+    iget v1, v0, Lt29;->c:F
 
     .line 60
     .line 61
-    new-instance v0, Lyr;
+    iget v2, v0, Lt29;->a:F
 
     .line 62
     .line 63
-    const/4 v6, 0x1
+    sub-float/2addr v1, v2
 
     .line 64
-    invoke-direct {v0, v6}, Lyr;-><init>(B)V
+    invoke-static {v1}, Lzl6;->u0(F)I
 
     .line 65
     .line 66
     .line 67
-    iput-object v1, v0, Lyr;->Y:Ljava/lang/Object;
+    move-result v1
 
     .line 68
+    const/high16 v2, 0x42c00000    # 96.0f
+
     .line 69
-    iget-object v6, p0, Lxx1;->Y:Lmhb;
-
     .line 70
-    .line 71
-    iput-object v6, v0, Lyr;->Z:Ljava/lang/Object;
+    invoke-interface {p1, v2}, Lhl2;->I0(F)I
 
+    .line 71
     .line 72
     .line 73
-    iput-object v2, v0, Lyr;->c0:Ljava/lang/Object;
+    move-result v2
 
     .line 74
-    .line 75
-    iput-object v5, v0, Lyr;->d0:Ljava/lang/Object;
+    if-ge p3, v2, :cond_0
 
+    .line 75
     .line 76
+    move p3, v2
+
     .line 77
-    iget-object v5, p0, Lxx1;->i0:La04;
+    :cond_0
+    const/4 v2, 0x4
 
     .line 78
+    const/4 v3, 0x0
+
     .line 79
-    iput-object v5, v0, Lyr;->e0:Ljava/lang/Object;
+    invoke-static {v1, v1, v3, p3, v2}, Li52;->b(IIIII)J
 
     .line 80
     .line 81
-    iget-object v5, p0, Lxx1;->j0:Lqbb;
-
     .line 82
+    move-result-wide v1
+
     .line 83
-    iput-object v5, v0, Lyr;->f0:Ljava/lang/Object;
+    invoke-interface {p2, v1, v2}, Lom6;->y(J)Lye8;
 
     .line 84
     .line 85
-    iput-object v4, v0, Lyr;->g0:Ljava/lang/Object;
-
     .line 86
+    move-result-object p2
+
     .line 87
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    iget p3, p2, Lye8;->X:I
 
     .line 88
     .line 89
+    iget v1, p2, Lye8;->Y:I
+
     .line 90
-    iput-object v0, v3, Liu1;->c:Lm74;
-
     .line 91
+    new-instance v2, Lsx1;
+
     .line 92
-    new-instance v0, Lsx1;
-
     .line 93
-    .line 94
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {v2, v3}, Lsx1;-><init>(B)V
 
+    .line 94
     .line 95
     .line 96
+    iput-object p2, v2, Lsx1;->Z:Ljava/lang/Object;
+
     .line 97
-    iput-object v2, v0, Lsx1;->X:Ltwb;
-
     .line 98
+    iput-object v0, v2, Lsx1;->c0:Ljava/lang/Object;
+
     .line 99
-    iput-object v1, v0, Lsx1;->Y:Lqx1;
-
     .line 100
+    iput v4, v2, Lsx1;->Y:I
+
     .line 101
-    iget-object v5, p0, Lxx1;->k0:Lo47;
-
     .line 102
+    iput-object p0, v2, Lsx1;->d0:Ljava/lang/Object;
+
     .line 103
-    iput-object v5, v0, Lsx1;->Z:Lo47;
-
     .line 104
-    .line 105
-    iget-object v5, p0, Lxx1;->l0:Lo47;
 
+    .line 105
     .line 106
     .line 107
-    iput-object v5, v0, Lsx1;->c0:Lo47;
+    sget-object p0, Lwg3;->X:Lwg3;
 
     .line 108
     .line 109
-    iget-object v5, p0, Lxx1;->m0:Lo47;
+    invoke-interface {p1, p3, v1, p0, v2}, Lxm6;->V(IILjava/util/Map;Li84;)Lum6;
 
     .line 110
     .line 111
-    iput-object v5, v0, Lsx1;->d0:Lo47;
-
     .line 112
+    move-result-object p0
+
     .line 113
-    iget-object v5, p0, Lxx1;->n0:Lo47;
-
-    .line 114
-    .line 115
-    iput-object v5, v0, Lsx1;->e0:Lo47;
-
-    .line 116
-    .line 117
-    iget-object v5, p0, Lxx1;->o0:Ljava/lang/String;
-
-    .line 118
-    .line 119
-    iput-object v5, v0, Lsx1;->f0:Ljava/lang/String;
-
-    .line 120
-    .line 121
-    iget-object v7, p0, Lxx1;->p0:Lm74;
-
-    .line 122
-    .line 123
-    iput-object v7, v0, Lsx1;->g0:Lm74;
-
-    .line 124
-    .line 125
-    iget v8, p0, Lxx1;->q0:I
-
-    .line 126
-    .line 127
-    iput v8, v0, Lsx1;->h0:I
-
-    .line 128
-    .line 129
-    iget-object p0, p0, Lxx1;->r0:Lmt1;
-
-    .line 130
-    .line 131
-    iput-object p0, v0, Lsx1;->i0:Lmt1;
-
-    .line 132
-    .line 133
-    iput-object v4, v0, Lsx1;->j0:Lo47;
-
-    .line 134
-    .line 135
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 136
-    .line 137
-    .line 138
-    iput-object v0, v3, Liu1;->d:Lm74;
-
-    .line 139
-    .line 140
-    new-instance v0, Ltx1;
-
-    .line 141
-    .line 142
-    invoke-direct {v0}, Ltx1;-><init>()V
-
-    .line 143
-    .line 144
-    .line 145
-    iput-object v1, v0, Ltx1;->Y:Lqx1;
-
-    .line 146
-    .line 147
-    iput-object v2, v0, Ltx1;->Z:Ltwb;
-
-    .line 148
-    .line 149
-    iput-object v5, v0, Ltx1;->c0:Ljava/lang/String;
-
-    .line 150
-    .line 151
-    iput-object v7, v0, Ltx1;->d0:Lm74;
-
-    .line 152
-    .line 153
-    iput v8, v0, Ltx1;->e0:I
-
-    .line 154
-    .line 155
-    iput-object p0, v0, Ltx1;->f0:Lmt1;
-
-    .line 156
-    .line 157
-    iput-object v4, v0, Ltx1;->g0:Lo47;
-
-    .line 158
-    .line 159
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 160
-    .line 161
-    .line 162
-    iput-object v0, v3, Liu1;->e:Lm74;
-
-    .line 163
-    .line 164
-    if-eqz v6, :cond_0
-
-    .line 165
-    .line 166
-    iput-object v3, v6, Lmhb;->Z:Ljava/lang/Object;
-
-    .line 167
-    .line 168
-    :cond_0
-    sget-object p0, Lelc;->a:Lelc;
-
-    .line 169
-    .line 170
     return-object p0
 .end method

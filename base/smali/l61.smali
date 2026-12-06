@@ -1,284 +1,245 @@
-.class public final Ll61;
+.class public abstract Ll61;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
-
-# interfaces
-.implements Lsb9;
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
-# instance fields
-.field public final synthetic b:B
-
-.field public final c:Lsb9;
+# static fields
+.field public static final a:Lg70;
 
 
 # direct methods
-.method public constructor <init>(JB)V
+.method static constructor <clinit>()V
     .locals 1
 
     .line 1
-    iput-byte p3, p0, Ll61;->b:B
+    const/4 v0, 0x0
 
     .line 2
-    .line 3
-    packed-switch p3, :pswitch_data_0
+    invoke-static {v0}, Ljt4;->p(I)Lg70;
 
+    .line 3
     .line 4
     .line 5
+    move-result-object v0
+
     .line 6
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    sput-object v0, Ll61;->a:Lg70;
 
     .line 7
     .line 8
-    .line 9
-    new-instance p3, Ll61;
-
-    .line 10
-    .line 11
-    const/4 v0, 0x1
-
-    .line 12
-    invoke-direct {p3, p1, p2, v0}, Ll61;-><init>(JB)V
-
-    .line 13
-    .line 14
-    .line 15
-    iput-object p3, p0, Ll61;->c:Lsb9;
-
-    .line 16
-    .line 17
     return-void
-
-    .line 18
-    :pswitch_0
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 19
-    .line 20
-    .line 21
-    new-instance p3, Lr0c;
-
-    .line 22
-    .line 23
-    new-instance v0, Lk61;
-
-    .line 24
-    .line 25
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
-    .line 26
-    .line 27
-    .line 28
-    iput-wide p1, v0, Lk61;->b:J
-
-    .line 29
-    .line 30
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 31
-    .line 32
-    .line 33
-    invoke-direct {p3, p1, p2, v0}, Lr0c;-><init>(JLsb9;)V
-
-    .line 34
-    .line 35
-    .line 36
-    iput-object p3, p0, Ll61;->c:Lsb9;
-
-    .line 37
-    .line 38
-    return-void
-
-    .line 39
-    :pswitch_data_0
-    .packed-switch 0x1
-        :pswitch_0
-    .end packed-switch
 .end method
 
-
-# virtual methods
-.method public final a()J
-    .locals 2
+.method public static final a(Le61;)Lj61;
+    .locals 3
 
     .line 1
-    iget-byte v0, p0, Ll61;->b:B
+    const-string v0, "CameraPipe"
 
     .line 2
     .line 3
-    iget-object p0, p0, Ll61;->c:Lsb9;
+    :try_start_0
+    invoke-static {v0}, Landroid/os/Trace;->beginSection(Ljava/lang/String;)V
 
     .line 4
     .line 5
-    packed-switch v0, :pswitch_data_0
-
     .line 6
+    new-instance v0, Loob;
+
     .line 7
     .line 8
-    check-cast p0, Lr0c;
+    const/16 v1, 0xb
 
     .line 9
     .line 10
-    iget-wide v0, p0, Lr0c;->b:J
-
-    .line 11
-    .line 12
-    return-wide v0
-
-    .line 13
-    :pswitch_0
-    check-cast p0, Ll61;
-
-    .line 14
-    .line 15
-    iget-object p0, p0, Ll61;->c:Lsb9;
-
-    .line 16
-    .line 17
-    check-cast p0, Lr0c;
-
-    .line 18
-    .line 19
-    iget-wide v0, p0, Lr0c;->b:J
-
-    .line 20
-    .line 21
-    return-wide v0
-
-    .line 22
-    nop
-
-    .line 23
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
-.end method
-
-.method public final b(Lj61;)Lrb9;
-    .locals 1
-
-    .line 1
-    iget-byte v0, p0, Ll61;->b:B
-
-    .line 2
-    .line 3
-    iget-object p0, p0, Ll61;->c:Lsb9;
-
-    .line 4
-    .line 5
-    packed-switch v0, :pswitch_data_0
-
-    .line 6
-    .line 7
-    .line 8
-    check-cast p0, Lr0c;
-
-    .line 9
-    .line 10
-    invoke-virtual {p0, p1}, Lr0c;->b(Lj61;)Lrb9;
+    invoke-direct {v0, v1}, Loob;-><init>(B)V
 
     .line 11
     .line 12
     .line 13
-    move-result-object p0
+    new-instance v1, Li61;
 
     .line 14
-    return-object p0
-
     .line 15
-    :pswitch_0
-    check-cast p0, Ll61;
+    const/4 v2, 0x0
 
     .line 16
-    .line 17
-    iget-object p0, p0, Ll61;->c:Lsb9;
+    invoke-direct {v1, v2, v2}, Li61;-><init>(BZ)V
 
+    .line 17
     .line 18
     .line 19
-    check-cast p0, Lr0c;
+    iput-object p0, v1, Li61;->Y:Ljava/lang/Object;
 
     .line 20
     .line 21
-    invoke-virtual {p0, p1}, Lr0c;->b(Lj61;)Lrb9;
 
     .line 22
     .line 23
     .line 24
-    move-result-object p0
+    iput-object v1, v0, Loob;->Y:Ljava/lang/Object;
 
     .line 25
-    iget-boolean p0, p0, Lrb9;->b:Z
-
     .line 26
+    new-instance v1, Lf6c;
+
     .line 27
-    if-nez p0, :cond_1
-
     .line 28
+    iget-object p0, p0, Le61;->b:Lg61;
+
     .line 29
-    iget-object p0, p1, Lj61;->c:Ljava/lang/Throwable;
-
     .line 30
-    .line 31
-    instance-of p1, p0, Ly71;
+    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
 
+    .line 31
     .line 32
     .line 33
-    if-eqz p1, :cond_0
+    iput-object p0, v1, Lf6c;->a:Lg61;
 
     .line 34
     .line 35
-    const-string p1, "CameraX"
+    invoke-static {}, Ljava/lang/Runtime;->getRuntime()Ljava/lang/Runtime;
 
     .line 36
     .line 37
-    const-string v0, "The device might underreport the amount of the cameras. Finish the initialize task since we are already reaching the maximum number of retries."
-
     .line 38
+    move-result-object p0
+
     .line 39
-    invoke-static {p1, v0}, Lsca;->R(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {p0}, Ljava/lang/Runtime;->availableProcessors()I
 
     .line 40
     .line 41
     .line 42
-    check-cast p0, Ly71;
+    move-result p0
 
     .line 43
-    .line 44
-    iget p0, p0, Ly71;->X:I
+    add-int/lit8 p0, p0, -0x2
 
+    .line 44
     .line 45
+    const/4 v2, 0x4
+
     .line 46
-    if-lez p0, :cond_0
+    invoke-static {v2, p0}, Ljava/lang/Math;->max(II)I
 
     .line 47
     .line 48
-    sget-object p0, Lrb9;->f:Lrb9;
-
     .line 49
+    move-result p0
+
     .line 50
-    goto :goto_0
+    iput p0, v1, Lf6c;->b:I
 
     .line 51
-    :cond_0
-    sget-object p0, Lrb9;->d:Lrb9;
-
     .line 52
-    .line 53
-    goto :goto_0
+    iput-byte v2, v1, Lf6c;->c:B
 
+    .line 53
     .line 54
-    :cond_1
-    sget-object p0, Lrb9;->e:Lrb9;
+    const/4 p0, -0x3
 
     .line 55
-    .line 56
-    :goto_0
-    return-object p0
+    iput p0, v1, Lf6c;->d:I
 
+    .line 56
     .line 57
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
+    const/4 p0, -0x1
+
+    .line 58
+    iput p0, v1, Lf6c;->e:I
+
+    .line 59
+    .line 60
+
+    .line 61
+    .line 62
+    .line 63
+    iput-object v1, v0, Loob;->Z:Ljava/lang/Object;
+
+    .line 64
+    .line 65
+    invoke-virtual {v0}, Loob;->O()Lhb2;
+
+    .line 66
+    .line 67
+    .line 68
+    move-result-object p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 69
+    invoke-static {}, Landroid/os/Trace;->endSection()V
+
+    .line 70
+    .line 71
+    .line 72
+    new-instance v0, Lj61;
+
+    .line 73
+    .line 74
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    .line 75
+    .line 76
+    .line 77
+    iput-object p0, v0, Lj61;->a:Lhb2;
+
+    .line 78
+    .line 79
+    sget-object p0, Ll61;->a:Lg70;
+
+    .line 80
+    .line 81
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 82
+    .line 83
+    .line 84
+    sget-object v1, Lg70;->b:Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
+
+    .line 85
+    .line 86
+    invoke-virtual {v1, p0}, Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;->incrementAndGet(Ljava/lang/Object;)I
+
+    .line 87
+    .line 88
+    .line 89
+    move-result p0
+
+    .line 90
+    iput p0, v0, Lj61;->b:I
+
+    .line 91
+    .line 92
+    new-instance p0, Ljava/lang/Object;
+
+    .line 93
+    .line 94
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 95
+    .line 96
+    .line 97
+    iput-object p0, v0, Lj61;->c:Ljava/lang/Object;
+
+    .line 98
+    .line 99
+
+    .line 100
+    .line 101
+    .line 102
+    return-object v0
+
+    .line 103
+    :catchall_0
+    move-exception p0
+
+    .line 104
+    invoke-static {}, Landroid/os/Trace;->endSection()V
+
+    .line 105
+    .line 106
+    .line 107
+    throw p0
 .end method

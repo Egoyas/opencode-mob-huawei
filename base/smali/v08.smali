@@ -1,6 +1,6 @@
 .class public Lv08;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
 # instance fields
@@ -24,9 +24,9 @@
 
 .field public j:Ljava/util/Map;
 
-.field public k:Lx84;
+.field public k:Lr94;
 
-.field public l:Lw84;
+.field public l:Lq94;
 
 .field public m:I
 
@@ -86,7 +86,7 @@
 
     .line 26
     .line 27
-    sget-object v0, Lz84;->a:[I
+    sget-object v0, Lt94;->a:[I
 
     .line 28
     .line 29
@@ -113,15 +113,15 @@
     const/4 v0, 0x0
 
     .line 40
-    iput-object v0, p0, Lv08;->k:Lx84;
+    iput-object v0, p0, Lv08;->k:Lr94;
 
     .line 41
     .line 42
-    sget-object v0, Lw84;->X:Lw84;
+    sget-object v0, Lq94;->X:Lq94;
 
     .line 43
     .line 44
-    iput-object v0, p0, Lv08;->l:Lw84;
+    iput-object v0, p0, Lv08;->l:Lq94;
 
     .line 45
     .line 46
@@ -137,7 +137,7 @@
 
 
 # virtual methods
-.method public final a(Lcd3;Lnc0;)V
+.method public final a(Lod3;Lkd0;)V
     .locals 34
 
     .line 1
@@ -254,12 +254,12 @@
     move-result-object v4
 
     .line 58
-    iput-object v4, v1, Lnc0;->b:Ljava/lang/String;
+    iput-object v4, v1, Lkd0;->b:Ljava/lang/String;
 
     .line 59
     .line 60
     :cond_0
-    invoke-virtual/range {p1 .. p1}, Lcd3;->a()Z
+    invoke-virtual/range {p1 .. p1}, Lod3;->a()Z
 
     .line 61
     .line 62
@@ -290,7 +290,7 @@
 
     .line 73
     :goto_0
-    invoke-virtual/range {p1 .. p1}, Lcd3;->a()Z
+    invoke-virtual/range {p1 .. p1}, Lod3;->a()Z
 
     .line 74
     .line 75
@@ -313,7 +313,7 @@
 
     .line 82
     :goto_1
-    invoke-virtual/range {p1 .. p1}, Lcd3;->a()Z
+    invoke-virtual/range {p1 .. p1}, Lod3;->a()Z
 
     .line 83
     .line 84
@@ -345,7 +345,7 @@
 
     .line 95
     :goto_3
-    invoke-virtual/range {p1 .. p1}, Lcd3;->a()Z
+    invoke-virtual/range {p1 .. p1}, Lod3;->a()Z
 
     .line 96
     .line 97
@@ -498,7 +498,7 @@
 
     .line 167
     .line 168
-    invoke-virtual/range {p1 .. p1}, Lcd3;->a()Z
+    invoke-virtual/range {p1 .. p1}, Lod3;->a()Z
 
     .line 169
     .line 170
@@ -550,7 +550,7 @@
 
     .line 192
     .line 193
-    invoke-static {v4}, Lz84;->a(Ljava/lang/String;)V
+    invoke-static {v4}, Lt94;->a(Ljava/lang/String;)V
 
     .line 194
     .line 195
@@ -623,7 +623,7 @@
 
     .line 230
     .line 231
-    invoke-static {v0}, Lub3;->h(Ljava/lang/String;)V
+    invoke-static {v0}, Lfc3;->i(Ljava/lang/String;)V
 
     .line 232
     .line 233
@@ -644,7 +644,7 @@
 
     .line 240
     .line 241
-    invoke-static {v0}, Lub3;->h(Ljava/lang/String;)V
+    invoke-static {v0}, Lfc3;->i(Ljava/lang/String;)V
 
     .line 242
     .line 243
@@ -657,7 +657,7 @@
 
     .line 246
     .line 247
-    invoke-static {v0}, Lub3;->h(Ljava/lang/String;)V
+    invoke-static {v0}, Lfc3;->i(Ljava/lang/String;)V
 
     .line 248
     .line 249
@@ -665,7 +665,7 @@
     return-void
 .end method
 
-.method public final b(Landroid/view/Surface;)Ldd0;
+.method public final b(Landroid/view/Surface;)Lae0;
     .locals 4
 
     .line 1
@@ -687,7 +687,7 @@
 
     .line 9
     .line 10
-    invoke-static {v0, v1, p1, v2}, Lz84;->i(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLConfig;Landroid/view/Surface;[I)Landroid/opengl/EGLSurface;
+    invoke-static {v0, v1, p1, v2}, Lt94;->i(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLConfig;Landroid/view/Surface;[I)Landroid/opengl/EGLSurface;
 
     .line 11
     .line 12
@@ -767,7 +767,7 @@
     move-result v0
 
     .line 49
-    new-instance v1, Ldd0;
+    new-instance v1, Lae0;
 
     .line 50
     .line 51
@@ -776,19 +776,18 @@
     .line 52
     .line 53
     .line 54
-    iput-object p1, v1, Ldd0;->a:Landroid/opengl/EGLSurface;
+    iput-object p1, v1, Lae0;->a:Landroid/opengl/EGLSurface;
 
     .line 55
     .line 56
-    iput p0, v1, Ldd0;->b:I
+    iput p0, v1, Lae0;->b:I
 
     .line 57
     .line 58
-    iput v0, v1, Ldd0;->c:I
+    iput v0, v1, Lae0;->c:I
 
     .line 59
     .line 60
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 61
     .line 62
@@ -838,7 +837,7 @@
 
     .line 84
     .line 85
-    invoke-static {v0, p1, p0}, Lsca;->R0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+    invoke-static {v0, p1, p0}, Ls7e;->g0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     .line 86
     .line 87
@@ -866,7 +865,7 @@
     .line 6
     .line 7
     .line 8
-    sget-object v2, Lz84;->a:[I
+    sget-object v2, Lt94;->a:[I
 
     .line 9
     .line 10
@@ -908,7 +907,7 @@
 
     .line 27
     .line 28
-    invoke-static {v1}, Lz84;->a(Ljava/lang/String;)V
+    invoke-static {v1}, Lt94;->a(Ljava/lang/String;)V
 
     .line 29
     .line 30
@@ -929,7 +928,7 @@
 
     .line 37
     .line 38
-    invoke-static {p0}, Lub3;->h(Ljava/lang/String;)V
+    invoke-static {p0}, Lfc3;->i(Ljava/lang/String;)V
 
     .line 39
     .line 40
@@ -937,7 +936,7 @@
     return-void
 .end method
 
-.method public final d(Lcd3;)Lx68;
+.method public final d(Lod3;)Lv68;
     .locals 4
 
     .line 1
@@ -956,7 +955,7 @@
     const/4 v3, 0x0
 
     .line 8
-    invoke-static {v2, v3}, Lz84;->d(Ljava/util/concurrent/atomic/AtomicBoolean;Z)V
+    invoke-static {v2, v3}, Lt94;->d(Ljava/util/concurrent/atomic/AtomicBoolean;Z)V
 
     .line 9
     .line 10
@@ -965,7 +964,7 @@
 
     .line 12
     :try_start_0
-    invoke-virtual {p0, p1, v2}, Lv08;->a(Lcd3;Lnc0;)V
+    invoke-virtual {p0, p1, v2}, Lv08;->a(Lod3;Lkd0;)V
 
     .line 13
     .line 14
@@ -1012,7 +1011,7 @@
     move-result-object v2
 
     .line 37
-    new-instance v3, Lx68;
+    new-instance v3, Lv68;
 
     .line 38
     .line 39
@@ -1040,7 +1039,7 @@
 
     .line 47
     :goto_1
-    invoke-direct {v3, p1, v2}, Lx68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {v3, p1, v2}, Lv68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
     :try_end_0
     .catch Ljava/lang/IllegalStateException; {:try_start_0 .. :try_end_0} :catch_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
@@ -1048,7 +1047,7 @@
     .line 48
     .line 49
     .line 50
-    invoke-virtual {p0}, Lv08;->h()V
+    invoke-virtual {p0}, Lv08;->i()V
 
     .line 51
     .line 52
@@ -1102,23 +1101,23 @@
     move-result-object v1
 
     .line 75
-    invoke-static {v2, v1, p1}, Lsca;->R0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+    invoke-static {v2, v1, p1}, Ls7e;->g0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     .line 76
     .line 77
     .line 78
-    new-instance p1, Lx68;
+    new-instance p1, Lv68;
 
     .line 79
     .line 80
-    invoke-direct {p1, v0, v0}, Lx68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {p1, v0, v0}, Lv68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     .line 81
     .line 82
     .line 83
-    invoke-virtual {p0}, Lv08;->h()V
+    invoke-virtual {p0}, Lv08;->i()V
 
     .line 84
     .line 85
@@ -1127,7 +1126,7 @@
 
     .line 87
     :goto_2
-    invoke-virtual {p0}, Lv08;->h()V
+    invoke-virtual {p0}, Lv08;->i()V
 
     .line 88
     .line 89
@@ -1135,7 +1134,7 @@
     throw p1
 .end method
 
-.method public e(Lcd3;)Loc0;
+.method public e(Lod3;)Lld0;
     .locals 6
 
     .line 1
@@ -1150,12 +1149,12 @@
 
     .line 5
     .line 6
-    invoke-static {v1, v0}, Lz84;->d(Ljava/util/concurrent/atomic/AtomicBoolean;Z)V
+    invoke-static {v1, v0}, Lt94;->d(Ljava/util/concurrent/atomic/AtomicBoolean;Z)V
 
     .line 7
     .line 8
     .line 9
-    new-instance v0, Lnc0;
+    new-instance v0, Lkd0;
 
     .line 10
     .line 11
@@ -1168,11 +1167,11 @@
 
     .line 15
     .line 16
-    iput-object v2, v0, Lnc0;->a:Ljava/lang/String;
+    iput-object v2, v0, Lkd0;->a:Ljava/lang/String;
 
     .line 17
     .line 18
-    iput-object v2, v0, Lnc0;->b:Ljava/lang/String;
+    iput-object v2, v0, Lkd0;->b:Ljava/lang/String;
 
     .line 19
     .line 20
@@ -1180,16 +1179,16 @@
 
     .line 21
     .line 22
-    iput-object v2, v0, Lnc0;->c:Ljava/lang/String;
+    iput-object v2, v0, Lkd0;->c:Ljava/lang/String;
 
     .line 23
     .line 24
-    iput-object v2, v0, Lnc0;->d:Ljava/lang/String;
+    iput-object v2, v0, Lkd0;->d:Ljava/lang/String;
 
     .line 25
     .line 26
     :try_start_0
-    invoke-virtual {p1}, Lcd3;->a()Z
+    invoke-virtual {p1}, Lod3;->a()Z
 
     .line 27
     .line 28
@@ -1201,7 +1200,7 @@
 
     .line 31
     .line 32
-    invoke-virtual {p0, p1}, Lv08;->d(Lcd3;)Lx68;
+    invoke-virtual {p0, p1}, Lv08;->d(Lod3;)Lv68;
 
     .line 33
     .line 34
@@ -1209,7 +1208,7 @@
     move-result-object v3
 
     .line 36
-    iget-object v4, v3, Lx68;->a:Ljava/lang/Object;
+    iget-object v4, v3, Lv68;->a:Ljava/lang/Object;
 
     .line 37
     .line 38
@@ -1217,7 +1216,7 @@
 
     .line 39
     .line 40
-    iget-object v3, v3, Lx68;->b:Ljava/lang/Object;
+    iget-object v3, v3, Lv68;->b:Ljava/lang/Object;
 
     .line 41
     .line 42
@@ -1249,12 +1248,12 @@
 
     .line 55
     .line 56
-    invoke-static {p1, v5}, Lsca;->Q0(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {p1, v5}, Ls7e;->f0(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 57
     .line 58
     .line 59
-    sget-object p1, Lcd3;->d:Lcd3;
+    sget-object p1, Lod3;->d:Lod3;
 
     .line 60
     .line 61
@@ -1270,7 +1269,7 @@
     .line 64
     :cond_0
     :goto_0
-    invoke-static {v3, p1}, Lz84;->f(Ljava/lang/String;Lcd3;)[I
+    invoke-static {v3, p1}, Lt94;->f(Ljava/lang/String;Lod3;)[I
 
     .line 65
     .line 66
@@ -1282,16 +1281,16 @@
 
     .line 69
     .line 70
-    iput-object v4, v0, Lnc0;->c:Ljava/lang/String;
+    iput-object v4, v0, Lkd0;->c:Ljava/lang/String;
 
     .line 71
     .line 72
-    iput-object v3, v0, Lnc0;->d:Ljava/lang/String;
+    iput-object v3, v0, Lkd0;->d:Ljava/lang/String;
 
     .line 73
     .line 74
     :cond_1
-    invoke-virtual {p0, p1, v0}, Lv08;->a(Lcd3;Lnc0;)V
+    invoke-virtual {p0, p1, v0}, Lv08;->a(Lod3;Lkd0;)V
 
     .line 75
     .line 76
@@ -1310,7 +1309,7 @@
     .line 83
     .line 84
     .line 85
-    invoke-static {}, Lz84;->j()Ljava/lang/String;
+    invoke-static {}, Lt94;->j()Ljava/lang/String;
 
     .line 86
     .line 87
@@ -1318,11 +1317,11 @@
     move-result-object v3
 
     .line 89
-    iput-object v3, v0, Lnc0;->a:Ljava/lang/String;
+    iput-object v3, v0, Lkd0;->a:Ljava/lang/String;
 
     .line 90
     .line 91
-    invoke-static {p1}, Lz84;->g(Lcd3;)Ljava/util/HashMap;
+    invoke-static {p1}, Lt94;->g(Lod3;)Ljava/util/HashMap;
 
     .line 92
     .line 93
@@ -1334,7 +1333,7 @@
 
     .line 96
     .line 97
-    invoke-static {}, Lz84;->h()I
+    invoke-static {}, Lt94;->h()I
 
     .line 98
     .line 99
@@ -1346,7 +1345,7 @@
 
     .line 102
     .line 103
-    invoke-virtual {p0, p1}, Lv08;->k(I)V
+    invoke-virtual {p0, p1}, Lv08;->l(I)V
     :try_end_0
     .catch Ljava/lang/IllegalStateException; {:try_start_0 .. :try_end_0} :catch_0
     .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_0
@@ -1386,23 +1385,23 @@
 
     .line 121
     .line 122
-    new-instance p0, Loc0;
+    new-instance p0, Lld0;
 
     .line 123
     .line 124
-    iget-object p1, v0, Lnc0;->a:Ljava/lang/String;
+    iget-object p1, v0, Lkd0;->a:Ljava/lang/String;
 
     .line 125
     .line 126
-    iget-object v1, v0, Lnc0;->b:Ljava/lang/String;
+    iget-object v1, v0, Lkd0;->b:Ljava/lang/String;
 
     .line 127
     .line 128
-    iget-object v2, v0, Lnc0;->c:Ljava/lang/String;
+    iget-object v2, v0, Lkd0;->c:Ljava/lang/String;
 
     .line 129
     .line 130
-    iget-object v0, v0, Lnc0;->d:Ljava/lang/String;
+    iget-object v0, v0, Lkd0;->d:Ljava/lang/String;
 
     .line 131
     .line 132
@@ -1411,23 +1410,22 @@
     .line 133
     .line 134
     .line 135
-    iput-object p1, p0, Loc0;->a:Ljava/lang/String;
+    iput-object p1, p0, Lld0;->a:Ljava/lang/String;
 
     .line 136
     .line 137
-    iput-object v1, p0, Loc0;->b:Ljava/lang/String;
+    iput-object v1, p0, Lld0;->b:Ljava/lang/String;
 
     .line 138
     .line 139
-    iput-object v2, p0, Loc0;->c:Ljava/lang/String;
+    iput-object v2, p0, Lld0;->c:Ljava/lang/String;
 
     .line 140
     .line 141
-    iput-object v0, p0, Loc0;->d:Ljava/lang/String;
+    iput-object v0, p0, Lld0;->d:Ljava/lang/String;
 
     .line 142
     .line 143
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 144
     .line 145
@@ -1448,7 +1446,7 @@
     move-result-object p0
 
     .line 153
-    invoke-static {p0}, Lub3;->h(Ljava/lang/String;)V
+    invoke-static {p0}, Lfc3;->i(Ljava/lang/String;)V
 
     .line 154
     .line 155
@@ -1460,7 +1458,7 @@
 
     .line 158
     :goto_1
-    invoke-virtual {p0}, Lv08;->h()V
+    invoke-virtual {p0}, Lv08;->i()V
 
     .line 159
     .line 160
@@ -1518,7 +1516,7 @@
 
     .line 23
     .line 24
-    invoke-static {p0}, Lub3;->h(Ljava/lang/String;)V
+    invoke-static {p0}, Lfc3;->i(Ljava/lang/String;)V
 
     .line 25
     .line 26
@@ -1537,7 +1535,7 @@
     const/4 v1, 0x1
 
     .line 4
-    invoke-static {v0, v1}, Lz84;->d(Ljava/util/concurrent/atomic/AtomicBoolean;Z)V
+    invoke-static {v0, v1}, Lt94;->d(Ljava/util/concurrent/atomic/AtomicBoolean;Z)V
 
     .line 5
     .line 6
@@ -1546,7 +1544,7 @@
 
     .line 8
     .line 9
-    invoke-static {v0}, Lz84;->c(Ljava/lang/Thread;)V
+    invoke-static {v0}, Lt94;->c(Ljava/lang/Thread;)V
 
     .line 10
     .line 11
@@ -1567,7 +1565,7 @@
 
     .line 19
     .line 20
-    sget-object v0, Lz84;->j:Ldd0;
+    sget-object v0, Lt94;->j:Lae0;
 
     .line 21
     .line 22
@@ -1580,7 +1578,51 @@
     return-void
 .end method
 
-.method public final h()V
+.method public h()V
+    .locals 2
+
+    .line 1
+    iget-object v0, p0, Lv08;->a:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    .line 2
+    .line 3
+    const/4 v1, 0x0
+
+    .line 4
+    invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z
+
+    .line 5
+    .line 6
+    .line 7
+    move-result v0
+
+    .line 8
+    if-nez v0, :cond_0
+
+    .line 9
+    .line 10
+    return-void
+
+    .line 11
+    :cond_0
+    iget-object v0, p0, Lv08;->c:Ljava/lang/Thread;
+
+    .line 12
+    .line 13
+    invoke-static {v0}, Lt94;->c(Ljava/lang/Thread;)V
+
+    .line 14
+    .line 15
+    .line 16
+    invoke-virtual {p0}, Lv08;->i()V
+
+    .line 17
+    .line 18
+    .line 19
+    return-void
+.end method
+
+.method public final i()V
     .locals 6
 
     .line 1
@@ -1625,11 +1667,11 @@
     move-result-object v1
 
     .line 21
-    check-cast v1, Lx84;
+    check-cast v1, Lr94;
 
     .line 22
     .line 23
-    iget v1, v1, Lx84;->a:I
+    iget v1, v1, Lr94;->a:I
 
     .line 24
     .line 25
@@ -1653,7 +1695,7 @@
     const/4 v0, 0x0
 
     .line 34
-    iput-object v0, p0, Lv08;->k:Lx84;
+    iput-object v0, p0, Lv08;->k:Lr94;
 
     .line 35
     .line 36
@@ -1736,11 +1778,11 @@
     move-result-object v3
 
     .line 75
-    check-cast v3, Ldd0;
+    check-cast v3, Lae0;
 
     .line 76
     .line 77
-    iget-object v4, v3, Ldd0;->a:Landroid/opengl/EGLSurface;
+    iget-object v4, v3, Lae0;->a:Landroid/opengl/EGLSurface;
 
     .line 78
     .line 79
@@ -1764,7 +1806,7 @@
 
     .line 88
     .line 89
-    iget-object v3, v3, Ldd0;->a:Landroid/opengl/EGLSurface;
+    iget-object v3, v3, Lae0;->a:Landroid/opengl/EGLSurface;
 
     .line 90
     .line 91
@@ -1785,7 +1827,7 @@
     .line 98
     .line 99
     :try_start_0
-    invoke-static {v3}, Lz84;->a(Ljava/lang/String;)V
+    invoke-static {v3}, Lt94;->a(Ljava/lang/String;)V
     :try_end_0
     .catch Ljava/lang/IllegalStateException; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -1811,7 +1853,7 @@
     move-result-object v5
 
     .line 110
-    invoke-static {v4, v5, v3}, Lsca;->S(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+    invoke-static {v4, v5, v3}, Ls7e;->H(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     .line 111
     .line 112
@@ -1943,11 +1985,11 @@
 
     .line 175
     .line 176
-    sget-object v1, Lw84;->X:Lw84;
+    sget-object v1, Lq94;->X:Lq94;
 
     .line 177
     .line 178
-    iput-object v1, p0, Lv08;->l:Lw84;
+    iput-object v1, p0, Lv08;->l:Lq94;
 
     .line 179
     .line 180
@@ -1962,7 +2004,7 @@
     return-void
 .end method
 
-.method public final i(Landroid/view/Surface;Z)V
+.method public final j(Landroid/view/Surface;Z)V
     .locals 1
 
     .line 1
@@ -2007,7 +2049,7 @@
     move-result-object p1
 
     .line 21
-    check-cast p1, Ldd0;
+    check-cast p1, Lae0;
 
     .line 22
     .line 23
@@ -2015,7 +2057,7 @@
 
     .line 24
     :cond_1
-    sget-object p2, Lz84;->j:Ldd0;
+    sget-object p2, Lt94;->j:Lae0;
 
     .line 25
     .line 26
@@ -2027,7 +2069,7 @@
     move-result-object p1
 
     .line 30
-    check-cast p1, Ldd0;
+    check-cast p1, Lae0;
 
     .line 31
     .line 32
@@ -2036,7 +2078,7 @@
 
     .line 33
     .line 34
-    sget-object p2, Lz84;->j:Ldd0;
+    sget-object p2, Lt94;->j:Lae0;
 
     .line 35
     .line 36
@@ -2049,7 +2091,7 @@
 
     .line 39
     .line 40
-    iget-object p1, p1, Ldd0;->a:Landroid/opengl/EGLSurface;
+    iget-object p1, p1, Lae0;->a:Landroid/opengl/EGLSurface;
 
     .line 41
     .line 42
@@ -2105,7 +2147,7 @@
 
     .line 66
     .line 67
-    invoke-static {p2, p1, p0}, Lsca;->R0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+    invoke-static {p2, p1, p0}, Ls7e;->g0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     .line 68
     .line 69
@@ -2114,7 +2156,7 @@
     return-void
 .end method
 
-.method public final j(J[FLandroid/view/Surface;)V
+.method public final k(J[FLandroid/view/Surface;)V
     .locals 6
 
     .line 1
@@ -2125,7 +2167,7 @@
     const/4 v1, 0x1
 
     .line 4
-    invoke-static {v0, v1}, Lz84;->d(Ljava/util/concurrent/atomic/AtomicBoolean;Z)V
+    invoke-static {v0, v1}, Lt94;->d(Ljava/util/concurrent/atomic/AtomicBoolean;Z)V
 
     .line 5
     .line 6
@@ -2134,7 +2176,7 @@
 
     .line 8
     .line 9
-    invoke-static {v0}, Lz84;->c(Ljava/lang/Thread;)V
+    invoke-static {v0}, Lt94;->c(Ljava/lang/Thread;)V
 
     .line 10
     .line 11
@@ -2155,7 +2197,7 @@
 
     .line 19
     .line 20
-    invoke-static {v3, v2}, Le76;->N(Ljava/lang/String;Z)V
+    invoke-static {v3, v2}, Lta7;->F(Ljava/lang/String;Z)V
 
     .line 21
     .line 22
@@ -2168,7 +2210,7 @@
     move-result-object v2
 
     .line 27
-    check-cast v2, Ldd0;
+    check-cast v2, Lae0;
 
     .line 28
     .line 29
@@ -2177,7 +2219,7 @@
     .line 30
     .line 31
     .line 32
-    sget-object v3, Lz84;->j:Ldd0;
+    sget-object v3, Lt94;->j:Lae0;
 
     .line 33
     .line 34
@@ -2185,7 +2227,7 @@
 
     .line 35
     .line 36
-    invoke-virtual {p0, p4}, Lv08;->b(Landroid/view/Surface;)Ldd0;
+    invoke-virtual {p0, p4}, Lv08;->b(Landroid/view/Surface;)Lae0;
 
     .line 37
     .line 38
@@ -2207,15 +2249,15 @@
     .line 45
     .line 46
     :cond_1
-    iget v0, v2, Ldd0;->c:I
+    iget v0, v2, Lae0;->c:I
 
     .line 47
     .line 48
-    iget v3, v2, Ldd0;->b:I
+    iget v3, v2, Lae0;->b:I
 
     .line 49
     .line 50
-    iget-object v2, v2, Ldd0;->a:Landroid/opengl/EGLSurface;
+    iget-object v2, v2, Lae0;->a:Landroid/opengl/EGLSurface;
 
     .line 51
     .line 52
@@ -2250,7 +2292,7 @@
     .line 67
     .line 68
     :cond_2
-    iget-object v0, p0, Lv08;->k:Lx84;
+    iget-object v0, p0, Lv08;->k:Lr94;
 
     .line 69
     .line 70
@@ -2259,7 +2301,7 @@
     .line 71
     .line 72
     .line 73
-    instance-of v3, v0, Ly84;
+    instance-of v3, v0, Ls94;
 
     .line 74
     .line 75
@@ -2267,11 +2309,11 @@
 
     .line 76
     .line 77
-    check-cast v0, Ly84;
+    check-cast v0, Ls94;
 
     .line 78
     .line 79
-    iget v0, v0, Ly84;->f:I
+    iget v0, v0, Ls94;->f:I
 
     .line 80
     .line 81
@@ -2284,7 +2326,7 @@
 
     .line 85
     .line 86
-    invoke-static {p3}, Lz84;->b(Ljava/lang/String;)V
+    invoke-static {p3}, Lt94;->b(Ljava/lang/String;)V
 
     .line 87
     .line 88
@@ -2305,7 +2347,7 @@
 
     .line 95
     .line 96
-    invoke-static {p3}, Lz84;->b(Ljava/lang/String;)V
+    invoke-static {p3}, Lt94;->b(Ljava/lang/String;)V
 
     .line 97
     .line 98
@@ -2381,12 +2423,12 @@
 
     .line 135
     .line 136
-    invoke-static {p2, p1}, Lsca;->Q0(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {p2, p1}, Ls7e;->f0(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 137
     .line 138
     .line 139
-    invoke-virtual {p0, p4, v5}, Lv08;->i(Landroid/view/Surface;Z)V
+    invoke-virtual {p0, p4, v5}, Lv08;->j(Landroid/view/Surface;Z)V
 
     .line 140
     .line 141
@@ -2396,7 +2438,7 @@
     return-void
 .end method
 
-.method public final k(I)V
+.method public final l(I)V
     .locals 2
 
     .line 1
@@ -2404,7 +2446,7 @@
 
     .line 2
     .line 3
-    iget-object v1, p0, Lv08;->l:Lw84;
+    iget-object v1, p0, Lv08;->l:Lq94;
 
     .line 4
     .line 5
@@ -2416,7 +2458,7 @@
     move-result-object v0
 
     .line 9
-    check-cast v0, Lx84;
+    check-cast v0, Lr94;
 
     .line 10
     .line 11
@@ -2424,7 +2466,7 @@
 
     .line 12
     .line 13
-    iget-object v1, p0, Lv08;->k:Lx84;
+    iget-object v1, p0, Lv08;->k:Lr94;
 
     .line 14
     .line 15
@@ -2432,11 +2474,11 @@
 
     .line 16
     .line 17
-    iput-object v0, p0, Lv08;->k:Lx84;
+    iput-object v0, p0, Lv08;->k:Lr94;
 
     .line 18
     .line 19
-    invoke-virtual {v0}, Lx84;->b()V
+    invoke-virtual {v0}, Lr94;->b()V
 
     .line 20
     .line 21
@@ -2454,7 +2496,7 @@
     .line 27
     .line 28
     .line 29
-    iget-object v1, p0, Lv08;->l:Lw84;
+    iget-object v1, p0, Lv08;->l:Lq94;
 
     .line 30
     .line 31
@@ -2472,7 +2514,7 @@
     .line 37
     .line 38
     .line 39
-    iget-object p0, p0, Lv08;->k:Lx84;
+    iget-object p0, p0, Lv08;->k:Lr94;
 
     .line 40
     .line 41
@@ -2513,7 +2555,7 @@
 
     .line 60
     .line 61
-    invoke-static {p0}, Lz84;->b(Ljava/lang/String;)V
+    invoke-static {p0}, Lt94;->b(Ljava/lang/String;)V
 
     .line 62
     .line 63
@@ -2532,7 +2574,7 @@
 
     .line 71
     .line 72
-    invoke-static {p0}, Lz84;->b(Ljava/lang/String;)V
+    invoke-static {p0}, Lt94;->b(Ljava/lang/String;)V
 
     .line 73
     .line 74
@@ -2545,11 +2587,11 @@
 
     .line 77
     .line 78
-    iget-object p0, p0, Lv08;->l:Lw84;
+    iget-object p0, p0, Lv08;->l:Lq94;
 
     .line 79
     .line 80
-    invoke-static {p0, p1}, Lhz4;->k(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p0, p1}, La15;->l(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 81
     .line 82

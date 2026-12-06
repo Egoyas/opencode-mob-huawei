@@ -1,6 +1,6 @@
 .class public final Ldb8;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
 .implements Landroid/view/Choreographer$FrameCallback;
@@ -9,7 +9,7 @@
 # static fields
 .field public static final X:Ldb8;
 
-.field public static Y:Lyu3;
+.field public static Y:Lpv3;
 
 .field public static final Z:Ljava/util/HashMap;
 
@@ -59,7 +59,7 @@
     .line 2
     .line 3
     .line 4
-    sget-object v0, Ldb8;->Y:Lyu3;
+    sget-object v0, Ldb8;->Y:Lpv3;
 
     .line 5
     .line 6
@@ -121,7 +121,7 @@
 
     .line 33
     :cond_1
-    new-instance v1, Lyu3;
+    new-instance v1, Lpv3;
 
     .line 34
     .line 35
@@ -130,24 +130,23 @@
     .line 36
     .line 37
     .line 38
-    iput-object p1, v1, Lyu3;->Y:Ljava/lang/Object;
+    iput-object p1, v1, Lpv3;->Y:Ljava/lang/Object;
 
     .line 39
     .line 40
-    iput-wide p2, v1, Lyu3;->X:J
+    iput-wide p2, v1, Lpv3;->X:J
 
     .line 41
     .line 42
-    iput-object p4, v1, Lyu3;->Z:Ljava/lang/Object;
+    iput-object p4, v1, Lpv3;->Z:Ljava/lang/Object;
 
     .line 43
     .line 44
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 45
     .line 46
     .line 47
-    sput-object v1, Ldb8;->Y:Lyu3;
+    sput-object v1, Ldb8;->Y:Lpv3;
 
     .line 48
     .line 49
@@ -184,7 +183,7 @@
     .locals 4
 
     .line 1
-    sget-object p0, Ldb8;->Y:Lyu3;
+    sget-object p0, Ldb8;->Y:Lpv3;
 
     .line 2
     .line 3
@@ -199,7 +198,7 @@
     const/4 v0, 0x0
 
     .line 7
-    sput-object v0, Ldb8;->Y:Lyu3;
+    sput-object v0, Ldb8;->Y:Lpv3;
 
     .line 8
     .line 9
@@ -227,7 +226,7 @@
     add-long/2addr p1, v0
 
     .line 21
-    iget-wide v0, p0, Lyu3;->X:J
+    iget-wide v0, p0, Lpv3;->X:J
 
     .line 22
     .line 23
@@ -247,7 +246,7 @@
     div-double/2addr p1, v0
 
     .line 31
-    invoke-static {p1, p2}, Lkk6;->R(D)I
+    invoke-static {p1, p2}, Lzl6;->t0(D)I
 
     .line 32
     .line 33
@@ -255,11 +254,11 @@
     move-result p1
 
     .line 35
-    sget-object p2, Ltj5;->a:Ljava/net/URL;
+    sget-object p2, Lel5;->a:Ljava/net/URL;
 
     .line 36
     .line 37
-    iget-object p2, p0, Lyu3;->Y:Ljava/lang/Object;
+    iget-object p2, p0, Lpv3;->Y:Ljava/lang/Object;
 
     .line 38
     .line 39
@@ -279,7 +278,7 @@
     move-result-object p2
 
     .line 47
-    iget-object p0, p0, Lyu3;->Z:Ljava/lang/Object;
+    iget-object p0, p0, Lpv3;->Z:Ljava/lang/Object;
 
     .line 48
     .line 49
@@ -295,7 +294,7 @@
     move-result-object p1
 
     .line 55
-    new-instance v0, Lw68;
+    new-instance v0, Lu68;
 
     .line 56
     .line 57
@@ -303,12 +302,12 @@
 
     .line 58
     .line 59
-    invoke-direct {v0, v1, p1}, Lw68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {v0, v1, p1}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     .line 60
     .line 61
     .line 62
-    invoke-static {p0, v0}, Lki6;->c1(Ljava/util/Map;Lw68;)Ljava/util/Map;
+    invoke-static {p0, v0}, Lzj6;->a1(Ljava/util/Map;Lu68;)Ljava/util/Map;
 
     .line 63
     .line 64
@@ -316,7 +315,7 @@
     move-result-object p0
 
     .line 66
-    invoke-static {p2, p0}, Ltj5;->e(Ljava/lang/String;Ljava/util/Map;)V
+    invoke-static {p2, p0}, Lel5;->e(Ljava/lang/String;Ljava/util/Map;)V
 
     .line 67
     .line 68

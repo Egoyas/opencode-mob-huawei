@@ -1,15 +1,15 @@
 .class public final synthetic Lrz7;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
-.implements Lqc4;
+.implements Lkd4;
 
 
 # static fields
 .field public static final a:Lrz7;
 
-.field private static final descriptor:Ldu9;
+.field private static final descriptor:Lr0a;
 
 
 # direct methods
@@ -30,7 +30,7 @@
 
     .line 7
     .line 8
-    new-instance v1, Loh8;
+    new-instance v1, Lrh8;
 
     .line 9
     .line 10
@@ -41,7 +41,7 @@
     const/4 v3, 0x2
 
     .line 13
-    invoke-direct {v1, v2, v0, v3}, Loh8;-><init>(Ljava/lang/String;Lqc4;I)V
+    invoke-direct {v1, v2, v0, v3}, Lrh8;-><init>(Ljava/lang/String;Lkd4;I)V
 
     .line 14
     .line 15
@@ -53,7 +53,7 @@
     const/4 v2, 0x0
 
     .line 19
-    invoke-virtual {v1, v0, v2}, Loh8;->l(Ljava/lang/String;Z)V
+    invoke-virtual {v1, v0, v2}, Lrh8;->l(Ljava/lang/String;Z)V
 
     .line 20
     .line 21
@@ -62,12 +62,12 @@
 
     .line 23
     .line 24
-    invoke-virtual {v1, v0, v2}, Loh8;->l(Ljava/lang/String;Z)V
+    invoke-virtual {v1, v0, v2}, Lrh8;->l(Ljava/lang/String;Z)V
 
     .line 25
     .line 26
     .line 27
-    sput-object v1, Lrz7;->descriptor:Ldu9;
+    sput-object v1, Lrz7;->descriptor:Lr0a;
 
     .line 28
     .line 29
@@ -76,15 +76,15 @@
 
 
 # virtual methods
-.method public final a(Lud2;)Ljava/lang/Object;
+.method public final a(Lhe2;)Ljava/lang/Object;
     .locals 9
 
     .line 1
-    sget-object p0, Lrz7;->descriptor:Ldu9;
+    sget-object p0, Lrz7;->descriptor:Lr0a;
 
     .line 2
     .line 3
-    invoke-interface {p1, p0}, Lud2;->c(Ldu9;)Lvz1;
+    invoke-interface {p1, p0}, Lhe2;->c(Lr0a;)Li02;
 
     .line 4
     .line 5
@@ -118,7 +118,7 @@
 
     .line 15
     .line 16
-    invoke-interface {p1, p0}, Lvz1;->j(Ldu9;)I
+    invoke-interface {p1, p0}, Li02;->j(Lr0a;)I
 
     .line 17
     .line 18
@@ -141,7 +141,7 @@
 
     .line 26
     .line 27
-    invoke-interface {p1, p0, v0}, Lvz1;->n(Ldu9;I)Ljava/lang/String;
+    invoke-interface {p1, p0, v0}, Li02;->n(Lr0a;I)Ljava/lang/String;
 
     .line 28
     .line 29
@@ -157,7 +157,7 @@
 
     .line 34
     :cond_0
-    invoke-static {v7}, Lhz4;->f(I)V
+    invoke-static {v7}, La15;->f(I)V
 
     .line 35
     .line 36
@@ -166,7 +166,7 @@
 
     .line 38
     :cond_1
-    invoke-interface {p1, p0, v1}, Lvz1;->n(Ldu9;I)Ljava/lang/String;
+    invoke-interface {p1, p0, v1}, Li02;->n(Lr0a;I)Ljava/lang/String;
 
     .line 39
     .line 40
@@ -189,7 +189,7 @@
 
     .line 47
     :cond_3
-    invoke-interface {p1, p0}, Lvz1;->a(Ldu9;)V
+    invoke-interface {p1, p0}, Li02;->a(Lr0a;)V
 
     .line 48
     .line 49
@@ -222,7 +222,6 @@
 
     .line 63
     .line 64
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 65
     .line 66
@@ -231,11 +230,11 @@
 
     .line 68
     :cond_4
-    sget-object p0, Lrz7;->descriptor:Ldu9;
+    sget-object p0, Lrz7;->descriptor:Lr0a;
 
     .line 69
     .line 70
-    invoke-static {v4, v0, p0}, Lqoc;->q0(IILdu9;)V
+    invoke-static {v4, v0, p0}, Lw26;->z0(IILr0a;)V
 
     .line 71
     .line 72
@@ -243,18 +242,18 @@
     throw v2
 .end method
 
-.method public final c()[Lqi5;
+.method public final c()[Lbk5;
     .locals 2
 
     .line 1
     const/4 p0, 0x2
 
     .line 2
-    new-array p0, p0, [Lqi5;
+    new-array p0, p0, [Lbk5;
 
     .line 3
     .line 4
-    sget-object v0, Lyhb;->a:Lyhb;
+    sget-object v0, Lapb;->a:Lapb;
 
     .line 5
     .line 6
@@ -275,7 +274,7 @@
     return-object p0
 .end method
 
-.method public final d(Lsg3;Ljava/lang/Object;)V
+.method public final d(Leh3;Ljava/lang/Object;)V
     .locals 2
 
     .line 1
@@ -288,11 +287,11 @@
     .line 4
     .line 5
     .line 6
-    sget-object p0, Lrz7;->descriptor:Ldu9;
+    sget-object p0, Lrz7;->descriptor:Lr0a;
 
     .line 7
     .line 8
-    invoke-interface {p1, p0}, Lsg3;->c(Ldu9;)Lwz1;
+    invoke-interface {p1, p0}, Leh3;->c(Lr0a;)Lj02;
 
     .line 9
     .line 10
@@ -307,7 +306,7 @@
 
     .line 14
     .line 15
-    invoke-interface {p1, p0, v0, v1}, Lwz1;->v(Ldu9;ILjava/lang/String;)V
+    invoke-interface {p1, p0, v0, v1}, Lj02;->v(Lr0a;ILjava/lang/String;)V
 
     .line 16
     .line 17
@@ -319,12 +318,12 @@
 
     .line 20
     .line 21
-    invoke-interface {p1, p0, v0, p2}, Lwz1;->v(Ldu9;ILjava/lang/String;)V
+    invoke-interface {p1, p0, v0, p2}, Lj02;->v(Lr0a;ILjava/lang/String;)V
 
     .line 22
     .line 23
     .line 24
-    invoke-interface {p1, p0}, Lwz1;->a(Ldu9;)V
+    invoke-interface {p1, p0}, Lj02;->a(Lr0a;)V
 
     .line 25
     .line 26
@@ -332,11 +331,11 @@
     return-void
 .end method
 
-.method public final e()Ldu9;
+.method public final e()Lr0a;
     .locals 0
 
     .line 1
-    sget-object p0, Lrz7;->descriptor:Ldu9;
+    sget-object p0, Lrz7;->descriptor:Lr0a;
 
     .line 2
     .line 3

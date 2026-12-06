@@ -1,32 +1,42 @@
-.class public final Lnfc;
+.class public final synthetic Lnfc;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
+
+# interfaces
+.implements Li84;
 
 
 # instance fields
-.field public final a:Ljava/lang/String;
+.field public final synthetic X:B
 
-.field public final b:Ljava/lang/String;
+.field public synthetic Y:Ldfc;
 
-.field public final c:Ljava/lang/Object;
-
-.field public final d:Ldk1;
-
-.field public final e:Ljava/lang/Double;
-
-.field public final f:Lsfc;
-
-.field public final g:Lfnb;
+.field public synthetic Z:Ljg;
 
 
 # direct methods
-.method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Lbk1;Ljava/lang/Double;Lsfc;)V
-    .locals 0
+.method public synthetic constructor <init>()V
+    .locals 1
+
+    .line 12
+    const/4 v0, 0x1
+
+    iput-byte v0, p0, Lnfc;->X:B
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(Ljg;Ldfc;)V
+    .locals 1
 
     .line 1
-    invoke-virtual {p6}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const/4 v0, 0x0
 
     .line 2
+    iput-byte v0, p0, Lnfc;->X:B
+
     .line 3
     .line 4
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -34,209 +44,143 @@
     .line 5
     .line 6
     .line 7
-    iput-object p1, p0, Lnfc;->a:Ljava/lang/String;
+    iput-object p1, p0, Lnfc;->Z:Ljg;
 
     .line 8
     .line 9
-    iput-object p2, p0, Lnfc;->b:Ljava/lang/String;
+    iput-object p2, p0, Lnfc;->Y:Ldfc;
 
     .line 10
     .line 11
-    iput-object p3, p0, Lnfc;->c:Ljava/lang/Object;
-
-    .line 12
-    .line 13
-    iput-object p4, p0, Lnfc;->d:Ldk1;
-
-    .line 14
-    .line 15
-    iput-object p5, p0, Lnfc;->e:Ljava/lang/Double;
-
-    .line 16
-    .line 17
-    iput-object p6, p0, Lnfc;->f:Lsfc;
-
-    .line 18
-    .line 19
-    new-instance p1, Lq8c;
-
-    .line 20
-    .line 21
-    const/4 p2, 0x2
-
-    .line 22
-    invoke-direct {p1, p2}, Lq8c;-><init>(B)V
-
-    .line 23
-    .line 24
-    .line 25
-    iput-object p0, p1, Lq8c;->Y:Ljava/lang/Object;
-
-    .line 26
-    .line 27
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 28
-    .line 29
-    .line 30
-    new-instance p2, Lfnb;
-
-    .line 31
-    .line 32
-    invoke-direct {p2, p1}, Lfnb;-><init>(Lm74;)V
-
-    .line 33
-    .line 34
-    .line 35
-    iput-object p2, p0, Lnfc;->g:Lfnb;
-
-    .line 36
-    .line 37
     return-void
 .end method
 
 
 # virtual methods
-.method public final a()Lpfc;
-    .locals 0
-
-    .line 1
-    iget-object p0, p0, Lnfc;->g:Lfnb;
-
-    .line 2
-    .line 3
-    invoke-virtual {p0}, Lfnb;->getValue()Ljava/lang/Object;
-
-    .line 4
-    .line 5
-    .line 6
-    move-result-object p0
-
-    .line 7
-    check-cast p0, Lpfc;
-
-    .line 8
-    .line 9
-    return-object p0
-.end method
-
-.method public final b()Ljava/lang/Object;
-    .locals 1
-
-    .line 1
-    sget-object v0, Llic;->j:Lsm9;
-
-    .line 2
-    .line 3
-    invoke-static {}, Lsm9;->g()Llic;
-
-    .line 4
-    .line 5
-    .line 6
-    move-result-object v0
-
-    .line 7
-    invoke-virtual {v0, p0}, Llic;->q(Lnfc;)Ljava/lang/Object;
-
-    .line 8
-    .line 9
-    .line 10
-    move-result-object p0
-
-    .line 11
-    return-object p0
-.end method
-
-.method public final c(Ljava/lang/Object;)Lqfc;
+.method public final b(Ljava/lang/Object;)Ljava/lang/Object;
     .locals 2
 
     .line 1
-    new-instance v0, Lqfc;
+    iget-byte v0, p0, Lnfc;->X:B
 
     .line 2
     .line 3
-    invoke-virtual {p0}, Lnfc;->a()Lpfc;
+    packed-switch v0, :pswitch_data_0
 
     .line 4
     .line 5
     .line 6
-    move-result-object v1
+    iget-object v0, p0, Lnfc;->Y:Ldfc;
 
     .line 7
-    iget-object p0, p0, Lnfc;->f:Lsfc;
-
     .line 8
+    iget-object p0, p0, Lnfc;->Z:Ljg;
+
     .line 9
-    iget-object p0, p0, Lsfc;->d:Lo74;
-
     .line 10
-    .line 11
-    invoke-interface {p0, p1}, Lo74;->b(Ljava/lang/Object;)Ljava/lang/Object;
+    check-cast p1, Lhm5;
 
+    .line 11
     .line 12
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
     .line 13
     .line 14
-    move-result-object p0
-
     .line 15
-    check-cast p0, Lzfc;
+    const/4 v1, 0x1
 
     .line 16
-    .line 17
-    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static {p1, v1}, Lvha;->l(Lhm5;Z)Lt29;
 
+    .line 17
     .line 18
     .line 19
+    move-result-object p1
+
     .line 20
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    iput-object p1, v0, Ldfc;->a:Lt29;
 
     .line 21
     .line 22
-    .line 23
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    invoke-virtual {p0}, Ljg;->a()V
 
+    .line 23
     .line 24
     .line 25
-    .line 26
-    iput-object v1, v0, Lqfc;->a:Lpfc;
+    sget-object p0, Lisc;->a:Lisc;
 
+    .line 26
     .line 27
+    return-object p0
+
     .line 28
-    iput-object p0, v0, Lqfc;->b:Lzfc;
+    :pswitch_0
+    iget-object v0, p0, Lnfc;->Z:Ljg;
 
     .line 29
     .line 30
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    iget-object p0, p0, Lnfc;->Y:Ldfc;
 
     .line 31
     .line 32
+    check-cast p1, Lcy2;
+
     .line 33
-    return-object v0
-.end method
+    .line 34
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-.method public final toString()Ljava/lang/String;
-    .locals 2
+    .line 35
+    .line 36
+    .line 37
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    .line 1
-    const-string v0, "Tunable("
+    .line 38
+    .line 39
+    .line 40
+    iget-object p1, v0, Ljg;->b:Ljava/util/Set;
 
-    .line 2
-    .line 3
-    const-string v1, ")"
+    .line 41
+    .line 42
+    invoke-interface {p1, p0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 4
-    .line 5
-    iget-object p0, p0, Lnfc;->a:Ljava/lang/String;
+    .line 43
+    .line 44
+    .line 45
+    invoke-virtual {v0}, Ljg;->a()V
 
-    .line 6
-    .line 7
-    invoke-static {v0, p0, v1}, Li31;->n(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .line 46
+    .line 47
+    .line 48
+    new-instance p1, Lkf9;
 
-    .line 8
-    .line 9
-    .line 10
-    move-result-object p0
+    .line 49
+    .line 50
+    const/16 v1, 0xb
 
-    .line 11
-    return-object p0
+    .line 51
+    .line 52
+    invoke-direct {p1, v1}, Lkf9;-><init>(B)V
+
+    .line 53
+    .line 54
+    .line 55
+    iput-object v0, p1, Lkf9;->b:Ljava/lang/Object;
+
+    .line 56
+    .line 57
+    iput-object p0, p1, Lkf9;->c:Ljava/lang/Object;
+
+    .line 58
+    .line 59
+
+    .line 60
+    .line 61
+    .line 62
+    return-object p1
+
+    .line 63
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
 .end method

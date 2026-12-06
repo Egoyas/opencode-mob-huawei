@@ -1,227 +1,292 @@
 .class public final Lrpc;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
-.implements Lbq9;
+.implements Lad3;
 
 
 # instance fields
-.field public a:[J
+.field public final a:I
 
-.field public b:[J
+.field public final b:I
 
-.field public c:J
+.field public final c:Lzd3;
 
-.field public d:J
 
-.field public e:I
+# direct methods
+.method public constructor <init>(IILzd3;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput p1, p0, Lrpc;->a:I
+
+    .line 5
+    .line 6
+    iput p2, p0, Lrpc;->b:I
+
+    .line 7
+    .line 8
+    iput-object p3, p0, Lrpc;->c:Lzd3;
+
+    .line 9
+    .line 10
+    return-void
+.end method
 
 
 # virtual methods
-.method public final a()J
-    .locals 2
-
-    .line 1
-    iget-wide v0, p0, Lrpc;->d:J
-
-    .line 2
-    .line 3
-    return-wide v0
-.end method
-
-.method public final b()Z
+.method public final bridge synthetic a(Lspc;)Lfxc;
     .locals 0
 
     .line 1
-    const/4 p0, 0x1
-
-    .line 2
-    return p0
-.end method
-
-.method public final c(J)J
-    .locals 2
-
-    .line 1
-    iget-object v0, p0, Lrpc;->a:[J
+    invoke-virtual {p0}, Lrpc;->f()Lof7;
 
     .line 2
     .line 3
-    iget-object p0, p0, Lrpc;->b:[J
-
     .line 4
+    move-result-object p0
+
     .line 5
-    const/4 v1, 0x1
-
-    .line 6
-    invoke-static {p0, p1, p2, v1}, Lxoc;->d([JJZ)I
-
-    .line 7
-    .line 8
-    .line 9
-    move-result p0
-
-    .line 10
-    aget-wide p0, v0, p0
-
-    .line 11
-    .line 12
-    return-wide p0
+    return-object p0
 .end method
 
-.method public final e(J)Lkp9;
-    .locals 8
+.method public final bridge synthetic a(Lspc;)Lhxc;
+    .locals 0
+
+    .line 6
+    invoke-virtual {p0}, Lrpc;->f()Lof7;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final bridge synthetic a(Lspc;)Lixc;
+    .locals 0
+
+    .line 7
+    invoke-virtual {p0}, Lrpc;->f()Lof7;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 3
 
     .line 1
-    iget-object v0, p0, Lrpc;->a:[J
+    instance-of v0, p1, Lrpc;
 
     .line 2
     .line 3
-    const/4 v1, 0x1
+    const/4 v1, 0x0
 
     .line 4
-    invoke-static {v0, p1, p2, v1}, Lxoc;->d([JJZ)I
+    if-eqz v0, :cond_0
 
     .line 5
     .line 6
-    .line 7
-    move-result v2
+    check-cast p1, Lrpc;
 
+    .line 7
     .line 8
-    new-instance v3, Lnp9;
+    iget v0, p1, Lrpc;->a:I
 
     .line 9
     .line 10
-    aget-wide v4, v0, v2
+    iget v2, p0, Lrpc;->a:I
 
     .line 11
     .line 12
-    iget-object p0, p0, Lrpc;->b:[J
+    if-ne v0, v2, :cond_0
 
     .line 13
     .line 14
-    aget-wide v6, p0, v2
+    iget v0, p1, Lrpc;->b:I
 
     .line 15
     .line 16
-    invoke-direct {v3, v4, v5, v6, v7}, Lnp9;-><init>(JJ)V
+    iget v2, p0, Lrpc;->b:I
 
     .line 17
     .line 18
+    if-ne v0, v2, :cond_0
+
     .line 19
-    cmp-long p1, v4, p1
-
     .line 20
+    iget-object p1, p1, Lrpc;->c:Lzd3;
+
     .line 21
-    if-gez p1, :cond_1
-
     .line 22
-    .line 23
-    array-length p1, v0
+    iget-object p0, p0, Lrpc;->c:Lzd3;
 
+    .line 23
     .line 24
-    sub-int/2addr p1, v1
+    invoke-static {p1, p0}, Lef5;->a0(Ljava/lang/Object;Ljava/lang/Object;)Z
 
     .line 25
-    if-ne v2, p1, :cond_0
-
     .line 26
     .line 27
-    goto :goto_0
+    move-result p0
 
     .line 28
-    :cond_0
-    new-instance p1, Lnp9;
+    if-eqz p0, :cond_0
 
     .line 29
     .line 30
-    add-int/2addr v2, v1
+    const/4 p0, 0x1
 
     .line 31
-    aget-wide v0, v0, v2
+    return p0
 
     .line 32
-    .line 33
-    aget-wide v4, p0, v2
+    :cond_0
+    return v1
+.end method
 
+.method public final f()Lof7;
+    .locals 9
+
+    .line 1
+    new-instance v0, Lof7;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    iget v1, p0, Lrpc;->a:I
+
+    .line 7
+    .line 8
+    iput v1, v0, Lof7;->X:I
+
+    .line 9
+    .line 10
+    iget v2, p0, Lrpc;->b:I
+
+    .line 11
+    .line 12
+    iput v2, v0, Lof7;->Y:I
+
+    .line 13
+    .line 14
+    new-instance v3, Ls5a;
+
+    .line 15
+    .line 16
+    new-instance v4, Lzt3;
+
+    .line 17
+    .line 18
+    invoke-direct {v4}, Ljava/lang/Object;-><init>()V
+
+    .line 19
+    .line 20
+    .line 21
+    iput v1, v4, Lzt3;->a:I
+
+    .line 22
+    .line 23
+    iget-object p0, p0, Lrpc;->c:Lzd3;
+
+    .line 24
+    .line 25
+    iput-object p0, v4, Lzt3;->d:Ljava/lang/Object;
+
+    .line 26
+    .line 27
+    int-to-long v5, v1
+
+    .line 28
+    const-wide/32 v7, 0xf4240
+
+    .line 29
+    .line 30
+    .line 31
+    mul-long/2addr v5, v7
+
+    .line 32
+    iput-wide v5, v4, Lzt3;->b:J
+
+    .line 33
     .line 34
+    int-to-long v1, v2
+
     .line 35
-    invoke-direct {p1, v0, v1, v4, v5}, Lnp9;-><init>(JJ)V
+    mul-long/2addr v1, v7
 
     .line 36
+    iput-wide v1, v4, Lzt3;->c:J
+
     .line 37
     .line 38
-    new-instance p0, Lkp9;
 
     .line 39
     .line 40
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
     .line 41
+    invoke-direct {v3, v4}, Ls5a;-><init>(Lqt3;)V
+
     .line 42
     .line 43
-    iput-object v3, p0, Lkp9;->a:Lnp9;
-
     .line 44
+    iput-object v3, v0, Lof7;->Z:Ljava/lang/Object;
+
     .line 45
-    iput-object p1, p0, Lkp9;->b:Lnp9;
-
     .line 46
-    .line 47
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
+    .line 47
     .line 48
     .line 49
-    .line 50
-    return-object p0
-
-    .line 51
-    :cond_1
-    :goto_0
-    new-instance p0, Lkp9;
-
-    .line 52
-    .line 53
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 54
-    .line 55
-    .line 56
-    iput-object v3, p0, Lkp9;->a:Lnp9;
-
-    .line 57
-    .line 58
-    iput-object v3, p0, Lkp9;->b:Lnp9;
-
-    .line 59
-    .line 60
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 61
-    .line 62
-    .line 63
-    return-object p0
+    return-object v0
 .end method
 
-.method public final f()I
-    .locals 0
-
-    .line 1
-    iget p0, p0, Lrpc;->e:I
-
-    .line 2
-    .line 3
-    return p0
-.end method
-
-.method public final g()J
+.method public final hashCode()I
     .locals 2
 
     .line 1
-    iget-wide v0, p0, Lrpc;->c:J
+    iget v0, p0, Lrpc;->a:I
 
     .line 2
     .line 3
-    return-wide v0
+    mul-int/lit8 v0, v0, 0x1f
+
+    .line 4
+    .line 5
+    iget-object v1, p0, Lrpc;->c:Lzd3;
+
+    .line 6
+    .line 7
+    invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
+
+    .line 8
+    .line 9
+    .line 10
+    move-result v1
+
+    .line 11
+    add-int/2addr v1, v0
+
+    .line 12
+    mul-int/lit8 v1, v1, 0x1f
+
+    .line 13
+    .line 14
+    iget p0, p0, Lrpc;->b:I
+
+    .line 15
+    .line 16
+    add-int/2addr v1, p0
+
+    .line 17
+    return v1
 .end method

@@ -1,309 +1,430 @@
 .class final Lqr5;
-.super Llz6;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.super Ld17;
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
 # annotations
 .annotation system Ldalvik/annotation/Signature;
     value = {
-        "Llz6;"
+        "Ld17;"
     }
 .end annotation
 
 
 # instance fields
-.field public X:Lc84;
+.field public X:Lg84;
+
+.field public Y:Lnr5;
+
+.field public Z:Lt28;
+
+.field public c0:Z
+
+.field public d0:Z
 
 
 # virtual methods
-.method public final b()Lgz6;
-    .locals 9
+.method public final b()Ly07;
+    .locals 5
 
     .line 1
-    new-instance v0, Lrr5;
+    new-instance v0, Ltr5;
 
     .line 2
     .line 3
-    iget-object p0, p0, Lqr5;->X:Lc84;
+    iget-object v1, p0, Lqr5;->X:Lg84;
 
     .line 4
     .line 5
-    invoke-direct {v0}, Lgj2;-><init>()V
+    iget-object v2, p0, Lqr5;->Y:Lnr5;
 
     .line 6
     .line 7
+    iget-object v3, p0, Lqr5;->Z:Lt28;
+
     .line 8
-    iput-object p0, v0, Lrr5;->p0:Lc84;
-
     .line 9
+    iget-boolean v4, p0, Lqr5;->c0:Z
+
     .line 10
-    new-instance v3, Lpx0;
-
     .line 11
-    .line 12
-    invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+    iget-boolean p0, p0, Lqr5;->d0:Z
 
+    .line 12
     .line 13
+    invoke-direct {v0}, Ly07;-><init>()V
+
     .line 14
     .line 15
-    new-instance v1, Lr;
-
     .line 16
-    .line 17
-    const/4 v7, 0x0
+    iput-object v1, v0, Ltr5;->n0:Lg84;
 
+    .line 17
     .line 18
-    const/16 v8, 0x17
+    iput-object v2, v0, Ltr5;->o0:Lnr5;
 
     .line 19
     .line 20
-    const/4 v2, 0x1
+    iput-object v3, v0, Ltr5;->p0:Lt28;
 
     .line 21
-    const-class v4, Lpx0;
-
     .line 22
+    iput-boolean v4, v0, Ltr5;->q0:Z
+
     .line 23
-    const-string v5, "cachePicture"
-
     .line 24
+    iput-boolean p0, v0, Ltr5;->r0:Z
+
     .line 25
-    const-string v6, "cachePicture(Landroidx/compose/ui/draw/CacheDrawScope;)Landroidx/compose/ui/draw/DrawResult;"
-
     .line 26
+    new-instance p0, Lrr5;
+
     .line 27
-    invoke-direct/range {v1 .. v8}, Lr;-><init>(ILjava/lang/Object;Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;IB)V
-
     .line 28
-    .line 29
-    .line 30
-    new-instance p0, Lmx0;
+    const/4 v1, 0x0
 
+    .line 29
+    invoke-direct {p0, v1}, Lrr5;-><init>(B)V
+
+    .line 30
     .line 31
     .line 32
-    new-instance v2, Lnx0;
+    iput-object v0, p0, Lrr5;->Y:Ltr5;
 
     .line 33
     .line 34
-    invoke-direct {v2}, Lnx0;-><init>()V
 
     .line 35
     .line 36
     .line 37
-    invoke-direct {p0, v2, v1}, Lmx0;-><init>(Lnx0;Lo74;)V
+    iput-object p0, v0, Ltr5;->t0:Lrr5;
 
     .line 38
     .line 39
+    invoke-virtual {v0}, Ltr5;->n1()V
+
     .line 40
-    invoke-virtual {v0, p0}, Lgj2;->n1(Lej2;)Lej2;
+    .line 41
+    .line 42
+
+    .line 43
+    .line 44
+    .line 45
+    return-object v0
+.end method
+
+.method public final c(Ly07;)V
+    .locals 4
+
+    .line 1
+    check-cast p1, Ltr5;
+
+    .line 2
+    .line 3
+    iget-object v0, p0, Lqr5;->X:Lg84;
+
+    .line 4
+    .line 5
+    iget-object v1, p0, Lqr5;->Y:Lnr5;
+
+    .line 6
+    .line 7
+    iget-object v2, p0, Lqr5;->Z:Lt28;
+
+    .line 8
+    .line 9
+    iget-boolean v3, p0, Lqr5;->c0:Z
+
+    .line 10
+    .line 11
+    iget-boolean p0, p0, Lqr5;->d0:Z
+
+    .line 12
+    .line 13
+    iput-object v0, p1, Ltr5;->n0:Lg84;
+
+    .line 14
+    .line 15
+    iput-object v1, p1, Ltr5;->o0:Lnr5;
+
+    .line 16
+    .line 17
+    iget-object v0, p1, Ltr5;->p0:Lt28;
+
+    .line 18
+    .line 19
+    if-eq v0, v2, :cond_0
+
+    .line 20
+    .line 21
+    iput-object v2, p1, Ltr5;->p0:Lt28;
+
+    .line 22
+    .line 23
+    invoke-static {p1}, Ljt4;->J(Lpz9;)V
+
+    .line 24
+    .line 25
+    .line 26
+    :cond_0
+    iget-boolean v0, p1, Ltr5;->q0:Z
+
+    .line 27
+    .line 28
+    if-ne v0, v3, :cond_2
+
+    .line 29
+    .line 30
+    iget-boolean v0, p1, Ltr5;->r0:Z
+
+    .line 31
+    .line 32
+    if-eq v0, p0, :cond_1
+
+    .line 33
+    .line 34
+    goto :goto_0
+
+    .line 35
+    :cond_1
+    return-void
+
+    .line 36
+    :cond_2
+    :goto_0
+    iput-boolean v3, p1, Ltr5;->q0:Z
+
+    .line 37
+    .line 38
+    iput-boolean p0, p1, Ltr5;->r0:Z
+
+    .line 39
+    .line 40
+    invoke-virtual {p1}, Ltr5;->n1()V
 
     .line 41
     .line 42
     .line 43
-    new-instance p0, Lpr5;
+    invoke-static {p1}, Ljt4;->J(Lpz9;)V
 
     .line 44
     .line 45
-    new-instance v1, Lox0;
-
     .line 46
-    .line 47
-    const/4 v2, 0x1
-
-    .line 48
-    invoke-direct {v1, v2}, Lox0;-><init>(B)V
-
-    .line 49
-    .line 50
-    .line 51
-    iput-object v3, v1, Lox0;->Y:Lpx0;
-
-    .line 52
-    .line 53
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 54
-    .line 55
-    .line 56
-    new-instance v2, Lfs4;
-
-    .line 57
-    .line 58
-    const/16 v3, 0x8
-
-    .line 59
-    .line 60
-    const/4 v4, 0x0
-
-    .line 61
-    invoke-direct {v2, v0, v4, v3}, Lfs4;-><init>(Ljava/lang/Object;Lw62;B)V
-
-    .line 62
-    .line 63
-    .line 64
-    invoke-direct {p0}, Lgj2;-><init>()V
-
-    .line 65
-    .line 66
-    .line 67
-    iput-object v1, p0, Lpr5;->p0:Lox0;
-
-    .line 68
-    .line 69
-    iput-object v2, p0, Lpr5;->q0:Lfs4;
-
-    .line 70
-    .line 71
-    new-instance v1, Lv13;
-
-    .line 72
-    .line 73
-    const/4 v2, 0x2
-
-    .line 74
-    invoke-direct {v1, v4, v4, v2}, Lv13;-><init>(Lbw9;Lj72;I)V
-
-    .line 75
-    .line 76
-    .line 77
-    invoke-virtual {p0, v1}, Lgj2;->n1(Lej2;)Lej2;
-
-    .line 78
-    .line 79
-    .line 80
-    new-instance v2, Lot1;
-
-    .line 81
-    .line 82
-    const/4 v3, 0x3
-
-    .line 83
-    invoke-direct {v2, v3}, Lot1;-><init>(B)V
-
-    .line 84
-    .line 85
-    .line 86
-    iput-object p0, v2, Lot1;->b:Ljava/lang/Object;
-
-    .line 87
-    .line 88
-    iput-object v1, v2, Lot1;->c:Ljava/lang/Object;
-
-    .line 89
-    .line 90
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 91
-    .line 92
-    .line 93
-    invoke-static {v2}, Lhmb;->a(Landroidx/compose/ui/input/pointer/PointerInputEventHandler;)Llmb;
-
-    .line 94
-    .line 95
-    .line 96
-    move-result-object v1
-
-    .line 97
-    invoke-virtual {p0, v1}, Lgj2;->n1(Lej2;)Lej2;
-
-    .line 98
-    .line 99
-    .line 100
-    invoke-virtual {v0, p0}, Lgj2;->n1(Lej2;)Lej2;
-
-    .line 101
-    .line 102
-    .line 103
-    return-object v0
-.end method
-
-.method public final c(Lgz6;)V
-    .locals 0
-
-    .line 1
-    check-cast p1, Lrr5;
-
-    .line 2
-    .line 3
-    iget-object p0, p0, Lqr5;->X:Lc84;
-
-    .line 4
-    .line 5
-    iput-object p0, p1, Lrr5;->p0:Lc84;
-
-    .line 6
-    .line 7
     return-void
 .end method
 
 .method public final equals(Ljava/lang/Object;)Z
-    .locals 1
+    .locals 2
 
     .line 1
     if-ne p0, p1, :cond_0
 
     .line 2
     .line 3
-    const/4 p0, 0x1
+    goto :goto_1
 
     .line 4
-    return p0
-
-    .line 5
     :cond_0
     instance-of v0, p1, Lqr5;
 
+    .line 5
     .line 6
-    .line 7
     if-nez v0, :cond_1
 
+    .line 7
     .line 8
+    goto :goto_0
+
     .line 9
-    const/4 p0, 0x0
+    :cond_1
+    iget-object v0, p0, Lqr5;->X:Lg84;
 
     .line 10
-    return p0
-
     .line 11
-    :cond_1
-    iget-object p0, p0, Lqr5;->X:Lc84;
+    check-cast p1, Lqr5;
 
     .line 12
     .line 13
-    check-cast p1, Lqr5;
+    iget-object v1, p1, Lqr5;->X:Lg84;
 
     .line 14
     .line 15
-    iget-object p1, p1, Lqr5;->X:Lc84;
+    if-eq v0, v1, :cond_2
 
     .line 16
     .line 17
-    invoke-static {p0, p1}, Lrd5;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+    goto :goto_0
 
     .line 18
+    :cond_2
+    iget-object v0, p0, Lqr5;->Y:Lnr5;
+
     .line 19
     .line 20
-    move-result p0
+    iget-object v1, p1, Lqr5;->Y:Lnr5;
 
     .line 21
+    .line 22
+    invoke-static {v0, v1}, Lef5;->a0(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 23
+    .line 24
+    .line 25
+    move-result v0
+
+    .line 26
+    if-nez v0, :cond_3
+
+    .line 27
+    .line 28
+    goto :goto_0
+
+    .line 29
+    :cond_3
+    iget-object v0, p0, Lqr5;->Z:Lt28;
+
+    .line 30
+    .line 31
+    iget-object v1, p1, Lqr5;->Z:Lt28;
+
+    .line 32
+    .line 33
+    if-eq v0, v1, :cond_4
+
+    .line 34
+    .line 35
+    goto :goto_0
+
+    .line 36
+    :cond_4
+    iget-boolean v0, p0, Lqr5;->c0:Z
+
+    .line 37
+    .line 38
+    iget-boolean v1, p1, Lqr5;->c0:Z
+
+    .line 39
+    .line 40
+    if-eq v0, v1, :cond_5
+
+    .line 41
+    .line 42
+    goto :goto_0
+
+    .line 43
+    :cond_5
+    iget-boolean p0, p0, Lqr5;->d0:Z
+
+    .line 44
+    .line 45
+    iget-boolean p1, p1, Lqr5;->d0:Z
+
+    .line 46
+    .line 47
+    if-eq p0, p1, :cond_6
+
+    .line 48
+    .line 49
+    :goto_0
+    const/4 p0, 0x0
+
+    .line 50
+    return p0
+
+    .line 51
+    :cond_6
+    :goto_1
+    const/4 p0, 0x1
+
+    .line 52
     return p0
 .end method
 
 .method public final hashCode()I
-    .locals 0
+    .locals 3
 
     .line 1
-    iget-object p0, p0, Lqr5;->X:Lc84;
+    iget-object v0, p0, Lqr5;->X:Lg84;
 
     .line 2
     .line 3
-    invoke-virtual {p0}, Ljava/lang/Object;->hashCode()I
+    invoke-virtual {v0}, Ljava/lang/Object;->hashCode()I
 
     .line 4
     .line 5
     .line 6
-    move-result p0
+    move-result v0
 
     .line 7
+    const/16 v1, 0x1f
+
+    .line 8
+    .line 9
+    mul-int/2addr v0, v1
+
+    .line 10
+    iget-object v2, p0, Lqr5;->Y:Lnr5;
+
+    .line 11
+    .line 12
+    invoke-virtual {v2}, Ljava/lang/Object;->hashCode()I
+
+    .line 13
+    .line 14
+    .line 15
+    move-result v2
+
+    .line 16
+    add-int/2addr v2, v0
+
+    .line 17
+    mul-int/2addr v2, v1
+
+    .line 18
+    iget-object v0, p0, Lqr5;->Z:Lt28;
+
+    .line 19
+    .line 20
+    invoke-virtual {v0}, Ljava/lang/Object;->hashCode()I
+
+    .line 21
+    .line 22
+    .line 23
+    move-result v0
+
+    .line 24
+    add-int/2addr v0, v2
+
+    .line 25
+    mul-int/2addr v0, v1
+
+    .line 26
+    iget-boolean v2, p0, Lqr5;->c0:Z
+
+    .line 27
+    .line 28
+    invoke-static {v0, v1, v2}, Lv31;->c(IIZ)I
+
+    .line 29
+    .line 30
+    .line 31
+    move-result v0
+
+    .line 32
+    iget-boolean p0, p0, Lqr5;->d0:Z
+
+    .line 33
+    .line 34
+    invoke-static {p0}, Ljava/lang/Boolean;->hashCode(Z)I
+
+    .line 35
+    .line 36
+    .line 37
+    move-result p0
+
+    .line 38
+    add-int/2addr p0, v0
+
+    .line 39
     return p0
 .end method

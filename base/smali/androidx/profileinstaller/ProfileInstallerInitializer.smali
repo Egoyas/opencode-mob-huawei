@@ -1,16 +1,16 @@
 .class public Landroidx/profileinstaller/ProfileInstallerInitializer;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
-.implements Lq85;
+.implements Laa5;
 
 
 # annotations
 .annotation system Ldalvik/annotation/Signature;
     value = {
         "Ljava/lang/Object;",
-        "Lq85;"
+        "Laa5;"
     }
 .end annotation
 
@@ -61,23 +61,22 @@
     move-result-object p1
 
     .line 9
-    new-instance v0, Lkj4;
+    new-instance v0, Lek4;
 
     .line 10
     .line 11
     const/4 v1, 0x1
 
     .line 12
-    invoke-direct {v0, v1}, Lkj4;-><init>(B)V
+    invoke-direct {v0, v1}, Lek4;-><init>(B)V
 
     .line 13
     .line 14
     .line 15
-    iput-object p0, v0, Lkj4;->Y:Ljava/lang/Object;
+    iput-object p0, v0, Lek4;->Y:Ljava/lang/Object;
 
     .line 16
     .line 17
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 18
     .line 19
@@ -87,15 +86,15 @@
     .line 21
     .line 22
     .line 23
-    new-instance p0, Lsm3;
+    new-instance p0, Lau3;
 
     .line 24
     .line 25
-    const/16 p1, 0x18
+    const/16 p1, 0x17
 
     .line 26
     .line 27
-    invoke-direct {p0, p1}, Lsm3;-><init>(B)V
+    invoke-direct {p0, p1}, Lau3;-><init>(B)V
 
     .line 28
     .line 29

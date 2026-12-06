@@ -1,108 +1,140 @@
-.class public final Len8;
+.class public final synthetic Len8;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
+
+# interfaces
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
-.field public a:I
+.field public final synthetic X:B
 
-.field public b:Lyd0;
-
-.field public c:Ln41;
-
-.field public d:Landroid/graphics/Rect;
-
-.field public e:I
-
-.field public f:I
-
-.field public g:Landroid/graphics/Matrix;
-
-.field public h:Li99;
-
-.field public i:Ljava/lang/String;
-
-.field public j:Ljava/util/ArrayList;
-
-.field public k:Lr01;
-
-.field public l:I
+.field public synthetic Y:Landroid/content/Context;
 
 
-# virtual methods
-.method public final a(I)V
-    .locals 1
+# direct methods
+.method public synthetic constructor <init>(B)V
+    .locals 0
 
     .line 1
-    iget v0, p0, Len8;->l:I
+    iput-byte p1, p0, Len8;->X:B
 
     .line 2
     .line 3
-    if-eq v0, p1, :cond_1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 4
     .line 5
-    iput p1, p0, Len8;->l:I
-
     .line 6
-    .line 7
-    iget-object p0, p0, Len8;->h:Li99;
+    return-void
+.end method
 
+
+# virtual methods
+.method public final run()V
+    .locals 9
+
+    .line 1
+    iget-byte v0, p0, Len8;->X:B
+
+    .line 2
+    .line 3
+    const/4 v1, 0x1
+
+    .line 4
+    iget-object p0, p0, Len8;->Y:Landroid/content/Context;
+
+    .line 5
+    .line 6
+    packed-switch v0, :pswitch_data_0
+
+    .line 7
     .line 8
     .line 9
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    new-instance v0, Ls20;
 
     .line 10
     .line 11
-    .line 12
-    invoke-static {}, Luda;->A()V
+    invoke-direct {v0, v1}, Ls20;-><init>(B)V
 
+    .line 12
     .line 13
     .line 14
-    .line 15
-    iget-boolean p1, p0, Li99;->g:Z
+    sget-object v1, Lbm;->i:Ll04;
 
+    .line 15
     .line 16
+    const/4 v2, 0x0
+
     .line 17
-    if-eqz p1, :cond_0
+    invoke-static {p0, v0, v1, v2}, Lbm;->H0(Landroid/content/Context;Ljava/util/concurrent/Executor;Ldn8;Z)V
 
     .line 18
     .line 19
-    goto :goto_0
-
     .line 20
-    :cond_0
-    iget-object p0, p0, Li99;->a:Lyd0;
+    return-void
 
     .line 21
+    :pswitch_0
+    new-instance v2, Ljava/util/concurrent/ThreadPoolExecutor;
+
     .line 22
-    iget-object p0, p0, Lyd0;->c:Ljava/util/concurrent/Executor;
-
     .line 23
+    new-instance v8, Ljava/util/concurrent/LinkedBlockingQueue;
+
     .line 24
-    new-instance p1, Lnh;
-
     .line 25
+    invoke-direct {v8}, Ljava/util/concurrent/LinkedBlockingQueue;-><init>()V
+
     .line 26
-    const/4 v0, 0x6
-
     .line 27
-    invoke-direct {p1, v0}, Lnh;-><init>(B)V
-
     .line 28
+    const/4 v3, 0x0
+
     .line 29
+    const/4 v4, 0x1
+
     .line 30
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    const-wide/16 v5, 0x0
 
     .line 31
     .line 32
-    .line 33
-    invoke-interface {p0, p1}, Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V
+    sget-object v7, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
 
+    .line 33
     .line 34
+    invoke-direct/range {v2 .. v8}, Ljava/util/concurrent/ThreadPoolExecutor;-><init>(IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;)V
+
     .line 35
     .line 36
-    :cond_1
-    :goto_0
+    .line 37
+    new-instance v0, Len8;
+
+    .line 38
+    .line 39
+    invoke-direct {v0, v1}, Len8;-><init>(B)V
+
+    .line 40
+    .line 41
+    .line 42
+    iput-object p0, v0, Len8;->Y:Landroid/content/Context;
+
+    .line 43
+    .line 44
+
+    .line 45
+    .line 46
+    .line 47
+    invoke-virtual {v2, v0}, Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V
+
+    .line 48
+    .line 49
+    .line 50
     return-void
+
+    .line 51
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
 .end method

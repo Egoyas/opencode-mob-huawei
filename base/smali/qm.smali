@@ -1,397 +1,121 @@
-.class public final Lqm;
+.class public final synthetic Lqm;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
-.implements Landroid/view/View$OnDragListener;
-.implements Lu13;
+.implements Li84;
 
 
 # instance fields
-.field public a:Lil;
+.field public final synthetic X:B
 
-.field public b:Lv13;
-
-.field public c:Lw30;
-
-.field public d:Lom;
+.field public synthetic Y:Lnr2;
 
 
-# virtual methods
-.method public final a(Lv13;)V
-    .locals 4
+# direct methods
+.method public synthetic constructor <init>(B)V
+    .locals 0
 
     .line 1
-    new-instance v0, Le19;
+    iput-byte p1, p0, Lqm;->X:B
 
     .line 2
     .line 3
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 4
     .line 5
     .line 6
-    new-instance v1, Lpm;
-
-    .line 7
-    .line 8
-    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
-
-    .line 9
-    .line 10
-    .line 11
-    iput-object v0, v1, Lpm;->a:Le19;
-
-    .line 12
-    .line 13
-    iput-object p0, v1, Lpm;->b:Lqm;
-
-    .line 14
-    .line 15
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 16
-    .line 17
-    .line 18
-    new-instance p0, Le6;
-
-    .line 19
-    .line 20
-    const/4 v2, 0x6
-
-    .line 21
-    invoke-direct {p0, v2}, Le6;-><init>(B)V
-
-    .line 22
-    .line 23
-    .line 24
-    iput-object v0, p0, Le6;->Y:Ljava/lang/Object;
-
-    .line 25
-    .line 26
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 27
-    .line 28
-    .line 29
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 30
-    .line 31
-    .line 32
-    invoke-static {p1}, Loda;->b0(Lej2;)Lol5;
-
-    .line 33
-    .line 34
-    .line 35
-    move-result-object v0
-
-    .line 36
-    iget-object v0, v0, Lol5;->F0:Lxj;
-
-    .line 37
-    .line 38
-    iget-object v0, v0, Lxj;->d:Ljava/lang/Object;
-
-    .line 39
-    .line 40
-    check-cast v0, Lr95;
-
-    .line 41
-    .line 42
-    new-instance v2, Le4;
-
-    .line 43
-    .line 44
-    const/16 v3, 0x19
-
-    .line 45
-    .line 46
-    invoke-direct {v2, v3}, Le4;-><init>(B)V
-
-    .line 47
-    .line 48
-    .line 49
-    iput-object v0, v2, Le4;->Y:Ljava/lang/Object;
-
-    .line 50
-    .line 51
-    iput-object v1, v2, Le4;->Z:Ljava/lang/Object;
-
-    .line 52
-    .line 53
-    iput-object p0, v2, Le4;->c0:Ljava/lang/Object;
-
-    .line 54
-    .line 55
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 56
-    .line 57
-    .line 58
-    invoke-virtual {v2, p1}, Le4;->b(Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 59
-    .line 60
-    .line 61
-    move-result-object p0
-
-    .line 62
-    sget-object v0, Lhec;->X:Lhec;
-
-    .line 63
-    .line 64
-    if-eq p0, v0, :cond_0
-
-    .line 65
-    .line 66
-    return-void
-
-    .line 67
-    :cond_0
-    invoke-static {p1, v2}, Lkk6;->c0(Liec;Lo74;)V
-
-    .line 68
-    .line 69
-    .line 70
     return-void
 .end method
 
-.method public final onDrag(Landroid/view/View;Landroid/view/DragEvent;)Z
-    .locals 4
+
+# virtual methods
+.method public final b(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 1
 
     .line 1
-    iget-object p1, p0, Lqm;->c:Lw30;
+    iget-byte v0, p0, Lqm;->X:B
 
     .line 2
     .line 3
-    iget-object p0, p0, Lqm;->b:Lv13;
+    iget-object p0, p0, Lqm;->Y:Lnr2;
 
     .line 4
     .line 5
-    new-instance v0, Lp13;
+    packed-switch v0, :pswitch_data_0
 
     .line 6
     .line 7
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
     .line 8
+    check-cast p1, Lxh0;
+
     .line 9
     .line 10
-    iput-object p2, v0, Lp13;->a:Landroid/view/DragEvent;
+    iget-object p1, p0, Lnr2;->e0:Lkr2;
 
     .line 11
     .line 12
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    iget-boolean p1, p1, Lkr2;->a:Z
 
     .line 13
     .line 14
-    .line 15
-    invoke-virtual {p2}, Landroid/view/DragEvent;->getAction()I
+    if-eqz p1, :cond_0
 
+    .line 15
     .line 16
+    iget-object p0, p0, Lnr2;->d0:Lg84;
+
     .line 17
     .line 18
-    move-result p2
+    invoke-interface {p0}, Lg84;->a()Ljava/lang/Object;
 
     .line 19
-    const/4 v1, 0x0
-
     .line 20
-    packed-switch p2, :pswitch_data_0
-
     .line 21
+    :cond_0
+    sget-object p0, Lisc;->a:Lisc;
+
     .line 22
     .line 23
-    return v1
+    return-object p0
 
     .line 24
     :pswitch_0
-    invoke-virtual {p0, v0}, Lv13;->y0(Lp13;)V
+    check-cast p1, Lcy2;
 
     .line 25
     .line 26
+    invoke-virtual {p0}, Landroid/app/Dialog;->show()V
+
     .line 27
-    return v1
-
     .line 28
-    :pswitch_1
-    invoke-virtual {p0, v0}, Lv13;->C(Lp13;)V
-
     .line 29
+    new-instance p1, Lq5;
+
     .line 30
     .line 31
-    return v1
+    const/4 v0, 0x2
 
     .line 32
-    :pswitch_2
-    invoke-virtual {p0, v0}, Lv13;->O(Lp13;)V
+    invoke-direct {p1, v0}, Lq5;-><init>(B)V
 
     .line 33
     .line 34
     .line 35
-    invoke-virtual {p1}, Lw30;->clear()V
+    iput-object p0, p1, Lq5;->b:Ljava/lang/Object;
 
     .line 36
     .line 37
+
     .line 38
-    return v1
-
     .line 39
-    :pswitch_3
-    invoke-virtual {p0, v0}, Lv13;->Y0(Lp13;)Z
-
     .line 40
+    return-object p1
+
     .line 41
-    .line 42
-    move-result p0
-
-    .line 43
-    return p0
-
-    .line 44
-    :pswitch_4
-    invoke-virtual {p0, v0}, Lv13;->F0(Lp13;)V
-
-    .line 45
-    .line 46
-    .line 47
-    return v1
-
-    .line 48
-    :pswitch_5
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 49
-    .line 50
-    .line 51
-    new-instance p2, Le19;
-
-    .line 52
-    .line 53
-    invoke-direct {p2}, Ljava/lang/Object;-><init>()V
-
-    .line 54
-    .line 55
-    .line 56
-    new-instance v1, Le4;
-
-    .line 57
-    .line 58
-    const/16 v2, 0x1a
-
-    .line 59
-    .line 60
-    invoke-direct {v1, v2}, Le4;-><init>(B)V
-
-    .line 61
-    .line 62
-    .line 63
-    iput-object v0, v1, Le4;->Y:Ljava/lang/Object;
-
-    .line 64
-    .line 65
-    iput-object p0, v1, Le4;->Z:Ljava/lang/Object;
-
-    .line 66
-    .line 67
-    iput-object p2, v1, Le4;->c0:Ljava/lang/Object;
-
-    .line 68
-    .line 69
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 70
-    .line 71
-    .line 72
-    invoke-virtual {v1, p0}, Le4;->b(Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 73
-    .line 74
-    .line 75
-    move-result-object v2
-
-    .line 76
-    sget-object v3, Lhec;->X:Lhec;
-
-    .line 77
-    .line 78
-    if-eq v2, v3, :cond_0
-
-    .line 79
-    .line 80
-    goto :goto_0
-
-    .line 81
-    :cond_0
-    invoke-static {p0, v1}, Lkk6;->c0(Liec;Lo74;)V
-
-    .line 82
-    .line 83
-    .line 84
-    :goto_0
-    iget-boolean p0, p2, Le19;->X:Z
-
-    .line 85
-    .line 86
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 87
-    .line 88
-    .line 89
-    new-instance p2, Lp30;
-
-    .line 90
-    .line 91
-    invoke-direct {p2, p1}, Lp30;-><init>(Lw30;)V
-
-    .line 92
-    .line 93
-    .line 94
-    :goto_1
-    invoke-virtual {p2}, Lp30;->hasNext()Z
-
-    .line 95
-    .line 96
-    .line 97
-    move-result p1
-
-    .line 98
-    if-eqz p1, :cond_1
-
-    .line 99
-    .line 100
-    invoke-virtual {p2}, Lp30;->next()Ljava/lang/Object;
-
-    .line 101
-    .line 102
-    .line 103
-    move-result-object p1
-
-    .line 104
-    check-cast p1, Lw13;
-
-    .line 105
-    .line 106
-    invoke-interface {p1, v0}, Lw13;->E0(Lp13;)V
-
-    .line 107
-    .line 108
-    .line 109
-    goto :goto_1
-
-    .line 110
-    :cond_1
-    return p0
-
-    .line 111
     :pswitch_data_0
-    .packed-switch 0x1
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
+    .packed-switch 0x0
         :pswitch_0
     .end packed-switch
 .end method

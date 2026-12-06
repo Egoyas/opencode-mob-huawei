@@ -1,792 +1,639 @@
 .class public final Ljc3;
-.super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
-
-# interfaces
-.implements Lplb;
-.implements Landroid/graphics/SurfaceTexture$OnFrameAvailableListener;
+.super Lq68;
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
 # instance fields
-.field public X:Lgc3;
+.field public e0:Ldx3;
 
-.field public Y:Landroid/os/HandlerThread;
+.field public f0:Lb2b;
 
-.field public Z:Lqj4;
+.field public g0:Lhb5;
 
-.field public c0:Landroid/os/Handler;
+.field public h0:F
 
-.field public d0:I
-
-.field public e0:Z
-
-.field public f0:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-.field public g0:Ljava/util/LinkedHashMap;
-
-.field public h0:Landroid/graphics/SurfaceTexture;
-
-.field public i0:Landroid/graphics/SurfaceTexture;
+.field public i0:Lcp0;
 
 
 # virtual methods
-.method public final a(Lvlb;)V
-    .locals 3
+.method public final a(F)Z
+    .locals 0
 
     .line 1
-    iget-object v0, p0, Ljc3;->f0:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iput p1, p0, Ljc3;->h0:F
 
     .line 2
     .line 3
-    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+    const/4 p0, 0x1
 
     .line 4
-    .line 5
-    .line 6
-    move-result v0
-
-    .line 7
-    if-eqz v0, :cond_0
-
-    .line 8
-    .line 9
-    invoke-virtual {p1}, Lvlb;->c()V
-
-    .line 10
-    .line 11
-    .line 12
-    return-void
-
-    .line 13
-    :cond_0
-    new-instance v0, Lhc3;
-
-    .line 14
-    .line 15
-    const/4 v1, 0x0
-
-    .line 16
-    invoke-direct {v0, v1}, Lhc3;-><init>(B)V
-
-    .line 17
-    .line 18
-    .line 19
-    iput-object p0, v0, Lhc3;->Y:Ljava/lang/Object;
-
-    .line 20
-    .line 21
-    iput-object p1, v0, Lhc3;->Z:Ljava/lang/Object;
-
-    .line 22
-    .line 23
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 24
-    .line 25
-    .line 26
-    new-instance v2, Leh2;
-
-    .line 27
-    .line 28
-    invoke-direct {v2, v1}, Leh2;-><init>(B)V
-
-    .line 29
-    .line 30
-    .line 31
-    iput-object p1, v2, Leh2;->Y:Lvlb;
-
-    .line 32
-    .line 33
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 34
-    .line 35
-    .line 36
-    invoke-virtual {p0, v0, v2}, Ljc3;->e(Ljava/lang/Runnable;Ljava/lang/Runnable;)V
-
-    .line 37
-    .line 38
-    .line 39
-    return-void
+    return p0
 .end method
 
-.method public final c(Lolb;)V
-    .locals 3
+.method public final b(Lcp0;)Z
+    .locals 0
 
     .line 1
-    iget-object v0, p0, Ljc3;->f0:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iput-object p1, p0, Ljc3;->i0:Lcp0;
 
     .line 2
     .line 3
-    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+    const/4 p0, 0x1
 
     .line 4
-    .line 5
-    .line 6
-    move-result v0
-
-    .line 7
-    if-eqz v0, :cond_0
-
-    .line 8
-    .line 9
-    invoke-virtual {p1}, Lolb;->close()V
-
-    .line 10
-    .line 11
-    .line 12
-    return-void
-
-    .line 13
-    :cond_0
-    new-instance v0, Lhc3;
-
-    .line 14
-    .line 15
-    const/4 v1, 0x1
-
-    .line 16
-    invoke-direct {v0, v1}, Lhc3;-><init>(B)V
-
-    .line 17
-    .line 18
-    .line 19
-    iput-object p0, v0, Lhc3;->Y:Ljava/lang/Object;
-
-    .line 20
-    .line 21
-    iput-object p1, v0, Lhc3;->Z:Ljava/lang/Object;
-
-    .line 22
-    .line 23
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 24
-    .line 25
-    .line 26
-    new-instance v1, Ld0;
-
-    .line 27
-    .line 28
-    const/16 v2, 0x16
-
-    .line 29
-    .line 30
-    invoke-direct {v1, v2}, Ld0;-><init>(B)V
-
-    .line 31
-    .line 32
-    .line 33
-    iput-object p1, v1, Ld0;->Y:Ljava/lang/Object;
-
-    .line 34
-    .line 35
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 36
-    .line 37
-    .line 38
-    invoke-virtual {p0, v0, v1}, Ljc3;->e(Ljava/lang/Runnable;Ljava/lang/Runnable;)V
-
-    .line 39
-    .line 40
-    .line 41
-    return-void
+    return p0
 .end method
 
-.method public final d()V
-    .locals 3
+.method public final j(Ld43;)V
+    .locals 19
 
     .line 1
-    iget-object v0, p0, Ljc3;->g0:Ljava/util/LinkedHashMap;
+    move-object/from16 v0, p0
 
     .line 2
     .line 3
-    iget-boolean v1, p0, Ljc3;->e0:Z
+    move-object/from16 v1, p1
 
     .line 4
     .line 5
-    if-eqz v1, :cond_2
+    iget-object v2, v0, Ljc3;->g0:Lhb5;
 
     .line 6
     .line 7
-    iget v1, p0, Ljc3;->d0:I
+    iget-object v3, v0, Ljc3;->e0:Ldx3;
 
     .line 8
     .line 9
-    if-nez v1, :cond_2
+    invoke-interface {v1}, Ld43;->i()J
 
     .line 10
     .line 11
-    invoke-virtual {v0}, Ljava/util/LinkedHashMap;->keySet()Ljava/util/Set;
-
     .line 12
+    move-result-wide v4
+
     .line 13
+    invoke-interface {v1}, Ld43;->getLayoutDirection()Lim5;
+
     .line 14
-    move-result-object v1
-
     .line 15
-    invoke-interface {v1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
-
     .line 16
-    .line 17
-    .line 18
-    move-result-object v1
+    move-result-object v6
 
+    .line 17
+    iget-object v7, v0, Ljc3;->f0:Lb2b;
+
+    .line 18
     .line 19
-    :goto_0
-    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+    monitor-enter v2
 
     .line 20
+    :try_start_0
+    iget-object v8, v2, Lhb5;->Z:Ljava/lang/Object;
+
     .line 21
     .line 22
-    move-result v2
+    check-cast v8, Lzp;
 
     .line 23
-    if-eqz v2, :cond_0
-
     .line 24
-    .line 25
-    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    if-nez v8, :cond_0
 
+    .line 25
     .line 26
+    new-instance v9, Lzp;
+
     .line 27
     .line 28
-    move-result-object v2
+    sget-object v10, Lx90;->m:Ljy4;
 
     .line 29
-    check-cast v2, Lolb;
-
     .line 30
-    .line 31
-    invoke-virtual {v2}, Lolb;->close()V
+    sget-object v13, Lim5;->X:Lim5;
 
+    .line 31
     .line 32
+    const/high16 v14, 0x3f800000    # 1.0f
+
     .line 33
     .line 34
-    goto :goto_0
+    const/4 v15, 0x0
 
     .line 35
-    :cond_0
-    invoke-virtual {v0}, Ljava/util/LinkedHashMap;->clear()V
+    const-wide/16 v11, 0x0
 
     .line 36
     .line 37
-    .line 38
-    iget-object v0, p0, Ljc3;->X:Lgc3;
+    invoke-direct/range {v9 .. v15}, Lzp;-><init>(Lg2b;JLim5;FLb2b;)V
 
+    .line 38
     .line 39
     .line 40
-    iget-object v1, v0, Lv08;->a:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iput-object v9, v2, Lhb5;->Z:Ljava/lang/Object;
 
     .line 41
     .line 42
-    const/4 v2, 0x0
+    move-object v8, v9
 
     .line 43
-    invoke-virtual {v1, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z
+    :cond_0
+    iput-object v3, v8, Lzp;->a:Lg2b;
 
     .line 44
     .line 45
-    .line 46
-    move-result v1
+    iput-wide v4, v8, Lzp;->b:J
 
+    .line 46
     .line 47
-    if-nez v1, :cond_1
+    iput-object v6, v8, Lzp;->c:Lim5;
 
     .line 48
     .line 49
-    goto :goto_1
-
-    .line 50
-    :cond_1
-    iget-object v1, v0, Lv08;->c:Ljava/lang/Thread;
-
-    .line 51
-    .line 52
-    invoke-static {v1}, Lz84;->c(Ljava/lang/Thread;)V
-
-    .line 53
-    .line 54
-    .line 55
-    invoke-virtual {v0}, Lv08;->h()V
-
-    .line 56
-    .line 57
-    .line 58
-    :goto_1
-    const/4 v1, -0x1
-
-    .line 59
-    iput v1, v0, Lgc3;->n:I
-
-    .line 60
-    .line 61
-    iput v1, v0, Lgc3;->o:I
-
-    .line 62
-    .line 63
-    iget-object p0, p0, Ljc3;->Y:Landroid/os/HandlerThread;
-
-    .line 64
-    .line 65
-    invoke-virtual {p0}, Landroid/os/HandlerThread;->quit()Z
-
-    .line 66
-    .line 67
-    .line 68
-    :cond_2
-    return-void
-.end method
-
-.method public final e(Ljava/lang/Runnable;Ljava/lang/Runnable;)V
-    .locals 3
-
-    .line 1
-    :try_start_0
-    iget-object v0, p0, Ljc3;->Z:Lqj4;
-
-    .line 2
-    .line 3
-    new-instance v1, Lm;
-
-    .line 4
-    .line 5
-    const/16 v2, 0xc
-
-    .line 6
-    .line 7
-    invoke-direct {v1, v2}, Lm;-><init>(B)V
-
-    .line 8
-    .line 9
-    .line 10
-    iput-object p0, v1, Lm;->Y:Ljava/lang/Object;
-
-    .line 11
-    .line 12
-    iput-object p2, v1, Lm;->Z:Ljava/lang/Object;
-
-    .line 13
-    .line 14
-    iput-object p1, v1, Lm;->c0:Ljava/lang/Object;
-
-    .line 15
-    .line 16
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 17
-    .line 18
-    .line 19
-    invoke-virtual {v0, v1}, Lqj4;->execute(Ljava/lang/Runnable;)V
-    :try_end_0
-    .catch Ljava/util/concurrent/RejectedExecutionException; {:try_start_0 .. :try_end_0} :catch_0
-
-    .line 20
-    .line 21
-    .line 22
-    return-void
-
-    .line 23
-    :catch_0
-    move-exception p0
-
-    .line 24
-    const-string p1, "DualSurfaceProcessor"
-
-    .line 25
-    .line 26
-    const-string v0, "Unable to executor runnable"
-
-    .line 27
-    .line 28
-    invoke-static {p1, v0, p0}, Lsca;->R0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
-
-    .line 29
-    .line 30
-    .line 31
-    invoke-interface {p2}, Ljava/lang/Runnable;->run()V
-
-    .line 32
-    .line 33
-    .line 34
-    return-void
-.end method
-
-.method public final f(Lcd3;)V
-    .locals 2
-
-    .line 1
-    sget-object v0, Ljava/util/Collections;->EMPTY_MAP:Ljava/util/Map;
-
-    .line 2
-    .line 3
-    new-instance v0, La81;
-
-    .line 4
-    .line 5
-    const/16 v1, 0x8
-
-    .line 6
-    .line 7
-    invoke-direct {v0, v1}, La81;-><init>(B)V
-
-    .line 8
-    .line 9
-    .line 10
-    iput-object p0, v0, La81;->Y:Ljava/lang/Object;
-
-    .line 11
-    .line 12
-    iput-object p1, v0, La81;->Z:Ljava/lang/Object;
-
-    .line 13
-    .line 14
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 15
-    .line 16
-    .line 17
-    invoke-static {v0}, Lk46;->V(Lp01;)Lr01;
-
-    .line 18
-    .line 19
-    .line 20
-    move-result-object p0
-
-    .line 21
-    :try_start_0
-    invoke-virtual {p0}, Lr01;->get()Ljava/lang/Object;
-    :try_end_0
-    .catch Ljava/util/concurrent/ExecutionException; {:try_start_0 .. :try_end_0} :catch_0
-    .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_0
-
-    .line 22
-    .line 23
-    .line 24
-    return-void
-
-    .line 25
-    :catch_0
-    move-exception p0
-
-    .line 26
-    instance-of p1, p0, Ljava/util/concurrent/ExecutionException;
-
-    .line 27
-    .line 28
-    if-eqz p1, :cond_0
-
-    .line 29
-    .line 30
-    invoke-virtual {p0}, Ljava/lang/Throwable;->getCause()Ljava/lang/Throwable;
-
-    .line 31
-    .line 32
-    .line 33
-    move-result-object p0
-
-    .line 34
-    :cond_0
-    instance-of p1, p0, Ljava/lang/RuntimeException;
-
-    .line 35
-    .line 36
-    if-eqz p1, :cond_1
-
-    .line 37
-    .line 38
-    check-cast p0, Ljava/lang/RuntimeException;
-
-    .line 39
-    .line 40
-    throw p0
-
-    .line 41
-    :cond_1
-    new-instance p1, Ljava/lang/IllegalStateException;
-
-    .line 42
-    .line 43
-    const-string v0, "Failed to create DefaultSurfaceProcessor"
-
-    .line 44
-    .line 45
-    invoke-direct {p1, v0, p0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
-
-    .line 46
-    .line 47
-    .line 48
-    throw p1
-.end method
-
-.method public final onFrameAvailable(Landroid/graphics/SurfaceTexture;)V
-    .locals 10
-
-    .line 1
-    iget-object v0, p0, Ljc3;->f0:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    .line 2
-    .line 3
-    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
-
-    .line 4
-    .line 5
-    .line 6
-    move-result v0
-
-    .line 7
-    if-eqz v0, :cond_0
-
-    .line 8
-    .line 9
-    goto :goto_1
-
-    .line 10
-    :cond_0
-    iget-object v0, p0, Ljc3;->h0:Landroid/graphics/SurfaceTexture;
-
-    .line 11
-    .line 12
-    if-eqz v0, :cond_3
-
-    .line 13
-    .line 14
-    iget-object v1, p0, Ljc3;->i0:Landroid/graphics/SurfaceTexture;
-
-    .line 15
-    .line 16
-    if-nez v1, :cond_1
-
-    .line 17
-    .line 18
-    goto :goto_1
-
-    .line 19
-    :cond_1
-    invoke-virtual {v0}, Landroid/graphics/SurfaceTexture;->updateTexImage()V
-
-    .line 20
-    .line 21
-    .line 22
-    iget-object v0, p0, Ljc3;->i0:Landroid/graphics/SurfaceTexture;
-
-    .line 23
-    .line 24
-    invoke-virtual {v0}, Landroid/graphics/SurfaceTexture;->updateTexImage()V
-
-    .line 25
-    .line 26
-    .line 27
-    iget-object v0, p0, Ljc3;->g0:Ljava/util/LinkedHashMap;
-
-    .line 28
-    .line 29
-    invoke-virtual {v0}, Ljava/util/LinkedHashMap;->entrySet()Ljava/util/Set;
-
-    .line 30
-    .line 31
-    .line 32
-    move-result-object v0
-
-    .line 33
-    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
-
-    .line 34
-    .line 35
-    .line 36
-    move-result-object v1
-
-    .line 37
-    :cond_2
-    :goto_0
-    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
-
-    .line 38
-    .line 39
-    .line 40
-    move-result v0
-
-    .line 41
-    if-eqz v0, :cond_3
-
-    .line 42
-    .line 43
-    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    .line 44
-    .line 45
-    .line 46
-    move-result-object v0
-
-    .line 47
-    check-cast v0, Ljava/util/Map$Entry;
-
-    .line 48
-    .line 49
-    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+    invoke-interface {v1}, Lhl2;->b()F
 
     .line 50
     .line 51
     .line 52
-    move-result-object v2
+    move-result v9
 
     .line 53
-    move-object v6, v2
+    iput v9, v8, Lzp;->d:F
 
     .line 54
-    check-cast v6, Landroid/view/Surface;
-
     .line 55
-    .line 56
-    invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+    new-instance v10, Lb2b;
 
+    .line 56
     .line 57
+    iget v11, v7, Lb2b;->a:F
+
     .line 58
     .line 59
-    move-result-object v0
+    iget v12, v7, Lb2b;->b:F
 
     .line 60
-    move-object v7, v0
-
     .line 61
-    check-cast v7, Lolb;
+    iget-wide v13, v7, Lb2b;->e:J
 
     .line 62
     .line 63
-    iget v0, v7, Lolb;->Z:I
+    iget v9, v7, Lb2b;->f:F
 
     .line 64
     .line 65
-    const/16 v2, 0x22
+    iget-byte v15, v7, Lb2b;->d:B
 
     .line 66
     .line 67
-    if-ne v0, v2, :cond_2
+    move/from16 v18, v15
 
     .line 68
     .line 69
-    :try_start_0
-    iget-object v3, p0, Ljc3;->X:Lgc3;
+    move-wide v15, v13
 
     .line 70
-    .line 71
-    invoke-virtual {p1}, Landroid/graphics/SurfaceTexture;->getTimestamp()J
+    const-wide/16 v13, 0x0
 
+    .line 71
     .line 72
+    move/from16 v17, v9
+
     .line 73
     .line 74
-    move-result-wide v4
+    invoke-direct/range {v10 .. v18}, Lb2b;-><init>(FFJJFI)V
 
     .line 75
-    iget-object v8, p0, Ljc3;->h0:Landroid/graphics/SurfaceTexture;
-
     .line 76
     .line 77
-    iget-object v9, p0, Ljc3;->i0:Landroid/graphics/SurfaceTexture;
+    iput-object v10, v8, Lzp;->e:Lb2b;
 
     .line 78
     .line 79
-    invoke-virtual/range {v3 .. v9}, Lgc3;->l(JLandroid/view/Surface;Lolb;Landroid/graphics/SurfaceTexture;Landroid/graphics/SurfaceTexture;)V
-    :try_end_0
-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
+    iget-object v9, v2, Lhb5;->Y:Ljava/lang/Object;
 
     .line 80
     .line 81
-    .line 82
-    goto :goto_0
+    check-cast v9, Lz57;
 
+    .line 82
     .line 83
-    :catch_0
-    move-exception v0
+    if-nez v9, :cond_1
 
     .line 84
-    const-string v2, "DualSurfaceProcessor"
-
     .line 85
+    new-instance v9, Lz57;
+
     .line 86
-    const-string v3, "Failed to render with OpenGL."
-
     .line 87
-    .line 88
-    invoke-static {v2, v3, v0}, Lsca;->S(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+    invoke-direct {v9}, Lz57;-><init>()V
 
+    .line 88
     .line 89
     .line 90
+    iput-object v9, v2, Lhb5;->Y:Ljava/lang/Object;
+
     .line 91
+    .line 92
+    :cond_1
+    invoke-virtual {v9, v8}, Lz57;->h(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 93
+    .line 94
+    .line 95
+    move-result-object v9
+
+    .line 96
+    check-cast v9, Lkc3;
+
+    .line 97
+    .line 98
+    const/high16 v10, 0x3f800000    # 1.0f
+
+    .line 99
+    .line 100
+    const/4 v11, 0x0
+
+    .line 101
+    if-nez v9, :cond_3
+
+    .line 102
+    .line 103
+    invoke-virtual {v3, v4, v5, v6, v1}, Ldx3;->a(JLim5;Lhl2;)Lcja;
+
+    .line 104
+    .line 105
+    .line 106
+    move-result-object v3
+
+    .line 107
+    new-instance v9, Lkc3;
+
+    .line 108
+    .line 109
+    invoke-direct {v9}, Ljava/lang/Object;-><init>()V
+
+    .line 110
+    .line 111
+    .line 112
+    iput-object v3, v9, Lkc3;->a:Lcja;
+
+    .line 113
+    .line 114
+    sget-object v3, Lwm1;->u:Lkj9;
+
+    .line 115
+    .line 116
+    invoke-static {v11, v11, v11, v11, v3}, Ls86;->a(FFFFLum1;)J
+
+    .line 117
+    .line 118
+    .line 119
+    move-result-wide v3
+
+    .line 120
+    iput-wide v3, v9, Lkc3;->d:J
+
+    .line 121
+    .line 122
+    const-wide/16 v3, 0x0
+
+    .line 123
+    .line 124
+    iput-wide v3, v9, Lkc3;->e:J
+
+    .line 125
+    .line 126
+    const-wide v3, 0x7fc000007fc00000L    # 2.247117487993712E307
+
+    .line 127
+    .line 128
+    .line 129
+    .line 130
+    .line 131
+    iput-wide v3, v9, Lkc3;->f:J
+
+    .line 132
+    .line 133
+    sget-object v3, Lim5;->X:Lim5;
+
+    .line 134
+    .line 135
+    iput-object v3, v9, Lkc3;->g:Lim5;
+
+    .line 136
+    .line 137
+    iput v10, v9, Lkc3;->h:F
+
+    .line 138
+    .line 139
+    iput-object v7, v9, Lkc3;->i:Lb2b;
+
+    .line 140
+    .line 141
+    invoke-static {}, Lc46;->h()Lmo;
+
+    .line 142
+    .line 143
+    .line 144
+    move-result-object v3
+
+    .line 145
+    iput-object v3, v9, Lkc3;->j:Lmo;
+
+    .line 146
+    .line 147
+
+    .line 148
+    .line 149
+    .line 150
+    iget-object v3, v2, Lhb5;->Y:Ljava/lang/Object;
+
+    .line 151
+    .line 152
+    check-cast v3, Lz57;
+
+    .line 153
+    .line 154
+    if-nez v3, :cond_2
+
+    .line 155
+    .line 156
+    new-instance v3, Lz57;
+
+    .line 157
+    .line 158
+    invoke-direct {v3}, Lz57;-><init>()V
+
+    .line 159
+    .line 160
+    .line 161
+    iput-object v3, v2, Lhb5;->Y:Ljava/lang/Object;
+
+    .line 162
+    .line 163
+    :cond_2
+    iget-object v13, v8, Lzp;->a:Lg2b;
+
+    .line 164
+    .line 165
+    iget-wide v14, v8, Lzp;->b:J
+
+    .line 166
+    .line 167
+    iget-object v4, v8, Lzp;->c:Lim5;
+
+    .line 168
+    .line 169
+    iget v5, v8, Lzp;->d:F
+
+    .line 170
+    .line 171
+    iget-object v6, v8, Lzp;->e:Lb2b;
+
+    .line 172
+    .line 173
+    new-instance v12, Lzp;
+
+    .line 174
+    .line 175
+    move-object/from16 v16, v4
+
+    .line 176
+    .line 177
+    move/from16 v17, v5
+
+    .line 178
+    .line 179
+    move-object/from16 v18, v6
+
+    .line 180
+    .line 181
+    invoke-direct/range {v12 .. v18}, Lzp;-><init>(Lg2b;JLim5;FLb2b;)V
+
+    .line 182
+    .line 183
+    .line 184
+    invoke-virtual {v3, v12, v9}, Lz57;->n(Ljava/lang/Object;Ljava/lang/Object;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 185
+    .line 186
+    .line 187
     goto :goto_0
 
-    .line 92
+    .line 188
+    :catchall_0
+    move-exception v0
+
+    .line 189
+    goto :goto_1
+
+    .line 190
     :cond_3
-    :goto_1
-    return-void
-.end method
+    :goto_0
+    monitor-exit v2
 
-.method public final release()V
-    .locals 3
+    .line 191
+    iget-object v2, v0, Ljc3;->f0:Lb2b;
 
-    .line 1
-    iget-object v0, p0, Ljc3;->f0:Ljava/util/concurrent/atomic/AtomicBoolean;
+    .line 192
+    .line 193
+    iget-wide v2, v2, Lb2b;->c:J
 
-    .line 2
-    .line 3
-    const/4 v1, 0x1
+    .line 194
+    .line 195
+    invoke-static {v2, v3}, La13;->a(J)F
 
-    .line 4
-    invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z
+    .line 196
+    .line 197
+    .line 198
+    move-result v2
 
-    .line 5
-    .line 6
-    .line 7
+    .line 199
+    invoke-interface {v1, v2}, Lhl2;->w0(F)F
+
+    .line 200
+    .line 201
+    .line 202
+    move-result v12
+
+    .line 203
+    iget-object v2, v0, Ljc3;->f0:Lb2b;
+
+    .line 204
+    .line 205
+    iget-wide v2, v2, Lb2b;->c:J
+
+    .line 206
+    .line 207
+    invoke-static {v2, v3}, La13;->b(J)F
+
+    .line 208
+    .line 209
+    .line 210
+    move-result v2
+
+    .line 211
+    invoke-interface {v1, v2}, Lhl2;->w0(F)F
+
+    .line 212
+    .line 213
+    .line 214
+    move-result v13
+
+    .line 215
+    invoke-interface {v1}, Ld43;->A0()Ldz;
+
+    .line 216
+    .line 217
+    .line 218
+    move-result-object v2
+
+    .line 219
+    iget-object v2, v2, Ldz;->Y:Ljava/lang/Object;
+
+    .line 220
+    .line 221
+    check-cast v2, Lrl9;
+
+    .line 222
+    .line 223
+    invoke-virtual {v2, v12, v13}, Lrl9;->I(FF)V
+
+    .line 224
+    .line 225
+    .line 226
+    :try_start_1
+    iget-object v2, v0, Ljc3;->i0:Lcp0;
+
+    .line 227
+    .line 228
+    invoke-interface {v1}, Ld43;->i()J
+
+    .line 229
+    .line 230
+    .line 231
+    move-result-wide v3
+
+    .line 232
+    iget-object v5, v9, Lkc3;->i:Lb2b;
+
+    .line 233
+    .line 234
+    iget-wide v6, v5, Lb2b;->e:J
+
+    .line 235
+    .line 236
+    iget v0, v0, Ljc3;->h0:F
+
+    .line 237
+    .line 238
+    iget v5, v5, Lb2b;->f:F
+
+    .line 239
+    .line 240
+    mul-float/2addr v0, v5
+
+    .line 241
+    invoke-static {v0, v11, v10}, Ljc5;->o(FFF)F
+
+    .line 242
+    .line 243
+    .line 244
     move-result v0
 
-    .line 8
-    if-eqz v0, :cond_0
+    .line 245
+    iget-object v5, v9, Lkc3;->i:Lb2b;
 
-    .line 9
-    .line 10
+    .line 246
+    .line 247
+    iget-byte v8, v5, Lb2b;->d:B
+
+    .line 248
+    .line 249
+    move-wide v5, v6
+
+    .line 250
+    move v7, v0
+
+    .line 251
+    move-object v0, v9
+
+    .line 252
+    invoke-virtual/range {v0 .. v8}, Lkc3;->a(Ld43;Lcp0;JJFI)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    .line 253
+    .line 254
+    .line 255
+    invoke-interface/range {p1 .. p1}, Ld43;->A0()Ldz;
+
+    .line 256
+    .line 257
+    .line 258
+    move-result-object v0
+
+    .line 259
+    iget-object v0, v0, Ldz;->Y:Ljava/lang/Object;
+
+    .line 260
+    .line 261
+    check-cast v0, Lrl9;
+
+    .line 262
+    .line 263
+    neg-float v1, v12
+
+    .line 264
+    neg-float v2, v13
+
+    .line 265
+    invoke-virtual {v0, v1, v2}, Lrl9;->I(FF)V
+
+    .line 266
+    .line 267
+    .line 268
     return-void
 
-    .line 11
-    :cond_0
-    new-instance v0, Ld0;
+    .line 269
+    :catchall_1
+    move-exception v0
 
-    .line 12
-    .line 13
-    const/16 v1, 0x1a
+    .line 270
+    invoke-interface/range {p1 .. p1}, Ld43;->A0()Ldz;
 
-    .line 14
-    .line 15
-    invoke-direct {v0, v1}, Ld0;-><init>(B)V
+    .line 271
+    .line 272
+    .line 273
+    move-result-object v1
 
-    .line 16
-    .line 17
-    .line 18
-    iput-object p0, v0, Ld0;->Y:Ljava/lang/Object;
+    .line 274
+    iget-object v1, v1, Ldz;->Y:Ljava/lang/Object;
 
-    .line 19
-    .line 20
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    .line 275
+    .line 276
+    check-cast v1, Lrl9;
 
-    .line 21
-    .line 22
-    .line 23
-    new-instance v1, Lnh;
+    .line 277
+    .line 278
+    neg-float v2, v12
 
-    .line 24
-    .line 25
-    const/4 v2, 0x6
+    .line 279
+    neg-float v3, v13
 
-    .line 26
-    invoke-direct {v1, v2}, Lnh;-><init>(B)V
+    .line 280
+    invoke-virtual {v1, v2, v3}, Lrl9;->I(FF)V
 
-    .line 27
-    .line 28
-    .line 29
-    invoke-virtual {p0, v0, v1}, Ljc3;->e(Ljava/lang/Runnable;Ljava/lang/Runnable;)V
+    .line 281
+    .line 282
+    .line 283
+    throw v0
 
-    .line 30
-    .line 31
-    .line 32
-    return-void
+    .line 284
+    :goto_1
+    monitor-exit v2
+
+    .line 285
+    throw v0
 .end method

@@ -1,347 +1,568 @@
-.class public final synthetic Lhq;
+.class public final Lhq;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
-
-# interfaces
-.implements Luf8;
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
 # instance fields
-.field public synthetic a:Le19;
+.field public a:Liq;
 
-.field public synthetic b:Lh19;
+.field public b:Lfq;
 
-.field public synthetic c:Lodc;
+.field public c:Lfq;
 
-.field public synthetic d:Lf45;
-
-.field public synthetic e:Lhd3;
-
-.field public synthetic f:Lw95;
-
-.field public synthetic g:Lo74;
-
-.field public synthetic h:Lw92;
-
-.field public synthetic i:Lqxb;
-
-.field public synthetic j:Lm74;
-
-.field public synthetic k:Lcsc;
-
-.field public synthetic l:Lo74;
+.field public d:Landroid/view/View;
 
 
 # virtual methods
-.method public final a(Landroid/view/inputmethod/EditorInfo;)Landroid/view/inputmethod/InputConnection;
-    .locals 17
+.method public final a(Landroid/view/Menu;)Z
+    .locals 16
 
     .line 1
     move-object/from16 v0, p0
 
     .line 2
     .line 3
-    iget-object v1, v0, Lhq;->a:Le19;
+    move-object/from16 v1, p1
 
     .line 4
     .line 5
-    iget-object v2, v0, Lhq;->b:Lh19;
+    iget-object v2, v0, Lhq;->b:Lfq;
 
     .line 6
     .line 7
-    iget-object v3, v0, Lhq;->c:Lodc;
+    invoke-virtual {v2}, Lfq;->a()Ljava/lang/Object;
 
     .line 8
     .line 9
-    iget-object v8, v0, Lhq;->d:Lf45;
-
     .line 10
+    move-result-object v2
+
     .line 11
-    iget-object v4, v0, Lhq;->e:Lhd3;
+    check-cast v2, Lhzb;
 
     .line 12
     .line 13
-    iget-object v5, v0, Lhq;->f:Lw95;
+    const/4 v3, 0x0
 
     .line 14
-    .line 15
-    iget-object v6, v0, Lhq;->g:Lo74;
+    invoke-static {v2, v3}, Lef5;->a0(Ljava/lang/Object;Ljava/lang/Object;)Z
 
+    .line 15
     .line 16
     .line 17
-    iget-object v7, v0, Lhq;->h:Lw92;
+    move-result v3
 
     .line 18
+    const/4 v4, 0x0
+
     .line 19
-    iget-object v9, v0, Lhq;->i:Lqxb;
+    if-eqz v3, :cond_0
 
     .line 20
     .line 21
-    iget-object v10, v0, Lhq;->j:Lm74;
+    return v4
 
     .line 22
-    .line 23
-    iget-object v11, v0, Lhq;->k:Lcsc;
+    :cond_0
+    invoke-interface {v1}, Landroid/view/Menu;->clear()V
 
+    .line 23
     .line 24
     .line 25
-    iget-object v0, v0, Lhq;->l:Lo74;
+    iget-object v2, v2, Lhzb;->a:Ljava/util/List;
 
     .line 26
     .line 27
-    const/4 v12, 0x0
+    invoke-interface {v2}, Ljava/util/Collection;->size()I
 
     .line 28
-    iput-boolean v12, v1, Le19;->X:Z
-
     .line 29
     .line 30
-    iput v12, v2, Lh19;->X:I
+    move-result v3
 
     .line 31
+    const/4 v5, 0x1
+
     .line 32
-    new-instance v13, Ln6e;
+    move v6, v4
 
     .line 33
+    move v7, v5
+
     .line 34
-    const/4 v14, 0x2
+    move v8, v7
 
     .line 35
-    invoke-direct {v13, v14}, Ln6e;-><init>(B)V
+    :goto_0
+    if-ge v6, v3, :cond_e
 
     .line 36
     .line 37
-    .line 38
-    iput-object v3, v13, Ln6e;->Z:Ljava/lang/Object;
+    invoke-interface {v2, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
+    .line 38
     .line 39
     .line 40
-    new-instance v14, Lr47;
+    move-result-object v9
 
     .line 41
+    check-cast v9, Lgzb;
+
     .line 42
-    const/16 v15, 0x10
-
     .line 43
-    .line 44
-    move-object/from16 v16, v8
+    instance-of v10, v9, Lozb;
 
+    .line 44
     .line 45
+    const/4 v11, 0x2
+
     .line 46
-    new-array v8, v15, [Lo74;
+    if-eqz v10, :cond_6
 
     .line 47
     .line 48
-    invoke-direct {v14, v12, v8}, Lr47;-><init>(I[Ljava/lang/Object;)V
+    add-int/lit8 v10, v7, 0x1
 
     .line 49
     .line 50
+    iget-object v12, v9, Lgzb;->a:Ljava/lang/Object;
+
     .line 51
-    iput-object v14, v13, Ln6e;->d0:Ljava/lang/Object;
-
     .line 52
-    .line 53
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    sget-object v13, Lpha;->n:Ljava/lang/Object;
 
+    .line 53
     .line 54
+    invoke-static {v12, v13}, Lef5;->a0(Ljava/lang/Object;Ljava/lang/Object;)Z
+
     .line 55
     .line 56
-    new-instance v14, Ljq;
-
     .line 57
+    move-result v13
+
     .line 58
-    invoke-direct {v14}, Ljava/lang/Object;-><init>()V
+    if-eqz v13, :cond_1
 
     .line 59
     .line 60
-    .line 61
-    iput-object v13, v14, Ljq;->Y:Ljava/lang/Object;
+    const v12, 0x1020020
 
+    .line 61
     .line 62
     .line 63
-    iput-object v3, v14, Ljq;->Z:Ljava/lang/Object;
+    goto :goto_1
 
     .line 64
+    :cond_1
+    sget-object v13, Lpha;->o:Ljava/lang/Object;
+
     .line 65
-    iput-object v5, v14, Ljq;->c0:Ljava/lang/Object;
-
     .line 66
-    .line 67
-    iput-object v6, v14, Ljq;->d0:Ljava/lang/Object;
+    invoke-static {v12, v13}, Lef5;->a0(Ljava/lang/Object;Ljava/lang/Object;)Z
 
+    .line 67
     .line 68
     .line 69
-    iput-object v4, v14, Ljq;->f0:Ljava/lang/Object;
+    move-result v13
 
     .line 70
+    if-eqz v13, :cond_2
+
     .line 71
-    iput-object v7, v14, Ljq;->g0:Ljava/lang/Object;
-
     .line 72
-    .line 73
-    iput-object v1, v14, Ljq;->h0:Ljava/lang/Object;
+    const v12, 0x1020021
 
+    .line 73
     .line 74
     .line 75
-    iput-object v2, v14, Ljq;->i0:Ljava/lang/Object;
+    goto :goto_1
 
     .line 76
+    :cond_2
+    sget-object v13, Lpha;->p:Ljava/lang/Object;
+
     .line 77
-    iput-object v9, v14, Ljq;->j0:Ljava/lang/Object;
-
     .line 78
-    .line 79
-    iput-object v10, v14, Ljq;->k0:Ljava/lang/Object;
+    invoke-static {v12, v13}, Lef5;->a0(Ljava/lang/Object;Ljava/lang/Object;)Z
 
+    .line 79
     .line 80
     .line 81
-    iput-object v11, v14, Ljq;->l0:Ljava/lang/Object;
+    move-result v13
 
     .line 82
+    if-eqz v13, :cond_3
+
     .line 83
-    iput-object v0, v14, Ljq;->e0:Ljava/lang/Object;
-
     .line 84
-    .line 85
-    iput-object v13, v14, Ljq;->X:Ljava/lang/Object;
+    const v12, 0x1020022
 
+    .line 85
     .line 86
     .line 87
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    goto :goto_1
 
     .line 88
+    :cond_3
+    sget-object v13, Lpha;->q:Ljava/lang/Object;
+
     .line 89
     .line 90
-    invoke-virtual {v3}, Lodc;->f()Lftb;
+    invoke-static {v12, v13}, Lef5;->a0(Ljava/lang/Object;Ljava/lang/Object;)Z
 
     .line 91
     .line 92
     .line 93
-    move-result-object v5
+    move-result v13
 
     .line 94
-    invoke-virtual {v3}, Lodc;->f()Lftb;
+    if-eqz v13, :cond_4
 
     .line 95
     .line 96
+    const v12, 0x102001f
+
     .line 97
-    move-result-object v0
-
     .line 98
-    iget-wide v6, v0, Lftb;->c0:J
-
     .line 99
+    goto :goto_1
+
     .line 100
-    if-eqz v4, :cond_0
+    :cond_4
+    sget-object v13, Lpha;->r:Ljava/lang/Object;
 
     .line 101
     .line 102
-    sget-object v0, Lhq0;->a:[Ljava/lang/String;
+    invoke-static {v12, v13}, Lef5;->a0(Ljava/lang/Object;Ljava/lang/Object;)Z
 
     .line 103
     .line 104
-    :goto_0
-    move-object/from16 v4, p1
-
     .line 105
+    move-result v12
+
     .line 106
-    move-object v9, v0
+    if-eqz v12, :cond_5
 
     .line 107
-    move-object/from16 v8, v16
-
     .line 108
+    const v12, 0x1020043
+
     .line 109
+    .line 110
+    .line 111
     goto :goto_1
 
-    .line 110
-    :cond_0
-    const/4 v0, 0x0
-
-    .line 111
-    goto :goto_0
-
     .line 112
-    :goto_1
-    invoke-static/range {v4 .. v9}, Leba;->w0(Landroid/view/inputmethod/EditorInfo;Ljava/lang/CharSequence;JLf45;[Ljava/lang/String;)V
+    :cond_5
+    move v12, v7
 
     .line 113
+    :goto_1
+    check-cast v9, Lozb;
+
     .line 114
     .line 115
-    new-instance v0, Lwfb;
+    iget-object v13, v9, Lozb;->b:Ljava/lang/String;
 
     .line 116
     .line 117
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    invoke-interface {v1, v8, v12, v7, v13}, Landroid/view/Menu;->add(IIILjava/lang/CharSequence;)Landroid/view/MenuItem;
 
     .line 118
     .line 119
     .line 120
-    iput-object v14, v0, Lwfb;->a:Ljq;
+    move-result-object v7
 
     .line 121
-    .line 122
-    new-instance v1, Lr47;
+    invoke-interface {v7, v11}, Landroid/view/MenuItem;->setShowAsAction(I)V
 
+    .line 122
     .line 123
     .line 124
-    new-array v2, v15, [Lo74;
+    new-instance v11, Lgq;
 
     .line 125
     .line 126
-    invoke-direct {v1, v12, v2}, Lr47;-><init>(I[Ljava/lang/Object;)V
+    invoke-direct {v11, v4}, Lgq;-><init>(B)V
 
     .line 127
     .line 128
     .line 129
-    iput-object v1, v0, Lwfb;->b:Lr47;
+    iput-object v9, v11, Lgq;->b:Ljava/lang/Object;
 
     .line 130
     .line 131
-    new-instance v1, Lvfb;
+    iput-object v0, v11, Lgq;->c:Ljava/lang/Object;
 
     .line 132
     .line 133
-    invoke-direct {v1, v0, v12}, Landroid/view/inputmethod/InputConnectionWrapper;-><init>(Landroid/view/inputmethod/InputConnection;Z)V
 
     .line 134
     .line 135
     .line 136
-    new-instance v2, Lgi8;
+    invoke-interface {v7, v11}, Landroid/view/MenuItem;->setOnMenuItemClickListener(Landroid/view/MenuItem$OnMenuItemClickListener;)Landroid/view/MenuItem;
 
     .line 137
     .line 138
-    invoke-direct {v2}, Ljava/lang/Object;-><init>()V
-
     .line 139
+    :goto_2
+    move v7, v10
+
     .line 140
+    goto/16 :goto_6
+
     .line 141
-    iput-object v0, v2, Lgi8;->X:Ljava/lang/Object;
-
     .line 142
-    .line 143
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    :cond_6
+    instance-of v10, v9, Luzb;
 
+    .line 143
     .line 144
+    if-eqz v10, :cond_c
+
     .line 145
     .line 146
-    new-instance v3, Lu95;
+    add-int/lit8 v10, v7, 0x1
 
     .line 147
     .line 148
-    invoke-direct {v3, v1, v2}, Lu95;-><init>(Lvfb;Lgi8;)V
+    iget-object v12, v0, Lhq;->d:Landroid/view/View;
 
     .line 149
     .line 150
-    .line 151
-    iput-object v3, v0, Lwfb;->c:Lu95;
+    invoke-virtual {v12}, Landroid/view/View;->getContext()Landroid/content/Context;
 
+    .line 151
     .line 152
     .line 153
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    move-result-object v12
 
     .line 154
+    check-cast v9, Luzb;
+
     .line 155
     .line 156
-    return-object v0
+    iget-object v13, v9, Luzb;->b:Landroid/view/textclassifier/TextClassification;
+
+    .line 157
+    .line 158
+    iget v14, v9, Luzb;->c:I
+
+    .line 159
+    .line 160
+    iget-object v9, v9, Luzb;->d:Landroid/graphics/drawable/Drawable;
+
+    .line 161
+    .line 162
+    const v15, 0x1020041
+
+    .line 163
+    .line 164
+    .line 165
+    if-gez v14, :cond_7
+
+    .line 166
+    .line 167
+    invoke-virtual {v13}, Landroid/view/textclassifier/TextClassification;->getLabel()Ljava/lang/CharSequence;
+
+    .line 168
+    .line 169
+    .line 170
+    move-result-object v14
+
+    .line 171
+    invoke-interface {v1, v15, v15, v7, v14}, Landroid/view/Menu;->add(IIILjava/lang/CharSequence;)Landroid/view/MenuItem;
+
+    .line 172
+    .line 173
+    .line 174
+    move-result-object v7
+
+    .line 175
+    invoke-interface {v7, v11}, Landroid/view/MenuItem;->setShowAsAction(I)V
+
+    .line 176
+    .line 177
+    .line 178
+    invoke-interface {v7, v9}, Landroid/view/MenuItem;->setIcon(Landroid/graphics/drawable/Drawable;)Landroid/view/MenuItem;
+
+    .line 179
+    .line 180
+    .line 181
+    new-instance v9, Lgq;
+
+    .line 182
+    .line 183
+    invoke-direct {v9, v5}, Lgq;-><init>(B)V
+
+    .line 184
+    .line 185
+    .line 186
+    iput-object v12, v9, Lgq;->b:Ljava/lang/Object;
+
+    .line 187
+    .line 188
+    iput-object v13, v9, Lgq;->c:Ljava/lang/Object;
+
+    .line 189
+    .line 190
+
+    .line 191
+    .line 192
+    .line 193
+    invoke-interface {v7, v9}, Landroid/view/MenuItem;->setOnMenuItemClickListener(Landroid/view/MenuItem$OnMenuItemClickListener;)Landroid/view/MenuItem;
+
+    .line 194
+    .line 195
+    .line 196
+    goto :goto_2
+
+    .line 197
+    :cond_7
+    if-nez v14, :cond_8
+
+    .line 198
+    .line 199
+    move v12, v5
+
+    .line 200
+    goto :goto_3
+
+    .line 201
+    :cond_8
+    move v12, v4
+
+    .line 202
+    :goto_3
+    invoke-virtual {v13}, Landroid/view/textclassifier/TextClassification;->getActions()Ljava/util/List;
+
+    .line 203
+    .line 204
+    .line 205
+    move-result-object v13
+
+    .line 206
+    invoke-interface {v13, v14}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    .line 207
+    .line 208
+    .line 209
+    move-result-object v13
+
+    .line 210
+    check-cast v13, Landroid/app/RemoteAction;
+
+    .line 211
+    .line 212
+    if-eqz v12, :cond_9
+
+    .line 213
+    .line 214
+    move v14, v15
+
+    .line 215
+    goto :goto_4
+
+    .line 216
+    :cond_9
+    move v14, v4
+
+    .line 217
+    :goto_4
+    invoke-virtual {v13}, Landroid/app/RemoteAction;->getTitle()Ljava/lang/CharSequence;
+
+    .line 218
+    .line 219
+    .line 220
+    move-result-object v4
+
+    .line 221
+    invoke-interface {v1, v15, v14, v7, v4}, Landroid/view/Menu;->add(IIILjava/lang/CharSequence;)Landroid/view/MenuItem;
+
+    .line 222
+    .line 223
+    .line 224
+    move-result-object v4
+
+    .line 225
+    if-eqz v12, :cond_a
+
+    .line 226
+    .line 227
+    goto :goto_5
+
+    .line 228
+    :cond_a
+    const/4 v11, 0x0
+
+    .line 229
+    :goto_5
+    invoke-interface {v4, v11}, Landroid/view/MenuItem;->setShowAsAction(I)V
+
+    .line 230
+    .line 231
+    .line 232
+    if-eqz v9, :cond_b
+
+    .line 233
+    .line 234
+    invoke-interface {v4, v9}, Landroid/view/MenuItem;->setIcon(Landroid/graphics/drawable/Drawable;)Landroid/view/MenuItem;
+
+    .line 235
+    .line 236
+    .line 237
+    :cond_b
+    new-instance v7, Lr5c;
+
+    .line 238
+    .line 239
+    invoke-direct {v7}, Ljava/lang/Object;-><init>()V
+
+    .line 240
+    .line 241
+    .line 242
+    iput-object v13, v7, Lr5c;->a:Landroid/app/RemoteAction;
+
+    .line 243
+    .line 244
+
+    .line 245
+    .line 246
+    .line 247
+    invoke-interface {v4, v7}, Landroid/view/MenuItem;->setOnMenuItemClickListener(Landroid/view/MenuItem$OnMenuItemClickListener;)Landroid/view/MenuItem;
+
+    .line 248
+    .line 249
+    .line 250
+    goto :goto_2
+
+    .line 251
+    :cond_c
+    instance-of v4, v9, Lszb;
+
+    .line 252
+    .line 253
+    if-eqz v4, :cond_d
+
+    .line 254
+    .line 255
+    add-int/lit8 v8, v8, 0x1
+
+    .line 256
+    .line 257
+    :cond_d
+    :goto_6
+    add-int/lit8 v6, v6, 0x1
+
+    .line 258
+    .line 259
+    const/4 v4, 0x0
+
+    .line 260
+    goto/16 :goto_0
+
+    .line 261
+    .line 262
+    :cond_e
+    return v5
 .end method

@@ -1,16 +1,16 @@
 .class public final Lnb8;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
 # static fields
 .field public static volatile a:Z
 
-.field public static final b:Lfnb;
+.field public static final b:Lgub;
 
 .field public static final c:Ljava/lang/Object;
 
-.field public static final d:Lwy5;
+.field public static final d:Lh06;
 
 .field public static final e:Ljava/util/concurrent/atomic/AtomicInteger;
 
@@ -33,16 +33,16 @@
     .line 6
     .line 7
     .line 8
-    new-instance v1, Lfnb;
+    new-instance v1, Lgub;
 
     .line 9
     .line 10
-    invoke-direct {v1, v0}, Lfnb;-><init>(Lm74;)V
+    invoke-direct {v1, v0}, Lgub;-><init>(Lg84;)V
 
     .line 11
     .line 12
     .line 13
-    sput-object v1, Lnb8;->b:Lfnb;
+    sput-object v1, Lnb8;->b:Lgub;
 
     .line 14
     .line 15
@@ -59,7 +59,7 @@
 
     .line 21
     .line 22
-    new-instance v0, Lwy5;
+    new-instance v0, Lh06;
 
     .line 23
     .line 24
@@ -68,7 +68,7 @@
     .line 25
     .line 26
     .line 27
-    new-instance v1, Lie2;
+    new-instance v1, Lve2;
 
     .line 28
     .line 29
@@ -86,7 +86,7 @@
     .line 35
     .line 36
     .line 37
-    iput-object v2, v1, Lie2;->d:Ljava/lang/Object;
+    iput-object v2, v1, Lve2;->d:Ljava/lang/Object;
 
     .line 38
     .line 39
@@ -99,16 +99,15 @@
     .line 42
     .line 43
     .line 44
-    iput-object v2, v1, Lie2;->e:Ljava/lang/Object;
+    iput-object v2, v1, Lve2;->e:Ljava/lang/Object;
 
     .line 45
     .line 46
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 47
     .line 48
     .line 49
-    iput-object v1, v0, Lwy5;->e:Ljava/lang/Object;
+    iput-object v1, v0, Lh06;->e:Ljava/lang/Object;
 
     .line 50
     .line 51
@@ -121,7 +120,7 @@
     .line 54
     .line 55
     .line 56
-    iput-object v1, v0, Lwy5;->h:Ljava/lang/Object;
+    iput-object v1, v0, Lh06;->h:Ljava/lang/Object;
 
     .line 57
     .line 58
@@ -134,16 +133,15 @@
     .line 61
     .line 62
     .line 63
-    iput-object v1, v0, Lwy5;->i:Ljava/lang/Object;
+    iput-object v1, v0, Lh06;->i:Ljava/lang/Object;
 
     .line 64
     .line 65
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 66
     .line 67
     .line 68
-    sput-object v0, Lnb8;->d:Lwy5;
+    sput-object v0, Lnb8;->d:Lh06;
 
     .line 69
     .line 70
@@ -170,11 +168,11 @@
     .locals 1
 
     .line 1
-    sget-object v0, Ltj5;->a:Ljava/net/URL;
+    sget-object v0, Lel5;->a:Ljava/net/URL;
 
     .line 2
     .line 3
-    invoke-static {}, Ltj5;->a()Z
+    invoke-static {}, Lel5;->a()Z
 
     .line 4
     .line 5
@@ -216,11 +214,11 @@
     .locals 2
 
     .line 1
-    sget-object v0, Ltj5;->a:Ljava/net/URL;
+    sget-object v0, Lel5;->a:Ljava/net/URL;
 
     .line 2
     .line 3
-    invoke-static {}, Ltj5;->a()Z
+    invoke-static {}, Lel5;->a()Z
 
     .line 4
     .line 5
@@ -260,7 +258,7 @@
     div-double/2addr p0, v0
 
     .line 22
-    invoke-static {p0, p1}, Lkk6;->R(D)I
+    invoke-static {p0, p1}, Lzl6;->t0(D)I
 
     .line 23
     .line 24
@@ -276,7 +274,7 @@
     move-result-object p0
 
     .line 30
-    new-instance p1, Lw68;
+    new-instance p1, Lu68;
 
     .line 31
     .line 32
@@ -284,12 +282,12 @@
 
     .line 33
     .line 34
-    invoke-direct {p1, v0, p0}, Lw68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {p1, v0, p0}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     .line 35
     .line 36
     .line 37
-    invoke-static {p4, p1}, Lki6;->c1(Ljava/util/Map;Lw68;)Ljava/util/Map;
+    invoke-static {p4, p1}, Lzj6;->a1(Ljava/util/Map;Lu68;)Ljava/util/Map;
 
     .line 38
     .line 39
@@ -297,7 +295,7 @@
     move-result-object p0
 
     .line 41
-    invoke-static {p2, p3, p0}, Ltj5;->c(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+    invoke-static {p2, p3, p0}, Lel5;->c(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
 
     .line 42
     .line 43
@@ -309,7 +307,7 @@
     .locals 1
 
     .line 1
-    sget-object v0, Lkg3;->X:Lkg3;
+    sget-object v0, Lwg3;->X:Lwg3;
 
     .line 2
     .line 3
@@ -341,11 +339,11 @@
 
     .line 8
     :cond_0
-    sget-object v0, Lnb8;->b:Lfnb;
+    sget-object v0, Lnb8;->b:Lgub;
 
     .line 9
     .line 10
-    invoke-virtual {v0}, Lfnb;->getValue()Ljava/lang/Object;
+    invoke-virtual {v0}, Lgub;->getValue()Ljava/lang/Object;
 
     .line 11
     .line 12
@@ -381,7 +379,6 @@
 
     .line 27
     .line 28
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 29
     .line 30
@@ -426,15 +423,15 @@
 
     .line 13
     :try_start_0
-    sget-object v1, Lnb8;->d:Lwy5;
+    sget-object v1, Lnb8;->d:Lh06;
 
     .line 14
     .line 15
-    iget-object v2, v1, Lwy5;->e:Ljava/lang/Object;
+    iget-object v2, v1, Lh06;->e:Ljava/lang/Object;
 
     .line 16
     .line 17
-    check-cast v2, Lie2;
+    check-cast v2, Lve2;
 
     .line 18
     .line 19
@@ -451,7 +448,7 @@
     .line 24
     .line 25
     .line 26
-    iget v5, v2, Lie2;->b:I
+    iget v5, v2, Lve2;->b:I
 
     .line 27
     .line 28
@@ -459,11 +456,11 @@
 
     .line 29
     .line 30
-    iput v5, v2, Lie2;->b:I
+    iput v5, v2, Lve2;->b:I
 
     .line 31
     .line 32
-    iget-object v6, v2, Lie2;->d:Ljava/lang/Object;
+    iget-object v6, v2, Lve2;->d:Ljava/lang/Object;
 
     .line 33
     .line 34
@@ -488,7 +485,6 @@
 
     .line 44
     .line 45
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 46
     .line 47
@@ -498,7 +494,7 @@
     .line 49
     .line 50
     .line 51
-    iget p0, v2, Lie2;->b:I
+    iget p0, v2, Lve2;->b:I
 
     .line 52
     .line 53
@@ -510,15 +506,15 @@
     move-result-object p0
 
     .line 57
-    iget-object v1, v1, Lwy5;->e:Ljava/lang/Object;
+    iget-object v1, v1, Lh06;->e:Ljava/lang/Object;
 
     .line 58
     .line 59
-    check-cast v1, Lie2;
+    check-cast v1, Lve2;
 
     .line 60
     .line 61
-    invoke-virtual {v1}, Lie2;->c()Z
+    invoke-virtual {v1}, Lve2;->c()Z
 
     .line 62
     .line 63
@@ -606,18 +602,18 @@
 
     .line 11
     :try_start_0
-    sget-object v1, Lnb8;->d:Lwy5;
+    sget-object v1, Lnb8;->d:Lh06;
 
     .line 12
     .line 13
     const/4 v2, 0x0
 
     .line 14
-    iput-object v2, v1, Lwy5;->g:Ljava/io/Serializable;
+    iput-object v2, v1, Lh06;->g:Ljava/io/Serializable;
 
     .line 15
     .line 16
-    iget-object v2, v1, Lwy5;->f:Ljava/lang/Object;
+    iget-object v2, v1, Lh06;->f:Ljava/lang/Object;
 
     .line 17
     .line 18
@@ -687,7 +683,7 @@
     .line 43
     .line 44
     .line 45
-    iput-object v3, v1, Lwy5;->f:Ljava/lang/Object;
+    iput-object v3, v1, Lh06;->f:Ljava/lang/Object;
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
@@ -739,7 +735,7 @@
     move-result-object v1
 
     .line 9
-    invoke-static {v0, v1}, Lrd5;->e(Ljava/lang/Object;Ljava/lang/Object;)Z
+    invoke-static {v0, v1}, Lef5;->a0(Ljava/lang/Object;Ljava/lang/Object;)Z
 
     .line 10
     .line 11
@@ -791,11 +787,11 @@
 
     .line 33
     :cond_1
-    sget-object v0, Lnb8;->b:Lfnb;
+    sget-object v0, Lnb8;->b:Lgub;
 
     .line 34
     .line 35
-    invoke-virtual {v0}, Lfnb;->getValue()Ljava/lang/Object;
+    invoke-virtual {v0}, Lgub;->getValue()Ljava/lang/Object;
 
     .line 36
     .line 37
@@ -807,14 +803,14 @@
 
     .line 40
     .line 41
-    new-instance v1, Lnh;
+    new-instance v1, Lsh;
 
     .line 42
     .line 43
     const/4 v2, 0x5
 
     .line 44
-    invoke-direct {v1, v2}, Lnh;-><init>(B)V
+    invoke-direct {v1, v2}, Lsh;-><init>(B)V
 
     .line 45
     .line 46

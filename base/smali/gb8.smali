@@ -1,6 +1,6 @@
 .class public final synthetic Lgb8;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
 .implements Ljava/lang/Runnable;
@@ -11,7 +11,7 @@
 
 .field public synthetic Y:Lib8;
 
-.field public synthetic Z:Ll02;
+.field public synthetic Z:Ly02;
 
 
 # direct methods
@@ -50,7 +50,7 @@
 
     .line 7
     .line 8
-    iget-object p0, p0, Lgb8;->Z:Ll02;
+    iget-object p0, p0, Lgb8;->Z:Ly02;
 
     .line 9
     .line 10
@@ -58,11 +58,11 @@
 
     .line 11
     .line 12
-    iget-object v0, v0, Lib8;->n:Lv51;
+    iget-object v0, v0, Lib8;->n:Lod7;
 
     .line 13
     .line 14
-    iget-object v2, p0, Ll02;->c0:Ljava/lang/Object;
+    iget-object v2, p0, Ly02;->c0:Ljava/lang/Object;
 
     .line 15
     .line 16
@@ -70,18 +70,18 @@
 
     .line 17
     :try_start_0
-    iget-object v3, p0, Ll02;->t0:Lv02;
+    iget-object v3, p0, Ly02;->t0:Lg12;
 
     .line 18
     .line 19
-    iput-object v0, v3, Lv02;->c:Ljava/lang/Object;
+    iput-object v0, v3, Lg12;->c:Ljava/lang/Object;
 
     .line 20
     .line 21
     const/4 v4, 0x1
 
     .line 22
-    iput-boolean v4, v3, Lv02;->a:Z
+    iput-boolean v4, v3, Lg12;->a:Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -90,27 +90,26 @@
     monitor-exit v2
 
     .line 25
-    new-instance v2, Lk02;
+    new-instance v2, Lx02;
 
     .line 26
     .line 27
     const/4 v3, 0x0
 
     .line 28
-    invoke-direct {v2, v3}, Lk02;-><init>(B)V
+    invoke-direct {v2, v3}, Lx02;-><init>(B)V
 
     .line 29
     .line 30
     .line 31
-    iput-object p0, v2, Lk02;->b:Ljava/lang/Object;
+    iput-object p0, v2, Lx02;->b:Ljava/lang/Object;
 
     .line 32
     .line 33
-    iput-object v0, v2, Lk02;->c:Ljava/lang/Object;
+    iput-object v0, v2, Lx02;->c:Ljava/lang/Object;
 
     .line 34
     .line 35
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 36
     .line 37
@@ -138,7 +137,7 @@
 
     .line 46
     .line 47
-    iget-object p0, p0, Lgb8;->Z:Ll02;
+    iget-object p0, p0, Lgb8;->Z:Ly02;
 
     .line 48
     .line 49
@@ -154,7 +153,7 @@
     move-result-object p0
 
     .line 55
-    check-cast p0, Lk02;
+    check-cast p0, Lx02;
 
     .line 56
     .line 57
@@ -162,7 +161,7 @@
 
     .line 58
     .line 59
-    invoke-virtual {p0}, Lk02;->a()V
+    invoke-virtual {p0}, Lx02;->a()V
 
     .line 60
     .line 61

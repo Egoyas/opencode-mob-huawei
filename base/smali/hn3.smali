@@ -1,174 +1,145 @@
 .class public final Lhn3;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
 # static fields
-.field public static volatile a:Lhn3;
+.field public static final b:Lnpb;
 
-.field public static final b:Lhn3;
+.field public static final c:Lhn3;
+
+.field public static final d:Lhn3;
+
+
+# instance fields
+.field public a:Li84;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 2
+    .locals 3
 
     .line 1
+    new-instance v0, Lnpb;
+
+    .line 2
+    .line 3
+    const/16 v1, 0x1d
+
+    .line 4
+    .line 5
+    invoke-direct {v0, v1}, Lnpb;-><init>(B)V
+
+    .line 6
+    .line 7
+    .line 8
+    sput-object v0, Lhn3;->b:Lnpb;
+
+    .line 9
+    .line 10
     new-instance v0, Lhn3;
 
-    .line 2
-    .line 3
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
-    .line 4
-    .line 5
-    .line 6
-    sget-object v1, Ljava/util/Collections;->EMPTY_MAP:Ljava/util/Map;
-
-    .line 7
-    .line 8
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 9
-    .line 10
-    .line 11
-    sput-object v0, Lhn3;->b:Lhn3;
-
-    .line 12
-    .line 13
-    return-void
-.end method
-
-.method public static a()Lhn3;
-    .locals 4
-
-    .line 1
-    sget-object v0, Lds8;->c:Lds8;
-
-    .line 2
-    .line 3
-    sget-object v0, Lhn3;->a:Lhn3;
-
-    .line 4
-    .line 5
-    if-nez v0, :cond_3
-
-    .line 6
-    .line 7
-    const-class v1, Lhn3;
-
-    .line 8
-    .line 9
-    monitor-enter v1
-
-    .line 10
-    :try_start_0
-    sget-object v0, Lhn3;->a:Lhn3;
-
     .line 11
     .line 12
-    if-nez v0, :cond_2
+    new-instance v1, Lcj3;
 
     .line 13
     .line 14
-    const-string v0, "getEmptyRegistry"
+    const/4 v2, 0x2
 
     .line 15
-    .line 16
-    sget-object v2, Lfn3;->a:Ljava/lang/Class;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    invoke-direct {v1, v2}, Lcj3;-><init>(B)V
 
+    .line 16
     .line 17
     .line 18
-    const/4 v3, 0x0
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     .line 19
-    if-nez v2, :cond_0
-
     .line 20
     .line 21
-    goto :goto_0
+    iput-object v1, v0, Lhn3;->a:Li84;
 
     .line 22
-    :cond_0
-    :try_start_1
-    invoke-virtual {v2, v0, v3}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
     .line 23
+
     .line 24
     .line 25
-    move-result-object v0
-
     .line 26
-    invoke-virtual {v0, v3, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    sput-object v0, Lhn3;->c:Lhn3;
 
     .line 27
     .line 28
-    .line 29
-    move-result-object v0
+    new-instance v0, Lhn3;
 
+    .line 29
     .line 30
-    check-cast v0, Lhn3;
-    :try_end_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    new-instance v1, Lcj3;
 
     .line 31
     .line 32
-    move-object v3, v0
+    const/4 v2, 0x3
 
     .line 33
-    :catch_0
-    :goto_0
-    if-eqz v3, :cond_1
+    invoke-direct {v1, v2}, Lcj3;-><init>(B)V
 
     .line 34
     .line 35
-    move-object v0, v3
-
     .line 36
-    goto :goto_1
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     .line 37
-    :cond_1
-    :try_start_2
-    sget-object v0, Lhn3;->b:Lhn3;
-
     .line 38
     .line 39
-    :goto_1
-    sput-object v0, Lhn3;->a:Lhn3;
+    iput-object v1, v0, Lhn3;->a:Li84;
 
     .line 40
     .line 41
-    goto :goto_2
 
     .line 42
-    :catchall_0
-    move-exception v0
-
     .line 43
-    goto :goto_3
-
     .line 44
-    :cond_2
-    :goto_2
-    monitor-exit v1
+    sput-object v0, Lhn3;->d:Lhn3;
 
     .line 45
-    return-object v0
-
     .line 46
-    :goto_3
-    monitor-exit v1
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    return-void
+.end method
 
-    .line 47
-    throw v0
 
-    .line 48
-    :cond_3
-    return-object v0
+# virtual methods
+.method public final a(Lgn3;)Z
+    .locals 0
+
+    .line 1
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 2
+    .line 3
+    .line 4
+    iget-object p0, p0, Lhn3;->a:Li84;
+
+    .line 5
+    .line 6
+    invoke-interface {p0, p1}, Li84;->b(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 7
+    .line 8
+    .line 9
+    move-result-object p0
+
+    .line 10
+    check-cast p0, Ljava/lang/Boolean;
+
+    .line 11
+    .line 12
+    invoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    .line 13
+    .line 14
+    .line 15
+    move-result p0
+
+    .line 16
+    return p0
 .end method

@@ -104,6 +104,79 @@
   `a7, c51, am4, c6, cb2` идут через неё и теперь получают null (вызывающие
   проверяют `if-nez`). Реальные ключи прошивка знает — для них поведение
   не меняется.
+- **Диктовка: перевод на облачный распознаватель (Pura 70, API 31)** —
+  on-device путь (`createOnDeviceSpeechRecognizer`, API 33; на прошивке
+  HarmonyOS метод реально существует) упирается в Google TTS
+  (установлен через GBox, GMS = microG): офлайн-пакет распознавания ru-RU
+  не ставится (UI Google TTS не экспортирован, `DownloadActivity`/
+  `DOWNLOAD_LANGUAGE` пакет не скачивает), Soda падает с
+  `LANGUAGE_PACK_ERROR` (код 12) → «Не удалось распознать диктовку (ошибка 12)»
+  (`qs2`/`composer_dictation_recognizer_failed`, ID 0x7f1000b4).
+  Правка: 3 сайта `createOnDeviceSpeechRecognizer(Context)`
+  (`ab.smali` ×2 — проба `checkRecognitionSupport` и основной распознаватель
+  обёртки `ne6`; `mwa.smali` ×1 — второй поток диктовки) заменены на
+  `createSpeechRecognizer(Context)` — тот же контракт, облачное распознавание
+  Google TTS работает через сеть (аккаунт и сеть на устройстве есть;
+  `RECOGNIZE_SPEECH` → `TranscriptionActivity` Google TTS стартует,
+  `LANGUAGE_PACK_ERROR` при облачном пути не возникает). Флаги `e0/f0`
+  (`ne6.c/d`) влияют только на диагностическую строку «onDevice=…», поведение
+  не меняют.
+
+  Две дополнительных правки по итогам тестов на устройстве:
+  - `createSpeechRecognizer(Context)` без компонента резолвит дефолтный
+    системный распознаватель из `Settings.Secure.voice_recognition_service`,
+    которым на Pura 70 оказалась заглушка
+    `com.huawei.hiassistantoversea/.voice.service.FakeRecognitionService`
+    (принимает `startListening`, результатов не возвращает → спиннер → fail).
+    Лечится либо системной настройкой (вне приложения), либо явным
+    `ComponentName` Google TTS. В документации оставлен путь через системную
+    настройку: `adb shell settings put secure voice_recognition_service
+    com.google.android.tts/...GoogleTTSRecognitionService` (обратимо). Как
+    вариант на будущее — перегрузка `createSpeechRecognizer(Context,
+    ComponentName)`.
+  - Даже с облачным распознавателем и биндингом в Google TTS приложение само
+    ставит экстру `android.speech.extra.PREFER_OFFLINE=true` в интент
+    `startListening` (`mf.smali`, метод `v`, сайт у `putExtra(PREFER_OFFLINE)`)
+    — Google TTS выполняет её и включает офлайн-движок Soda без запасного
+    пути в облако → снова `LANGUAGE_PACK_ERROR (12)` («Returning no LP, as
+    MDD does not support locale: ru-RU»). Правка: в `mf.smali:4339` значение
+    `PREFER_OFFLINE` заменено с v7(1) на 0 — `const/4 v7, 0x0` перед
+    `putExtra`. `PARTIAL_RESULTS` (та же v7) не трогается.
+
+  Регрессия от правки `PREFER_OFFLINE` (обнаружена при тестах на устройстве):
+    в методе `mf.v()` регистр `v7` без переназначений проходил сквозным через
+    `PARTIAL_RESULTS` → `PREFER_OFFLINE` → `AUDIO_SOURCE_CHANNEL_COUNT`.
+    Замена v7 на 0 обнуляла и channel count → Google TTS (`kvt.smali`) при
+    канале ≠ 1/2 отбрасывал FD-источник (`EXTRA_AUDIO_SOURCE`), открывал свой
+    микрофон → Huawei HPS глушил его (микрофон занят приложением: лог
+    `[HPS] com.google.android.tts is silenced, not on Recording`) → облако
+    получало тишину и `NO_SPEECH_DETECTED` (0 гипотез). Фикс: в `mf.smali`
+    сразу после `putExtra(PREFER_OFFLINE, false)` восстановлен
+    `const/4 v7, 0x1` — перед блоком `android.speech.extra.AUDIO_SOURCE`;
+    `CHANNEL_COUNT` снова = 1.
+
+  Аудио из пайпа Google TTS на API 31 принимает только из
+    `com.google.recognition.extra.AUDIO_SOURCE`: стандартный
+    `android.speech.extra.AUDIO_SOURCE` (PFD) читается лишь при `cbs.b() == true`,
+    а он возвращает true только на SDK ≥ 32 (Android 12L+); на API 31 ветка
+    чтения пропускается без логов, а fallback-ветка читает FD под ключом
+    `com.google.recognition.extra.*` (AUDIO_SOURCE, CHANNEL_COUNT, SAMPLING_RATE).
+    Правка в `mf.smali` (тот же сайт): помимо стандартных, теперь дублируются
+    экстры `com.google.recognition.extra.AUDIO_SOURCE` (читающий конец пайпа,
+    `pipe[0]`), `AUDIO_SOURCE_CHANNEL_COUNT` = 1 и
+    `AUDIO_SOURCE_SAMPLING_RATE` = 0x3e80 (16000). После правки Google TTS
+    принимает пайп: `ALT.ExtSessionProvider: #audio# create external(PFD)
+    session`, `ALT.PFDAudioSource: open audio source` / `createAudioPfdStream`,
+    свой микрофон не открывает (строк «is silenced» нет), `onStartOfSpeech`/
+    `onEndOfSpeech` срабатывают, облако возвращает `FinalS3RespProcessor:
+    final result, 1 hypothesis` → `#onResults withSpeech: true` — текст диктовки
+    появляется в поле ввода. Связанные факты: `RecognitionSupport.getInstalledOnDeviceLanguages`
+  возвращает локаль устройства (иначе `skb.b()` бросает ps2 до распознавания);
+  репак-заглушка `A31.triggerModelDownload(...,ModelDownloadListener)` вызывает
+  `onError(5)` («Couldn't install the dictation language (5)») — оставлена как
+  есть, т.к. реальная установка пакета на этом устройстве невозможна.
+  Системная настройка `voice_recognition_service` = Google TTS обязательна
+  для этого пути и должна оставаться активной.
 
 ## Проверка
 

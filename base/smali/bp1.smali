@@ -1,767 +1,431 @@
-.class public abstract Lbp1;
-.super Landroid/app/Dialog;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.class public final synthetic Lbp1;
+.super Ljava/lang/Object;
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
-.implements Lys5;
-.implements Lze7;
-.implements Lh67;
-.implements Lgl9;
+.implements Lg84;
 
 
 # instance fields
-.field public X:Lbt5;
+.field public final synthetic X:B
 
-.field public final Y:Lzc8;
-
-.field public final Z:Lfnb;
-
-.field public final c0:Lfnb;
+.field public synthetic Y:Ljp1;
 
 
 # direct methods
-.method public constructor <init>(Landroid/view/ContextThemeWrapper;I)V
-    .locals 4
-
-    .line 1
-    const/4 p2, 0x0
-
-    .line 2
-    invoke-direct {p0, p1, p2}, Landroid/app/Dialog;-><init>(Landroid/content/Context;I)V
-
-    .line 3
-    .line 4
-    .line 5
-    new-instance p1, Lfl9;
-
-    .line 6
-    .line 7
-    new-instance v0, Lb77;
-
-    .line 8
-    .line 9
-    const/16 v1, 0x18
-
-    .line 10
-    .line 11
-    invoke-direct {v0, v1}, Lb77;-><init>(B)V
-
-    .line 12
-    .line 13
-    .line 14
-    iput-object p0, v0, Lb77;->Y:Ljava/lang/Object;
-
-    .line 15
-    .line 16
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 17
-    .line 18
-    .line 19
-    invoke-direct {p1}, Ljava/lang/Object;-><init>()V
-
-    .line 20
-    .line 21
-    .line 22
-    iput-object p0, p1, Lfl9;->a:Lgl9;
-
-    .line 23
-    .line 24
-    iput-object v0, p1, Lfl9;->b:Lb77;
-
-    .line 25
-    .line 26
-    new-instance v0, Lsm9;
-
-    .line 27
-    .line 28
-    const/16 v1, 0xc
-
-    .line 29
-    .line 30
-    invoke-direct {v0, v1}, Lsm9;-><init>(B)V
-
-    .line 31
-    .line 32
-    .line 33
-    iput-object v0, p1, Lfl9;->c:Lsm9;
-
-    .line 34
-    .line 35
-    sget-object v0, Ldm9;->a:[J
-
-    .line 36
-    .line 37
-    new-instance v0, Li47;
-
-    .line 38
-    .line 39
-    invoke-direct {v0}, Li47;-><init>()V
-
-    .line 40
-    .line 41
-    .line 42
-    iput-object v0, p1, Lfl9;->d:Li47;
-
-    .line 43
-    .line 44
-    const/4 v0, 0x1
-
-    .line 45
-    iput-boolean v0, p1, Lfl9;->h:Z
-
-    .line 46
-    .line 47
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 48
-    .line 49
-    .line 50
-    new-instance v1, Lzc8;
-
-    .line 51
-    .line 52
-    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
-
-    .line 53
-    .line 54
-    .line 55
-    iput-object p1, v1, Lzc8;->X:Ljava/lang/Object;
-
-    .line 56
-    .line 57
-    new-instance v2, Lou7;
-
-    .line 58
-    .line 59
-    const/4 v3, 0x5
-
-    .line 60
-    invoke-direct {v2, v3}, Lou7;-><init>(B)V
-
-    .line 61
-    .line 62
-    .line 63
-    iput-object p1, v2, Lou7;->Y:Ljava/lang/Object;
-
-    .line 64
-    .line 65
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 66
-    .line 67
-    .line 68
-    iput-object v2, v1, Lzc8;->Y:Ljava/lang/Object;
-
-    .line 69
-    .line 70
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 71
-    .line 72
-    .line 73
-    iput-object v1, p0, Lbp1;->Y:Lzc8;
-
-    .line 74
-    .line 75
-    new-instance p1, Lap1;
-
-    .line 76
-    .line 77
-    invoke-direct {p1, p2}, Lap1;-><init>(B)V
-
-    .line 78
-    .line 79
-    .line 80
-    iput-object p0, p1, Lap1;->Y:Lbp1;
-
-    .line 81
-    .line 82
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 83
-    .line 84
-    .line 85
-    new-instance p2, Lfnb;
-
-    .line 86
-    .line 87
-    invoke-direct {p2, p1}, Lfnb;-><init>(Lm74;)V
-
-    .line 88
-    .line 89
-    .line 90
-    iput-object p2, p0, Lbp1;->Z:Lfnb;
-
-    .line 91
-    .line 92
-    new-instance p1, Lap1;
-
-    .line 93
-    .line 94
-    invoke-direct {p1, v0}, Lap1;-><init>(B)V
-
-    .line 95
-    .line 96
-    .line 97
-    iput-object p0, p1, Lap1;->Y:Lbp1;
-
-    .line 98
-    .line 99
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 100
-    .line 101
-    .line 102
-    new-instance p2, Lfnb;
-
-    .line 103
-    .line 104
-    invoke-direct {p2, p1}, Lfnb;-><init>(Lm74;)V
-
-    .line 105
-    .line 106
-    .line 107
-    iput-object p2, p0, Lbp1;->c0:Lfnb;
-
-    .line 108
-    .line 109
-    return-void
-.end method
-
-.method public static final d(Lbp1;)V
+.method public synthetic constructor <init>(B)V
     .locals 0
 
     .line 1
-    invoke-super {p0}, Landroid/app/Dialog;->onBackPressed()V
+    iput-byte p1, p0, Lbp1;->X:B
 
     .line 2
     .line 3
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
     .line 4
+    .line 5
+    .line 6
     return-void
 .end method
 
 
 # virtual methods
-.method public final a()Lbt5;
-    .locals 2
+.method public final a()Ljava/lang/Object;
+    .locals 5
 
     .line 1
-    iget-object v0, p0, Lbp1;->X:Lbt5;
+    iget-byte v0, p0, Lbp1;->X:B
 
     .line 2
     .line 3
-    if-nez v0, :cond_0
+    iget-object p0, p0, Lbp1;->Y:Ljp1;
 
     .line 4
     .line 5
-    new-instance v0, Lbt5;
+    packed-switch v0, :pswitch_data_0
 
     .line 6
     .line 7
-    const/4 v1, 0x1
-
     .line 8
-    invoke-direct {v0, p0, v1}, Lbt5;-><init>(Lys5;Z)V
+    new-instance v0, Lgg7;
 
     .line 9
     .line 10
+    new-instance v1, Lap1;
+
     .line 11
-    iput-object v0, p0, Lbp1;->X:Lbt5;
-
     .line 12
-    .line 13
-    :cond_0
-    return-object v0
-.end method
-
-.method public final addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-    .locals 0
-
-    .line 1
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 2
-    .line 3
-    .line 4
-    invoke-virtual {p0}, Lbp1;->c()V
-
-    .line 5
-    .line 6
-    .line 7
-    invoke-super {p0, p1, p2}, Landroid/app/Dialog;->addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 8
-    .line 9
-    .line 10
-    return-void
-.end method
-
-.method public final b()Lye7;
-    .locals 0
-
-    .line 1
-    iget-object p0, p0, Lbp1;->c0:Lfnb;
-
-    .line 2
-    .line 3
-    invoke-virtual {p0}, Lfnb;->getValue()Ljava/lang/Object;
-
-    .line 4
-    .line 5
-    .line 6
-    move-result-object p0
-
-    .line 7
-    check-cast p0, Lye7;
-
-    .line 8
-    .line 9
-    return-object p0
-.end method
-
-.method public final c()V
-    .locals 2
-
-    .line 1
-    invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
-
-    .line 2
-    .line 3
-    .line 4
-    move-result-object v0
-
-    .line 5
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 6
-    .line 7
-    .line 8
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
-
-    .line 9
-    .line 10
-    .line 11
-    move-result-object v0
-
-    .line 12
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-direct {v1}, Lap1;-><init>()V
 
     .line 13
     .line 14
     .line 15
-    const v1, 0x7f0902df
+    iput-object p0, v1, Lap1;->Y:Ljp1;
 
     .line 16
     .line 17
-    .line 18
-    invoke-virtual {v0, v1, p0}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
+    .line 18
     .line 19
     .line 20
-    .line 21
-    invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
+    invoke-direct {v0, v1}, Lgg7;-><init>(Ljava/lang/Runnable;)V
 
+    .line 21
     .line 22
     .line 23
+    invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
+
     .line 24
-    move-result-object v0
-
     .line 25
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
     .line 26
-    .line 27
-    .line 28
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v1
 
+    .line 27
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    .line 28
     .line 29
     .line 30
+    move-result-object v2
+
     .line 31
-    move-result-object v0
+    invoke-static {v1, v2}, Lef5;->a0(Ljava/lang/Object;Ljava/lang/Object;)Z
 
     .line 32
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
     .line 33
     .line 34
+    move-result v1
+
     .line 35
-    const v1, 0x7f0902e1
+    if-nez v1, :cond_0
 
     .line 36
     .line 37
-    .line 38
-    invoke-virtual {v0, v1, p0}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+    new-instance v1, Landroid/os/Handler;
 
+    .line 38
     .line 39
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
     .line 40
     .line 41
-    invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
-
     .line 42
+    move-result-object v2
+
     .line 43
+    invoke-direct {v1, v2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
     .line 44
-    move-result-object v0
-
     .line 45
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
     .line 46
+    new-instance v2, Lfm;
+
     .line 47
     .line 48
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    const/16 v3, 0x12
 
     .line 49
     .line 50
+    invoke-direct {v2, v3}, Lfm;-><init>(B)V
+
     .line 51
-    move-result-object v0
-
     .line 52
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
     .line 53
+    iput-object p0, v2, Lfm;->Y:Ljava/lang/Object;
+
     .line 54
     .line 55
-    const v1, 0x7f0902e2
+    iput-object v0, v2, Lfm;->Z:Ljava/lang/Object;
 
     .line 56
     .line 57
-    .line 58
-    invoke-virtual {v0, v1, p0}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
+    .line 58
     .line 59
     .line 60
-    .line 61
-    invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
+    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
+    .line 61
     .line 62
     .line 63
+    goto :goto_0
+
     .line 64
-    move-result-object v0
+    :cond_0
+    iget-object v1, p0, Ljp1;->X:Llu5;
 
     .line 65
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
     .line 66
+    new-instance v2, Lcp1;
+
     .line 67
     .line 68
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    const/4 v3, 0x0
 
     .line 69
+    invoke-direct {v2, v3}, Lcp1;-><init>(B)V
+
     .line 70
     .line 71
-    move-result-object v0
-
     .line 72
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    iput-object v0, v2, Lcp1;->Y:Ljava/lang/Object;
 
     .line 73
     .line 74
-    .line 75
-    const v1, 0x7f0902e0
+    iput-object p0, v2, Lcp1;->Z:Ljava/lang/Object;
 
+    .line 75
     .line 76
+
     .line 77
     .line 78
-    invoke-virtual {v0, v1, p0}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
-
     .line 79
+    invoke-virtual {v1, v2}, Llu5;->a(Lhu5;)V
+
     .line 80
     .line 81
-    return-void
-.end method
+    .line 82
+    :goto_0
+    return-object v0
 
-.method public final f()Lou7;
-    .locals 0
+    .line 83
+    :pswitch_0
+    new-instance v0, Lxr9;
 
-    .line 1
-    iget-object p0, p0, Lbp1;->Y:Lzc8;
+    .line 84
+    .line 85
+    invoke-virtual {p0}, Landroid/app/Activity;->getApplication()Landroid/app/Application;
 
-    .line 2
-    .line 3
-    iget-object p0, p0, Lzc8;->Y:Ljava/lang/Object;
-
-    .line 4
-    .line 5
-    check-cast p0, Lou7;
-
-    .line 6
-    .line 7
-    return-object p0
-.end method
-
-.method public final g()Lbt5;
-    .locals 0
-
-    .line 1
-    invoke-virtual {p0}, Lbp1;->a()Lbt5;
-
-    .line 2
-    .line 3
-    .line 4
-    move-result-object p0
-
-    .line 5
-    return-object p0
-.end method
-
-.method public final getNavigationEventDispatcher()Lg67;
-    .locals 0
-
-    .line 1
-    invoke-virtual {p0}, Lbp1;->b()Lye7;
-
-    .line 2
-    .line 3
-    .line 4
-    move-result-object p0
-
-    .line 5
-    invoke-virtual {p0}, Lye7;->b()Lwe7;
-
-    .line 6
-    .line 7
-    .line 8
-    move-result-object p0
-
-    .line 9
-    iget-object p0, p0, Lwe7;->c:Lg67;
-
-    .line 10
-    .line 11
-    return-object p0
-.end method
-
-.method public final onBackPressed()V
-    .locals 0
-
-    .line 1
-    iget-object p0, p0, Lbp1;->Z:Lfnb;
-
-    .line 2
-    .line 3
-    invoke-virtual {p0}, Lfnb;->getValue()Ljava/lang/Object;
-
-    .line 4
-    .line 5
-    .line 6
-    move-result-object p0
-
-    .line 7
-    check-cast p0, Ljv2;
-
-    .line 8
-    .line 9
-    invoke-virtual {p0}, Ln67;->a()V
-
-    .line 10
-    .line 11
-    .line 12
-    return-void
-.end method
-
-.method public final onCreate(Landroid/os/Bundle;)V
-    .locals 2
-
-    .line 1
-    invoke-super {p0, p1}, Landroid/app/Dialog;->onCreate(Landroid/os/Bundle;)V
-
-    .line 2
-    .line 3
-    .line 4
-    invoke-virtual {p0}, Lbp1;->b()Lye7;
-
-    .line 5
-    .line 6
-    .line 7
-    move-result-object v0
-
-    .line 8
-    invoke-static {}, Lrepack/BackStub;->getDispatcher()Landroid/window/OnBackInvokedDispatcher;
-
-    .line 9
-    .line 10
-    .line 11
+    .line 86
+    .line 87
+    .line 88
     move-result-object v1
 
-    .line 12
-    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    .line 89
+    invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
-    .line 13
-    .line 14
-    .line 15
-    invoke-virtual {v0, v1}, Lye7;->c(Landroid/window/OnBackInvokedDispatcher;)V
+    .line 90
+    .line 91
+    .line 92
+    move-result-object v2
 
-    .line 16
-    .line 17
-    .line 18
-    iget-object v0, p0, Lbp1;->Y:Lzc8;
+    .line 93
+    const/4 v3, 0x0
 
-    .line 19
-    .line 20
-    invoke-virtual {v0, p1}, Lzc8;->g(Landroid/os/Bundle;)V
+    .line 94
+    if-eqz v2, :cond_1
 
-    .line 21
-    .line 22
-    .line 23
-    invoke-virtual {p0}, Lbp1;->a()Lbt5;
+    .line 95
+    .line 96
+    invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
-    .line 24
-    .line 25
-    .line 26
+    .line 97
+    .line 98
+    .line 99
+    move-result-object v2
+
+    .line 100
+    invoke-virtual {v2}, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;
+
+    .line 101
+    .line 102
+    .line 103
+    move-result-object v2
+
+    .line 104
+    goto :goto_1
+
+    .line 105
+    :cond_1
+    move-object v2, v3
+
+    .line 106
+    :goto_1
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    .line 107
+    .line 108
+    .line 109
+    invoke-virtual {p0}, Ljp1;->f()Lzg7;
+
+    .line 110
+    .line 111
+    .line 112
+    move-result-object v4
+
+    .line 113
+    iput-object v4, v0, Lxr9;->e:Lzg7;
+
+    .line 114
+    .line 115
+    invoke-virtual {p0}, Ljp1;->g()Llu5;
+
+    .line 116
+    .line 117
+    .line 118
     move-result-object p0
 
-    .line 27
-    sget-object p1, Lks5;->ON_CREATE:Lks5;
+    .line 119
+    iput-object p0, v0, Lxr9;->d:Llu5;
 
-    .line 28
-    .line 29
-    invoke-virtual {p0, p1}, Lbt5;->d(Lks5;)V
+    .line 120
+    .line 121
+    iput-object v2, v0, Lxr9;->c:Landroid/os/Bundle;
 
-    .line 30
-    .line 31
-    .line 32
-    return-void
-.end method
+    .line 122
+    .line 123
+    iput-object v1, v0, Lxr9;->a:Landroid/app/Application;
 
-.method public final onSaveInstanceState()Landroid/os/Bundle;
-    .locals 1
+    .line 124
+    .line 125
+    if-eqz v1, :cond_2
 
-    .line 1
-    invoke-super {p0}, Landroid/app/Dialog;->onSaveInstanceState()Landroid/os/Bundle;
+    .line 126
+    .line 127
+    sget-object p0, Lmzc;->c:Lmzc;
 
-    .line 2
-    .line 3
-    .line 4
-    move-result-object v0
+    .line 128
+    .line 129
+    if-nez p0, :cond_3
 
-    .line 5
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    .line 130
+    .line 131
+    new-instance p0, Lmzc;
 
-    .line 6
-    .line 7
-    .line 8
-    iget-object p0, p0, Lbp1;->Y:Lzc8;
+    .line 132
+    .line 133
+    invoke-direct {p0, v1}, Lmzc;-><init>(Landroid/app/Application;)V
 
-    .line 9
-    .line 10
-    invoke-virtual {p0, v0}, Lzc8;->i(Landroid/os/Bundle;)V
+    .line 134
+    .line 135
+    .line 136
+    sput-object p0, Lmzc;->c:Lmzc;
 
-    .line 11
-    .line 12
-    .line 13
+    .line 137
+    .line 138
+    goto :goto_2
+
+    .line 139
+    :cond_2
+    new-instance p0, Lmzc;
+
+    .line 140
+    .line 141
+    invoke-direct {p0, v3}, Lmzc;-><init>(Landroid/app/Application;)V
+
+    .line 142
+    .line 143
+    .line 144
+    :cond_3
+    :goto_2
+    iput-object p0, v0, Lxr9;->b:Lmzc;
+
+    .line 145
+    .line 146
+
+    .line 147
+    .line 148
+    .line 149
     return-object v0
-.end method
 
-.method public final onStart()V
-    .locals 1
+    .line 150
+    :pswitch_1
+    new-instance v0, Lwv2;
 
-    .line 1
-    invoke-super {p0}, Landroid/app/Dialog;->onStart()V
+    .line 151
+    .line 152
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    .line 2
-    .line 3
-    .line 4
-    invoke-virtual {p0}, Lbp1;->a()Lbt5;
+    .line 153
+    .line 154
+    .line 155
+    invoke-virtual {p0}, Ljp1;->getNavigationEventDispatcher()Lw77;
 
-    .line 5
-    .line 6
-    .line 7
+    .line 156
+    .line 157
+    .line 158
     move-result-object p0
 
-    .line 8
-    sget-object v0, Lks5;->ON_RESUME:Lks5;
+    .line 159
+    invoke-virtual {p0, v0}, Lw77;->b(Ld87;)V
 
-    .line 9
-    .line 10
-    invoke-virtual {p0, v0}, Lbt5;->d(Lks5;)V
+    .line 160
+    .line 161
+    .line 162
+    return-object v0
 
-    .line 11
-    .line 12
-    .line 13
-    return-void
-.end method
+    .line 163
+    :pswitch_2
+    new-instance v0, Lf84;
 
-.method public final onStop()V
-    .locals 2
+    .line 164
+    .line 165
+    iget-object p0, p0, Ljp1;->e0:Lhp1;
 
-    .line 1
-    invoke-virtual {p0}, Lbp1;->a()Lbt5;
+    .line 166
+    .line 167
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    .line 2
-    .line 3
-    .line 4
-    move-result-object v0
+    .line 168
+    .line 169
+    .line 170
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    .line 5
-    sget-object v1, Lks5;->ON_DESTROY:Lks5;
+    .line 171
+    .line 172
+    .line 173
+    new-instance p0, Ljava/lang/Object;
 
-    .line 6
-    .line 7
-    invoke-virtual {v0, v1}, Lbt5;->d(Lks5;)V
+    .line 174
+    .line 175
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 8
-    .line 9
-    .line 10
-    const/4 v0, 0x0
+    .line 176
+    .line 177
+    .line 178
+    iput-object p0, v0, Lf84;->a:Ljava/lang/Object;
 
-    .line 11
-    iput-object v0, p0, Lbp1;->X:Lbt5;
+    .line 179
+    .line 180
+    new-instance p0, Ljava/util/ArrayList;
 
-    .line 12
-    .line 13
-    invoke-super {p0}, Landroid/app/Dialog;->onStop()V
+    .line 181
+    .line 182
+    invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 14
-    .line 15
-    .line 16
-    return-void
-.end method
+    .line 183
+    .line 184
+    .line 185
+    iput-object p0, v0, Lf84;->c:Ljava/util/ArrayList;
 
-.method public final setContentView(I)V
-    .locals 0
+    .line 186
+    .line 187
 
-    .line 11
-    invoke-virtual {p0}, Lbp1;->c()V
+    .line 188
+    .line 189
+    .line 190
+    return-object v0
 
-    .line 12
-    invoke-super {p0, p1}, Landroid/app/Dialog;->setContentView(I)V
+    .line 191
+    :pswitch_3
+    invoke-virtual {p0}, Ljp1;->reportFullyDrawn()V
 
-    return-void
-.end method
+    .line 192
+    .line 193
+    .line 194
+    sget-object p0, Lisc;->a:Lisc;
 
-.method public final setContentView(Landroid/view/View;)V
-    .locals 0
+    .line 195
+    .line 196
+    return-object p0
 
-    .line 1
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 2
-    .line 3
-    .line 4
-    invoke-virtual {p0}, Lbp1;->c()V
-
-    .line 5
-    .line 6
-    .line 7
-    invoke-super {p0, p1}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
-
-    .line 8
-    .line 9
-    .line 10
-    return-void
-.end method
-
-.method public final setContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-    .locals 0
-
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 13
-    invoke-virtual {p0}, Lbp1;->c()V
-
-    .line 14
-    invoke-super {p0, p1, p2}, Landroid/app/Dialog;->setContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    return-void
+    .line 197
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_3
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

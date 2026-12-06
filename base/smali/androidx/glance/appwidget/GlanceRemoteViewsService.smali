@@ -1,10 +1,10 @@
 .class public Landroidx/glance/appwidget/GlanceRemoteViewsService;
 .super Landroid/widget/RemoteViewsService;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
 # static fields
-.field public static final X:Lw29;
+.field public static final X:Lgh1;
 
 
 # direct methods
@@ -12,7 +12,7 @@
     .locals 2
 
     .line 1
-    new-instance v0, Lw29;
+    new-instance v0, Lgh1;
 
     .line 2
     .line 3
@@ -30,16 +30,15 @@
     .line 9
     .line 10
     .line 11
-    iput-object v1, v0, Lw29;->a:Ljava/util/LinkedHashMap;
+    iput-object v1, v0, Lgh1;->a:Ljava/util/LinkedHashMap;
 
     .line 12
     .line 13
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 14
     .line 15
     .line 16
-    sput-object v0, Landroidx/glance/appwidget/GlanceRemoteViewsService;->X:Lw29;
+    sput-object v0, Landroidx/glance/appwidget/GlanceRemoteViewsService;->X:Lgh1;
 
     .line 17
     .line 18
@@ -134,7 +133,7 @@
 
     .line 34
     .line 35
-    new-instance v0, Ldf4;
+    new-instance v0, Lwf4;
 
     .line 36
     .line 37
@@ -143,23 +142,22 @@
     .line 38
     .line 39
     .line 40
-    iput-object p0, v0, Ldf4;->a:Landroidx/glance/appwidget/GlanceRemoteViewsService;
+    iput-object p0, v0, Lwf4;->a:Landroidx/glance/appwidget/GlanceRemoteViewsService;
 
     .line 41
     .line 42
-    iput v1, v0, Ldf4;->b:I
+    iput v1, v0, Lwf4;->b:I
 
     .line 43
     .line 44
-    iput v3, v0, Ldf4;->c:I
+    iput v3, v0, Lwf4;->c:I
 
     .line 45
     .line 46
-    iput-object p1, v0, Ldf4;->d:Ljava/lang/String;
+    iput-object p1, v0, Lwf4;->d:Ljava/lang/String;
 
     .line 47
     .line 48
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 49
     .line 50
@@ -172,7 +170,7 @@
 
     .line 53
     .line 54
-    invoke-static {p0}, Lub3;->h(Ljava/lang/String;)V
+    invoke-static {p0}, Lfc3;->i(Ljava/lang/String;)V
 
     .line 55
     .line 56
@@ -185,7 +183,7 @@
 
     .line 59
     .line 60
-    invoke-static {p0}, Lub3;->h(Ljava/lang/String;)V
+    invoke-static {p0}, Lfc3;->i(Ljava/lang/String;)V
 
     .line 61
     .line 62
@@ -198,7 +196,7 @@
 
     .line 65
     .line 66
-    invoke-static {p0}, Lub3;->h(Ljava/lang/String;)V
+    invoke-static {p0}, Lfc3;->i(Ljava/lang/String;)V
 
     .line 67
     .line 68
@@ -211,7 +209,7 @@
 
     .line 71
     .line 72
-    invoke-static {p0}, Lub3;->n(Ljava/lang/String;)V
+    invoke-static {p0}, Lfc3;->n(Ljava/lang/String;)V
 
     .line 73
     .line 74

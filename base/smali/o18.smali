@@ -1,6 +1,6 @@
 .class public final Lo18;
-.super Lsg6;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.super Lgi6;
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
 # static fields
@@ -25,7 +25,7 @@
     const/4 v3, 0x0
 
     .line 6
-    invoke-direct {v0, v3, v1, v2}, Lsg6;-><init>(III)V
+    invoke-direct {v0, v3, v1, v2}, Lgi6;-><init>(III)V
 
     .line 7
     .line 8
@@ -39,14 +39,14 @@
 
 
 # virtual methods
-.method public final a(Lyg1;Ll20;Ls9b;Lcc6;Lh28;)V
+.method public final a(Ljh1;Lo20;Lsgb;Lod6;Lh28;)V
     .locals 6
 
     .line 1
     const/4 p0, 0x1
 
     .line 2
-    invoke-virtual {p1, p0}, Lyg1;->f(I)Ljava/lang/Object;
+    invoke-virtual {p1, p0}, Ljh1;->f(I)Ljava/lang/Object;
 
     .line 3
     .line 4
@@ -54,14 +54,14 @@
     move-result-object v0
 
     .line 6
-    check-cast v0, Lp9b;
+    check-cast v0, Lpgb;
 
     .line 7
     .line 8
     const/4 v1, 0x0
 
     .line 9
-    invoke-virtual {p1, v1}, Lyg1;->f(I)Ljava/lang/Object;
+    invoke-virtual {p1, v1}, Ljh1;->f(I)Ljava/lang/Object;
 
     .line 10
     .line 11
@@ -69,14 +69,14 @@
     move-result-object v2
 
     .line 13
-    check-cast v2, La94;
+    check-cast v2, Lu94;
 
     .line 14
     .line 15
     const/4 v3, 0x2
 
     .line 16
-    invoke-virtual {p1, v3}, Lyg1;->f(I)Ljava/lang/Object;
+    invoke-virtual {p1, v3}, Ljh1;->f(I)Ljava/lang/Object;
 
     .line 17
     .line 18
@@ -84,11 +84,11 @@
     move-result-object p1
 
     .line 20
-    check-cast p1, Lds3;
+    check-cast p1, Lus3;
 
     .line 21
     .line 22
-    invoke-virtual {v0}, Lp9b;->h()Ls9b;
+    invoke-virtual {v0}, Lpgb;->h()Lsgb;
 
     .line 23
     .line 24
@@ -101,7 +101,7 @@
     .line 27
     .line 28
     :try_start_0
-    new-instance v4, Lw95;
+    new-instance v4, Lhb5;
 
     .line 29
     .line 30
@@ -109,20 +109,19 @@
 
     .line 31
     .line 32
-    invoke-direct {v4, v5}, Lw95;-><init>(B)V
+    invoke-direct {v4, v5}, Lhb5;-><init>(B)V
 
     .line 33
     .line 34
     .line 35
-    iput-object p5, v4, Lw95;->Y:Ljava/lang/Object;
+    iput-object p5, v4, Lhb5;->Y:Ljava/lang/Object;
 
     .line 36
     .line 37
-    iput-object p3, v4, Lw95;->Z:Ljava/lang/Object;
+    iput-object p3, v4, Lhb5;->Z:Ljava/lang/Object;
 
     .line 38
     .line 39
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 40
     .line 41
@@ -142,11 +141,11 @@
 
     .line 46
     :goto_0
-    iget-object p5, p1, Lds3;->l:Lj28;
+    iget-object p5, p1, Lus3;->t:Lj28;
 
     .line 47
     .line 48
-    invoke-virtual {p5}, Lj28;->v0()Z
+    invoke-virtual {p5}, Lj28;->L()Z
 
     .line 49
     .line 50
@@ -162,29 +161,29 @@
 
     .line 55
     .line 56
-    invoke-static {p5}, Lbw1;->a(Ljava/lang/String;)V
+    invoke-static {p5}, Lrw1;->a(Ljava/lang/String;)V
 
     .line 57
     .line 58
     .line 59
     :cond_1
-    iget-object p1, p1, Lds3;->k:Lj28;
+    iget-object p1, p1, Lus3;->s:Lj28;
 
     .line 60
     .line 61
-    invoke-virtual {p1, p2, v3, p4, v4}, Lj28;->u0(Ll20;Ls9b;Lcc6;Lh28;)V
+    invoke-virtual {p1, p2, v3, p4, v4}, Lj28;->K(Lo20;Lsgb;Lod6;Lh28;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     .line 62
     .line 63
     .line 64
-    invoke-virtual {v3, p0}, Ls9b;->f(Z)V
+    invoke-virtual {v3, p0}, Lsgb;->f(Z)V
 
     .line 65
     .line 66
     .line 67
-    invoke-virtual {p3}, Ls9b;->d()V
+    invoke-virtual {p3}, Lsgb;->d()V
 
     .line 68
     .line 69
@@ -194,7 +193,7 @@
     .line 71
     .line 72
     .line 73
-    invoke-virtual {v0, v2}, Lp9b;->a(La94;)I
+    invoke-virtual {v0, v2}, Lpgb;->a(Lu94;)I
 
     .line 74
     .line 75
@@ -202,12 +201,12 @@
     move-result p0
 
     .line 77
-    invoke-virtual {p3, v0, p0}, Ls9b;->A(Lp9b;I)V
+    invoke-virtual {p3, v0, p0}, Lsgb;->A(Lpgb;I)V
 
     .line 78
     .line 79
     .line 80
-    invoke-virtual {p3}, Ls9b;->l()V
+    invoke-virtual {p3}, Lsgb;->l()V
 
     .line 81
     .line 82
@@ -216,7 +215,7 @@
 
     .line 84
     :goto_1
-    invoke-virtual {v3, v1}, Ls9b;->f(Z)V
+    invoke-virtual {v3, v1}, Lsgb;->f(Z)V
 
     .line 85
     .line 86

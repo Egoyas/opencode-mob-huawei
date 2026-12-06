@@ -1,6 +1,6 @@
 .class public final Lya8;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
 .implements Landroid/view/Choreographer$FrameCallback;
@@ -11,7 +11,7 @@
 
 .field public static Y:Z
 
-.field public static final Z:Lec;
+.field public static final Z:Lic;
 
 .field public static c0:Lza8;
 
@@ -36,7 +36,7 @@
 
     .line 7
     .line 8
-    new-instance v0, Lec;
+    new-instance v0, Lic;
 
     .line 9
     .line 10
@@ -45,7 +45,7 @@
     .line 11
     .line 12
     .line 13
-    sput-object v0, Lya8;->Z:Lec;
+    sput-object v0, Lya8;->Z:Lic;
 
     .line 14
     .line 15
@@ -113,7 +113,7 @@
     div-double/2addr v2, v4
 
     .line 23
-    sget-object v4, Lya8;->Z:Lec;
+    sget-object v4, Lya8;->Z:Lic;
 
     .line 24
     .line 25
@@ -128,7 +128,7 @@
     add-double/2addr v5, v2
 
     .line 30
-    iget-object v7, v4, Lec;->c:Ljava/io/Serializable;
+    iget-object v7, v4, Lic;->c:Ljava/io/Serializable;
 
     .line 31
     .line 32
@@ -136,11 +136,11 @@
 
     .line 33
     .line 34
-    iget-wide v8, v4, Lec;->a:D
+    iget-wide v8, v4, Lic;->a:D
 
     .line 35
     .line 36
-    iget-wide v10, v4, Lec;->b:D
+    iget-wide v10, v4, Lic;->b:D
 
     .line 37
     .line 38
@@ -152,18 +152,18 @@
     move-result-object v12
 
     .line 42
-    iput-object v12, v4, Lec;->c:Ljava/io/Serializable;
+    iput-object v12, v4, Lic;->c:Ljava/io/Serializable;
 
     .line 43
     .line 44
     sub-double/2addr v5, v2
 
     .line 45
-    iput-wide v5, v4, Lec;->a:D
+    iput-wide v5, v4, Lic;->a:D
 
     .line 46
     .line 47
-    iput-wide v2, v4, Lec;->b:D
+    iput-wide v2, v4, Lic;->b:D
 
     .line 48
     .line 49
@@ -260,7 +260,6 @@
 
     .line 95
     .line 96
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 97
     .line 98
@@ -397,7 +396,7 @@
 
     .line 158
     .line 159
-    invoke-static {v8, v9}, Lkk6;->R(D)I
+    invoke-static {v8, v9}, Lzl6;->t0(D)I
 
     .line 160
     .line 161
@@ -535,7 +534,7 @@
 
     .line 222
     .line 223
-    invoke-static {v2, v3}, Lkk6;->R(D)I
+    invoke-static {v2, v3}, Lzl6;->t0(D)I
 
     .line 224
     .line 225
@@ -543,7 +542,7 @@
     move-result v2
 
     .line 227
-    sget-object v3, Ltj5;->a:Ljava/net/URL;
+    sget-object v3, Lel5;->a:Ljava/net/URL;
 
     .line 228
     .line 229
@@ -555,7 +554,7 @@
     move-result-object v3
 
     .line 233
-    new-instance v4, Lw68;
+    new-instance v4, Lu68;
 
     .line 234
     .line 235
@@ -563,7 +562,7 @@
 
     .line 236
     .line 237
-    invoke-direct {v4, v6, v3}, Lw68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {v4, v6, v3}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     .line 238
     .line 239
@@ -583,16 +582,16 @@
     move-result-object v2
 
     .line 247
-    new-instance v3, Lw68;
+    new-instance v3, Lu68;
 
     .line 248
     .line 249
-    invoke-direct {v3, v5, v2}, Lw68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {v3, v5, v2}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     .line 250
     .line 251
     .line 252
-    filled-new-array {v4, v3}, [Lw68;
+    filled-new-array {v4, v3}, [Lu68;
 
     .line 253
     .line 254
@@ -600,7 +599,7 @@
     move-result-object v2
 
     .line 256
-    invoke-static {v2}, Lki6;->X0([Lw68;)Ljava/util/Map;
+    invoke-static {v2}, Lzj6;->U0([Lu68;)Ljava/util/Map;
 
     .line 257
     .line 258
@@ -612,7 +611,7 @@
 
     .line 261
     .line 262
-    invoke-static {v3, v2}, Ltj5;->e(Ljava/lang/String;Ljava/util/Map;)V
+    invoke-static {v3, v2}, Lel5;->e(Ljava/lang/String;Ljava/util/Map;)V
 
     .line 263
     .line 264
@@ -645,7 +644,7 @@
 
     .line 279
     :cond_8
-    sget-object v2, Ltj5;->a:Ljava/net/URL;
+    sget-object v2, Lel5;->a:Ljava/net/URL;
 
     .line 280
     .line 281
@@ -661,11 +660,11 @@
     move-result-object v2
 
     .line 287
-    new-instance v9, Lw68;
+    new-instance v9, Lu68;
 
     .line 288
     .line 289
-    invoke-direct {v9, v5, v2}, Lw68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {v9, v5, v2}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     .line 290
     .line 291
@@ -686,7 +685,7 @@
     move-result-object v2
 
     .line 300
-    new-instance v10, Lw68;
+    new-instance v10, Lu68;
 
     .line 301
     .line 302
@@ -694,7 +693,7 @@
 
     .line 303
     .line 304
-    invoke-direct {v10, v3, v2}, Lw68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {v10, v3, v2}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     .line 305
     .line 306
@@ -707,7 +706,7 @@
 
     .line 310
     .line 311
-    invoke-static {v2, v3}, Lkk6;->R(D)I
+    invoke-static {v2, v3}, Lzl6;->t0(D)I
 
     .line 312
     .line 313
@@ -723,7 +722,7 @@
     move-result-object v2
 
     .line 319
-    new-instance v11, Lw68;
+    new-instance v11, Lu68;
 
     .line 320
     .line 321
@@ -731,7 +730,7 @@
 
     .line 322
     .line 323
-    invoke-direct {v11, v3, v2}, Lw68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {v11, v3, v2}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     .line 324
     .line 325
@@ -752,7 +751,7 @@
     move-result-object v2
 
     .line 334
-    new-instance v12, Lw68;
+    new-instance v12, Lu68;
 
     .line 335
     .line 336
@@ -760,7 +759,7 @@
 
     .line 337
     .line 338
-    invoke-direct {v12, v3, v2}, Lw68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {v12, v3, v2}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     .line 339
     .line 340
@@ -773,7 +772,7 @@
 
     .line 344
     .line 345
-    invoke-static {v2, v3}, Lkk6;->R(D)I
+    invoke-static {v2, v3}, Lzl6;->t0(D)I
 
     .line 346
     .line 347
@@ -789,7 +788,7 @@
     move-result-object v2
 
     .line 353
-    new-instance v13, Lw68;
+    new-instance v13, Lu68;
 
     .line 354
     .line 355
@@ -797,7 +796,7 @@
 
     .line 356
     .line 357
-    invoke-direct {v13, v3, v2}, Lw68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {v13, v3, v2}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     .line 358
     .line 359
@@ -818,7 +817,7 @@
     move-result-object v2
 
     .line 368
-    new-instance v14, Lw68;
+    new-instance v14, Lu68;
 
     .line 369
     .line 370
@@ -826,7 +825,7 @@
 
     .line 371
     .line 372
-    invoke-direct {v14, v3, v2}, Lw68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {v14, v3, v2}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     .line 373
     .line 374
@@ -851,7 +850,7 @@
     move-result-object v2
 
     .line 385
-    new-instance v15, Lw68;
+    new-instance v15, Lu68;
 
     .line 386
     .line 387
@@ -859,7 +858,7 @@
 
     .line 388
     .line 389
-    invoke-direct {v15, v3, v2}, Lw68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {v15, v3, v2}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     .line 390
     .line 391
@@ -884,7 +883,7 @@
     move-result-object v2
 
     .line 402
-    new-instance v3, Lw68;
+    new-instance v3, Lu68;
 
     .line 403
     .line 404
@@ -892,7 +891,7 @@
 
     .line 405
     .line 406
-    invoke-direct {v3, v4, v2}, Lw68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {v3, v4, v2}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     .line 407
     .line 408
@@ -920,7 +919,7 @@
     move-result-object v2
 
     .line 420
-    new-instance v4, Lw68;
+    new-instance v4, Lu68;
 
     .line 421
     .line 422
@@ -928,7 +927,7 @@
 
     .line 423
     .line 424
-    invoke-direct {v4, v5, v2}, Lw68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {v4, v5, v2}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     .line 425
     .line 426
@@ -941,7 +940,7 @@
 
     .line 430
     .line 431
-    invoke-static {v5, v6}, Lkk6;->R(D)I
+    invoke-static {v5, v6}, Lzl6;->t0(D)I
 
     .line 432
     .line 433
@@ -957,7 +956,7 @@
     move-result-object v2
 
     .line 439
-    new-instance v5, Lw68;
+    new-instance v5, Lu68;
 
     .line 440
     .line 441
@@ -965,7 +964,7 @@
 
     .line 442
     .line 443
-    invoke-direct {v5, v6, v2}, Lw68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-direct {v5, v6, v2}, Lu68;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
     .line 444
     .line 445
@@ -982,7 +981,7 @@
 
     .line 451
     .line 452
-    filled-new-array/range {v9 .. v18}, [Lw68;
+    filled-new-array/range {v9 .. v18}, [Lu68;
 
     .line 453
     .line 454
@@ -990,7 +989,7 @@
     move-result-object v2
 
     .line 456
-    invoke-static {v2}, Lki6;->X0([Lw68;)Ljava/util/Map;
+    invoke-static {v2}, Lzj6;->U0([Lu68;)Ljava/util/Map;
 
     .line 457
     .line 458
@@ -1002,7 +1001,7 @@
 
     .line 461
     .line 462
-    invoke-static {v3, v2}, Ltj5;->e(Ljava/lang/String;Ljava/util/Map;)V
+    invoke-static {v3, v2}, Lel5;->e(Ljava/lang/String;Ljava/util/Map;)V
 
     .line 463
     .line 464

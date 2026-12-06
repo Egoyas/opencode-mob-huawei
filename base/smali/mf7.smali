@@ -1,111 +1,84 @@
 .class public final Lmf7;
-.super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.super Ly07;
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
-
-# static fields
-.field public static final b:Lsm3;
-
-.field public static final c:Lmf7;
-
-.field public static final d:Lmf7;
+# interfaces
+.implements Lrm5;
 
 
 # instance fields
-.field public a:Lm74;
+.field public n0:Li84;
+
+.field public o0:Z
 
 
-# direct methods
-.method static constructor <clinit>()V
-    .locals 3
+# virtual methods
+.method public final c1()Z
+    .locals 0
 
     .line 1
-    new-instance v0, Lsm3;
+    const/4 p0, 0x0
+
+    .line 2
+    return p0
+.end method
+
+.method public final g(Lxm6;Lom6;J)Lum6;
+    .locals 2
+
+    .line 1
+    invoke-interface {p2, p3, p4}, Lom6;->y(J)Lye8;
 
     .line 2
     .line 3
-    const/16 v1, 0x11
-
     .line 4
+    move-result-object p2
+
     .line 5
-    invoke-direct {v0, v1}, Lsm3;-><init>(B)V
+    iget p3, p2, Lye8;->X:I
 
     .line 6
     .line 7
+    iget p4, p2, Lye8;->Y:I
+
     .line 8
-    sput-object v0, Lmf7;->b:Lsm3;
-
     .line 9
+    new-instance v0, Lee6;
+
     .line 10
-    new-instance v0, Lmf7;
-
     .line 11
+    const/16 v1, 0xc
+
     .line 12
-    new-instance v1, Le87;
-
     .line 13
-    .line 14
-    const/16 v2, 0x9
+    invoke-direct {v0, v1}, Lee6;-><init>(B)V
 
+    .line 14
     .line 15
     .line 16
-    invoke-direct {v1, v2}, Le87;-><init>(B)V
+    iput-object p0, v0, Lee6;->Z:Ljava/lang/Object;
 
     .line 17
     .line 18
-    .line 19
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    iput-object p2, v0, Lee6;->Y:Ljava/lang/Object;
 
+    .line 19
     .line 20
+
     .line 21
     .line 22
-    iput-object v1, v0, Lmf7;->a:Lm74;
-
     .line 23
-    .line 24
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    sget-object p0, Lwg3;->X:Lwg3;
 
+    .line 24
     .line 25
+    invoke-interface {p1, p3, p4, p0, v0}, Lxm6;->V(IILjava/util/Map;Li84;)Lum6;
+
     .line 26
     .line 27
-    sput-object v0, Lmf7;->c:Lmf7;
-
     .line 28
+    move-result-object p0
+
     .line 29
-    new-instance v0, Lmf7;
-
-    .line 30
-    .line 31
-    new-instance v1, Ln08;
-
-    .line 32
-    .line 33
-    const/16 v2, 0xe
-
-    .line 34
-    .line 35
-    invoke-direct {v1, v2}, Ln08;-><init>(B)V
-
-    .line 36
-    .line 37
-    .line 38
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
-    .line 39
-    .line 40
-    .line 41
-    iput-object v1, v0, Lmf7;->a:Lm74;
-
-    .line 42
-    .line 43
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 44
-    .line 45
-    .line 46
-    sput-object v0, Lmf7;->d:Lmf7;
-
-    .line 47
-    .line 48
-    return-void
+    return-object p0
 .end method

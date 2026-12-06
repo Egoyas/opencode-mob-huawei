@@ -1,6 +1,6 @@
 .class public abstract Li0;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 
 # instance fields
@@ -47,7 +47,7 @@
     const/4 p1, 0x1
 
     .line 17
-    invoke-static {p1}, Lts4;->m(I)Ll60;
+    invoke-static {p1}, Ljt4;->p(I)Lg70;
 
     .line 18
     .line 19
@@ -59,7 +59,7 @@
 
     .line 22
     .line 23
-    invoke-static {}, Lg57;->o()Lco1;
+    invoke-static {}, Lda8;->e()Loo1;
 
     .line 24
     .line 25
@@ -93,7 +93,7 @@
 
     .line 39
     .line 40
-    invoke-static {}, Ls87;->k()Lbkb;
+    invoke-static {}, Lzcb;->k()Lcrb;
 
     .line 41
     .line 42
@@ -101,15 +101,15 @@
     move-result-object p1
 
     .line 44
-    sget-object v0, Lex2;->a:Lug2;
+    sget-object v0, Lrx2;->a:Lhh2;
 
     .line 45
     .line 46
-    sget-object v0, Lxf2;->Z:Lxf2;
+    sget-object v0, Lkg2;->Z:Lkg2;
 
     .line 47
     .line 48
-    invoke-static {p1, v0}, Lqd5;->F(La82;Lc82;)Lc82;
+    invoke-static {p1, v0}, Lh66;->k0(Lm82;Lo82;)Lo82;
 
     .line 49
     .line 50
@@ -117,7 +117,7 @@
     move-result-object p1
 
     .line 52
-    invoke-static {p1}, Lk46;->a(Lc82;)Lu62;
+    invoke-static {p1}, Lfj6;->n(Lo82;)Lg72;
 
     .line 53
     .line 54
@@ -139,7 +139,32 @@
     .end packed-switch
 .end method
 
-.method public constructor <init>(Ldo0;)V
+.method public constructor <init>(Lc87;)V
+    .locals 2
+
+    .line 59
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 60
+    new-instance v0, Lxh0;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, p0, v1}, Lxh0;-><init>(Ljava/lang/Object;B)V
+
+    iput-object v0, p0, Li0;->a:Ljava/lang/Object;
+
+    .line 61
+    new-instance v0, Lwh0;
+
+    invoke-direct {v0, p0, p1}, Lwh0;-><init>(Li0;Lc87;)V
+
+    iput-object v0, p0, Li0;->b:Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method public constructor <init>(Lpo0;)V
     .locals 4
 
     .line 62
@@ -149,69 +174,43 @@
     iput-object p1, p0, Li0;->a:Ljava/lang/Object;
 
     .line 64
-    new-instance v0, Lam3;
+    new-instance v0, Lqm3;
 
     const/4 v1, 0x4
 
     const/4 v2, 0x0
 
     .line 65
-    invoke-direct {v0, v1, v2}, Lam3;-><init>(BZ)V
+    invoke-direct {v0, v1, v2}, Lqm3;-><init>(BZ)V
 
     .line 66
-    new-instance v1, Ltw0;
+    new-instance v1, Lfx0;
 
     const/4 v3, 0x1
 
     .line 67
-    invoke-direct {v1, v3}, Ltw0;-><init>(B)V
+    invoke-direct {v1, v3}, Lfx0;-><init>(B)V
 
     .line 68
-    iput v2, v1, Ltw0;->b:I
+    iput v2, v1, Lfx0;->b:I
 
     .line 69
-    iput v3, v1, Ltw0;->c:I
+    iput v3, v1, Lfx0;->c:I
 
     .line 70
-    iput-object v1, v0, Lam3;->Z:Ljava/lang/Object;
+    iput-object v1, v0, Lqm3;->Z:Ljava/lang/Object;
 
     .line 71
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    iput-object v1, v0, Lam3;->c0:Ljava/lang/Object;
+    iput-object v1, v0, Lqm3;->c0:Ljava/lang/Object;
 
     .line 72
-    iput-object p1, v0, Lam3;->Y:Ljava/lang/Object;
+    iput-object p1, v0, Lqm3;->Y:Ljava/lang/Object;
 
     .line 73
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    iput-object v0, p0, Li0;->b:Ljava/lang/Object;
-
-    return-void
-.end method
-
-.method public constructor <init>(Lm67;)V
-    .locals 2
-
-    .line 59
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 60
-    new-instance v0, Lgh0;
-
-    const/4 v1, 0x0
-
-    invoke-direct {v0, p0, v1}, Lgh0;-><init>(Ljava/lang/Object;B)V
-
-    iput-object v0, p0, Li0;->a:Ljava/lang/Object;
-
-    .line 61
-    new-instance v0, Lfh0;
-
-    invoke-direct {v0, p0, p1}, Lfh0;-><init>(Li0;Lm67;)V
 
     iput-object v0, p0, Li0;->b:Ljava/lang/Object;
 
@@ -220,7 +219,7 @@
 
 
 # virtual methods
-.method public b(Ljava/lang/String;Lo74;Lfmb;)Ljava/lang/Object;
+.method public b(Ljava/lang/String;Li84;Lgtb;)Ljava/lang/Object;
     .locals 5
 
     .line 1
@@ -252,7 +251,7 @@
     move-result-object v1
 
     .line 14
-    check-cast v1, Lji2;
+    check-cast v1, Lwi2;
 
     .line 15
     .line 16
@@ -264,11 +263,11 @@
 
     .line 19
     .line 20
-    check-cast v1, Lu62;
+    check-cast v1, Lg72;
 
     .line 21
     .line 22
-    new-instance v2, Llk1;
+    new-instance v2, Lxk1;
 
     .line 23
     .line 24
@@ -278,7 +277,7 @@
     const/4 v4, 0x0
 
     .line 26
-    invoke-direct {v2, p2, v4, v3}, Llk1;-><init>(Lo74;Lw62;B)V
+    invoke-direct {v2, p2, v4, v3}, Lxk1;-><init>(Li84;Li72;B)V
 
     .line 27
     .line 28
@@ -286,7 +285,7 @@
     const/4 p2, 0x3
 
     .line 30
-    invoke-static {v1, v4, v4, v2, p2}, Leba;->A(Ll82;Lc82;Lo82;Lc84;I)Lki2;
+    invoke-static {v1, v4, v4, v2, p2}, Lni0;->A(Lx82;Lo82;La92;Lw84;I)Lxi2;
 
     .line 31
     .line 32
@@ -307,37 +306,36 @@
     .line 39
     .line 40
     .line 41
-    new-instance p2, Le4;
+    new-instance p2, Ld4;
 
     .line 42
     .line 43
-    const/16 v2, 0xe
+    const/16 v2, 0xf
 
     .line 44
     .line 45
-    invoke-direct {p2, v2}, Le4;-><init>(B)V
+    invoke-direct {p2, v2}, Ld4;-><init>(B)V
 
     .line 46
     .line 47
     .line 48
-    iput-object p0, p2, Le4;->Z:Ljava/lang/Object;
+    iput-object p0, p2, Ld4;->Z:Ljava/lang/Object;
 
     .line 49
     .line 50
-    iput-object p1, p2, Le4;->Y:Ljava/lang/Object;
+    iput-object p1, p2, Ld4;->Y:Ljava/lang/Object;
 
     .line 51
     .line 52
-    iput-object v1, p2, Le4;->c0:Ljava/lang/Object;
+    iput-object v1, p2, Ld4;->c0:Ljava/lang/Object;
 
     .line 53
     .line 54
-    invoke-static {}, Lrepack/FenceStub;->fence()V
 
     .line 55
     .line 56
     .line 57
-    invoke-virtual {v1, p2}, Lxf5;->Z(Lo74;)Lrx2;
+    invoke-virtual {v1, p2}, Lkh5;->b0(Li84;)Ley2;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -359,7 +357,7 @@
     monitor-exit v0
 
     .line 64
-    invoke-interface {v1, p3}, Lji2;->V(Lw62;)Ljava/lang/Object;
+    invoke-interface {v1, p3}, Lwi2;->X(Li72;)Ljava/lang/Object;
 
     .line 65
     .line 66
@@ -457,7 +455,7 @@
 
     .line 9
     .line 10
-    invoke-static {p0}, Lrd5;->g0(Ljava/lang/String;)V
+    invoke-static {p0}, Lef5;->O0(Ljava/lang/String;)V
 
     .line 11
     .line 12
@@ -476,11 +474,11 @@
 
     .line 2
     .line 3
-    check-cast v0, Lgh0;
+    check-cast v0, Lxh0;
 
     .line 4
     .line 5
-    iget-boolean v0, v0, Lgh0;->b:Z
+    iget-boolean v0, v0, Lxh0;->b:Z
 
     .line 6
     .line 7
@@ -492,11 +490,11 @@
 
     .line 10
     .line 11
-    check-cast p0, Lfh0;
+    check-cast p0, Lwh0;
 
     .line 12
     .line 13
-    invoke-virtual {p0}, Li67;->a()Z
+    invoke-virtual {p0}, Ly77;->a()Z
 
     .line 14
     .line 15
@@ -531,7 +529,7 @@
 .method public abstract h()V
 .end method
 
-.method public i(Leh0;)V
+.method public i(Lvh0;)V
     .locals 0
 
     .line 1
@@ -562,14 +560,14 @@
 
     .line 7
     .line 8
-    check-cast p0, Lam3;
+    check-cast p0, Lqm3;
 
     .line 9
     .line 10
     const/4 v1, 0x5
 
     .line 11
-    invoke-virtual {p0, v1, v0}, Lam3;->I(ILjava/lang/StringBuilder;)Ljava/lang/String;
+    invoke-virtual {p0, v1, v0}, Lqm3;->F(ILjava/lang/StringBuilder;)Ljava/lang/String;
 
     .line 12
     .line 13

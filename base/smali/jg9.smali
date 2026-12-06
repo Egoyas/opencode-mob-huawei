@@ -1,225 +1,178 @@
-.class public final Ljg9;
+.class public final synthetic Ljg9;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
-.implements Lhg9;
+.implements Li84;
 
 
-# static fields
-.field public static final a:Ljg9;
+# instance fields
+.field public synthetic X:Z
 
-
-# direct methods
-.method static constructor <clinit>()V
-    .locals 1
-
-    .line 1
-    new-instance v0, Ljg9;
-
-    .line 2
-    .line 3
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
-    .line 4
-    .line 5
-    .line 6
-    sput-object v0, Ljg9;->a:Ljg9;
-
-    .line 7
-    .line 8
-    return-void
-.end method
+.field public synthetic Y:I
 
 
 # virtual methods
-.method public final a(Lhz6;FZ)Lhz6;
-    .locals 4
+.method public final b(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 9
 
     .line 1
-    float-to-double v0, p2
+    iget-boolean v0, p0, Ljg9;->X:Z
 
     .line 2
-    const-wide/16 v2, 0x0
-
     .line 3
+    iget p0, p0, Ljg9;->Y:I
+
     .line 4
-    cmpl-double p0, v0, v2
-
     .line 5
+    check-cast p1, Lqs;
+
     .line 6
-    if-lez p0, :cond_0
-
     .line 7
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
     .line 8
-    goto :goto_0
-
     .line 9
-    :cond_0
-    const-string p0, "invalid weight; must be greater than zero"
-
     .line 10
-    .line 11
-    invoke-static {p0}, Lu85;->a(Ljava/lang/String;)V
+    sget-object v1, Lxe9;->n:Lumc;
 
+    .line 11
     .line 12
+    const/4 v2, 0x0
+
     .line 13
+    const/4 v3, 0x6
+
     .line 14
-    :goto_0
-    new-instance p0, Lin5;
+    invoke-static {v1, v0, v2, v3}, Lumc;->a(Lumc;ZLbd5;I)Lwr3;
 
     .line 15
     .line 16
-    const v0, 0x7f7fffff    # Float.MAX_VALUE
-
     .line 17
+    move-result-object v4
+
     .line 18
+    const/4 v5, 0x0
+
     .line 19
-    cmpl-float v1, p2, v0
+    const/4 v6, 0x2
 
     .line 20
-    .line 21
-    if-lez v1, :cond_1
+    invoke-static {v4, v5, v6}, Lzh3;->f(Lwr3;FI)Lfi3;
 
+    .line 21
     .line 22
     .line 23
-    move p2, v0
+    move-result-object v4
 
     .line 24
-    :cond_1
-    invoke-direct {p0, p2, p3}, Lin5;-><init>(FZ)V
+    if-eqz v0, :cond_0
 
     .line 25
     .line 26
+    goto :goto_0
+
     .line 27
-    invoke-interface {p1, p0}, Lhz6;->I(Lhz6;)Lhz6;
+    :cond_0
+    const-wide v7, 0x100000001L
 
     .line 28
     .line 29
     .line 30
-    move-result-object p0
-
     .line 31
-    return-object p0
-.end method
+    .line 32
+    invoke-static {v7, v8}, Lbd5;->a(J)Lbd5;
 
-.method public final b(Lhz6;Lon0;)Lhz6;
-    .locals 0
+    .line 33
+    .line 34
+    .line 35
+    move-result-object v7
 
-    .line 1
-    new-instance p0, Lyqc;
+    .line 36
+    const/4 v8, 0x0
 
-    .line 2
-    .line 3
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    .line 37
+    invoke-static {v1, v8, v7, v6}, Lumc;->a(Lumc;ZLbd5;I)Lwr3;
 
-    .line 4
-    .line 5
-    .line 6
-    iput-object p2, p0, Lyqc;->X:Lon0;
+    .line 38
+    .line 39
+    .line 40
+    move-result-object v1
 
-    .line 7
-    .line 8
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    .line 41
+    new-instance v7, Lgl;
 
-    .line 9
-    .line 10
-    .line 11
-    invoke-interface {p1, p0}, Lhz6;->I(Lhz6;)Lhz6;
+    .line 42
+    .line 43
+    const/4 v8, 0x7
 
-    .line 12
-    .line 13
-    .line 14
+    .line 44
+    invoke-direct {v7, v8}, Lgl;-><init>(B)V
+
+    .line 45
+    .line 46
+    .line 47
+    iput p0, v7, Lgl;->Y:I
+
+    .line 48
+    .line 49
+
+    .line 50
+    .line 51
+    .line 52
+    invoke-static {v1, v7}, Lzh3;->q(Lwr3;Li84;)Lfi3;
+
+    .line 53
+    .line 54
+    .line 55
     move-result-object p0
 
-    .line 15
-    return-object p0
-.end method
+    .line 56
+    invoke-virtual {v4, p0}, Lfi3;->a(Lfi3;)Lfi3;
 
-.method public final c(Lhz6;Lo74;)Lhz6;
-    .locals 2
+    .line 57
+    .line 58
+    .line 59
+    move-result-object v4
 
-    .line 1
-    new-instance p0, Lyyd;
+    .line 60
+    :goto_0
+    sget-object p0, Lxe9;->o:Lumc;
 
-    .line 2
-    .line 3
-    new-instance v0, Llq5;
+    .line 61
+    .line 62
+    invoke-static {p0, v0, v2, v3}, Lumc;->a(Lumc;ZLbd5;I)Lwr3;
 
-    .line 4
-    .line 5
-    const/16 v1, 0xa
-
-    .line 6
-    .line 7
-    invoke-direct {v0, v1}, Llq5;-><init>(B)V
-
-    .line 8
-    .line 9
-    .line 10
-    iput-object p2, v0, Llq5;->Y:Ljava/lang/Object;
-
-    .line 11
-    .line 12
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 13
-    .line 14
-    .line 15
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 16
-    .line 17
-    .line 18
-    iput-object v0, p0, Lyyd;->X:Llq5;
-
-    .line 19
-    .line 20
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 21
-    .line 22
-    .line 23
-    invoke-interface {p1, p0}, Lhz6;->I(Lhz6;)Lhz6;
-
-    .line 24
-    .line 25
-    .line 26
+    .line 63
+    .line 64
+    .line 65
     move-result-object p0
 
-    .line 27
-    return-object p0
-.end method
+    .line 66
+    invoke-static {p0, v5, v6}, Lzh3;->h(Lwr3;FI)Lul3;
 
-.method public final d(Lhz6;Ljw4;)Lhz6;
-    .locals 0
-
-    .line 1
-    new-instance p0, Lzyd;
-
-    .line 2
-    .line 3
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 4
-    .line 5
-    .line 6
-    iput-object p2, p0, Lzyd;->X:Lgi;
-
-    .line 7
-    .line 8
-    invoke-static {}, Lrepack/FenceStub;->fence()V
-
-    .line 9
-    .line 10
-    .line 11
-    invoke-interface {p1, p0}, Lhz6;->I(Lhz6;)Lhz6;
-
-    .line 12
-    .line 13
-    .line 14
+    .line 67
+    .line 68
+    .line 69
     move-result-object p0
 
-    .line 15
+    .line 70
+    new-instance v0, Lu62;
+
+    .line 71
+    .line 72
+    invoke-direct {v0, v4, p0}, Lu62;-><init>(Lfi3;Lul3;)V
+
+    .line 73
+    .line 74
+    .line 75
+    invoke-interface {p1, v0, v2}, Lqs;->a(Lu62;Lsfb;)Lu62;
+
+    .line 76
+    .line 77
+    .line 78
+    move-result-object p0
+
+    .line 79
     return-object p0
 .end method

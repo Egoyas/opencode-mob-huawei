@@ -1,478 +1,836 @@
 .class public final synthetic Lfp7;
 .super Ljava/lang/Object;
-.source "r8-map-id-c0d64a211cca2fe1158ae4dc30d9d1c39d13425310739eb049bbae38cbb6efe1"
+.source "r8-map-id-0559d7783819395a7f15d4569e5655204584dbb137aeaad2704fb410cfe9fc83"
 
 # interfaces
-.implements Lqc4;
+.implements Lg84;
 
 
-# static fields
-.field public static final a:Lfp7;
-
-.field private static final descriptor:Ldu9;
+# instance fields
+.field public final synthetic X:B
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 4
+.method public synthetic constructor <init>(B)V
+    .locals 0
 
     .line 1
-    new-instance v0, Lfp7;
+    iput-byte p1, p0, Lfp7;->X:B
 
     .line 2
     .line 3
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 4
     .line 5
     .line 6
-    sput-object v0, Lfp7;->a:Lfp7;
-
-    .line 7
-    .line 8
-    new-instance v1, Loh8;
-
-    .line 9
-    .line 10
-    const-string v2, "ai.opencode.server.model.OpenCodeFormCondition"
-
-    .line 11
-    .line 12
-    const/4 v3, 0x3
-
-    .line 13
-    invoke-direct {v1, v2, v0, v3}, Loh8;-><init>(Ljava/lang/String;Lqc4;I)V
-
-    .line 14
-    .line 15
-    .line 16
-    const-string v0, "key"
-
-    .line 17
-    .line 18
-    const/4 v2, 0x0
-
-    .line 19
-    invoke-virtual {v1, v0, v2}, Loh8;->l(Ljava/lang/String;Z)V
-
-    .line 20
-    .line 21
-    .line 22
-    const-string v0, "op"
-
-    .line 23
-    .line 24
-    invoke-virtual {v1, v0, v2}, Loh8;->l(Ljava/lang/String;Z)V
-
-    .line 25
-    .line 26
-    .line 27
-    const-string v0, "value"
-
-    .line 28
-    .line 29
-    invoke-virtual {v1, v0, v2}, Loh8;->l(Ljava/lang/String;Z)V
-
-    .line 30
-    .line 31
-    .line 32
-    sput-object v1, Lfp7;->descriptor:Ldu9;
-
-    .line 33
-    .line 34
     return-void
 .end method
 
 
 # virtual methods
-.method public final a(Lud2;)Ljava/lang/Object;
-    .locals 11
+.method public final a()Ljava/lang/Object;
+    .locals 7
 
     .line 1
-    sget-object p0, Lfp7;->descriptor:Ldu9;
+    iget-byte p0, p0, Lfp7;->X:B
 
     .line 2
     .line 3
-    invoke-interface {p1, p0}, Lud2;->c(Ldu9;)Lvz1;
+    const/4 v0, 0x0
 
     .line 4
-    .line 5
-    .line 6
-    move-result-object p1
-
-    .line 7
-    sget-object v0, Ljp7;->d:[Lkn5;
-
-    .line 8
-    .line 9
     const/4 v1, 0x1
 
-    .line 10
+    .line 5
     const/4 v2, 0x0
 
+    .line 6
+    packed-switch p0, :pswitch_data_0
+
+    .line 7
+    .line 8
+    .line 9
+    new-instance p0, Lq08;
+
+    .line 10
     .line 11
-    const/4 v3, 0x0
+    new-instance v0, Lvl9;
 
     .line 12
-    move v4, v1
-
     .line 13
-    move v5, v2
+    new-instance v3, Ln08;
 
     .line 14
-    move-object v6, v3
-
     .line 15
-    move-object v7, v6
+    invoke-direct {v3, v1}, Ln08;-><init>(B)V
 
     .line 16
-    move-object v8, v7
-
     .line 17
-    :goto_0
-    if-eqz v4, :cond_4
-
     .line 18
-    .line 19
-    invoke-interface {p1, p0}, Lvz1;->j(Ldu9;)I
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
+    .line 19
     .line 20
     .line 21
-    .line 22
-    move-result v9
+    iput-object v3, v0, Lvl9;->a:Ln08;
 
+    .line 22
     .line 23
-    const/4 v10, -0x1
+    new-instance v4, Ljava/lang/Object;
 
     .line 24
-    if-eq v9, v10, :cond_3
-
     .line 25
-    .line 26
-    if-eqz v9, :cond_2
+    invoke-direct {v4}, Ljava/lang/Object;-><init>()V
 
+    .line 26
     .line 27
     .line 28
-    if-eq v9, v1, :cond_1
+    iput-object v4, v0, Lvl9;->b:Ljava/lang/Object;
 
     .line 29
     .line 30
-    const/4 v10, 0x2
+    invoke-virtual {v3}, Ln08;->a()Ljava/lang/Object;
 
     .line 31
-    if-ne v9, v10, :cond_0
-
     .line 32
     .line 33
-    sget-object v9, Leq7;->d:Leq7;
+    move-result-object v3
 
     .line 34
-    .line 35
-    invoke-interface {p1, p0, v10, v9, v8}, Lvz1;->r(Ldu9;ILqi5;Ljava/lang/Object;)Ljava/lang/Object;
+    check-cast v3, Lp08;
 
+    .line 35
     .line 36
+    iput-object v3, v0, Lvl9;->c:Lp08;
+
     .line 37
     .line 38
-    move-result-object v8
 
     .line 39
-    check-cast v8, Ldq7;
-
     .line 40
     .line 41
-    or-int/lit8 v5, v5, 0x4
+    new-instance v3, Lo08;
 
     .line 42
     .line 43
-    goto :goto_0
+    invoke-direct {v3, v2}, Lo08;-><init>(B)V
 
     .line 44
-    :cond_0
-    invoke-static {v9}, Lhz4;->f(I)V
-
     .line 45
     .line 46
-    .line 47
-    return-object v3
+    iput-object v0, v3, Lo08;->Y:Lvl9;
 
+    .line 47
     .line 48
-    :cond_1
-    aget-object v9, v0, v1
 
     .line 49
     .line 50
-    invoke-interface {v9}, Lkn5;->getValue()Ljava/lang/Object;
-
     .line 51
+    new-instance v2, Lo08;
+
     .line 52
     .line 53
-    move-result-object v9
+    invoke-direct {v2, v1}, Lo08;-><init>(B)V
 
     .line 54
-    check-cast v9, Lqi5;
-
     .line 55
     .line 56
-    invoke-interface {p1, p0, v1, v9, v7}, Lvz1;->r(Ldu9;ILqi5;Ljava/lang/Object;)Ljava/lang/Object;
+    iput-object v0, v2, Lo08;->Y:Lvl9;
 
     .line 57
     .line 58
+
     .line 59
-    move-result-object v7
-
     .line 60
-    check-cast v7, Lip7;
-
     .line 61
-    .line 62
-    or-int/lit8 v5, v5, 0x2
+    invoke-direct {p0, v3, v2}, Lq08;-><init>(Lg84;Lg84;)V
 
+    .line 62
     .line 63
     .line 64
-    goto :goto_0
+    return-object p0
 
     .line 65
-    :cond_2
-    invoke-interface {p1, p0, v2}, Lvz1;->n(Ldu9;I)Ljava/lang/String;
+    :pswitch_0
+    new-instance p0, Lq30;
 
     .line 66
     .line 67
-    .line 68
-    move-result-object v6
+    sget-object v0, Luu7;->a:Luu7;
 
+    .line 68
     .line 69
-    or-int/lit8 v5, v5, 0x1
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
 
     .line 70
     .line 71
-    goto :goto_0
-
     .line 72
-    :cond_3
-    move v4, v2
+    return-object p0
 
     .line 73
-    goto :goto_0
+    :pswitch_1
+    sget-object p0, Lru7;->Companion:Lmu7;
 
     .line 74
-    :cond_4
-    invoke-interface {p1, p0}, Lvz1;->a(Ldu9;)V
-
     .line 75
+    invoke-virtual {p0}, Lmu7;->serializer()Lbk5;
+
     .line 76
     .line 77
-    new-instance p0, Ljp7;
-
     .line 78
+    move-result-object p0
+
     .line 79
-    and-int/lit8 p1, v5, 0x7
+    return-object p0
 
     .line 80
-    .line 81
-    const/4 v0, 0x7
+    :pswitch_2
+    new-instance p0, Lq30;
 
+    .line 81
     .line 82
-    if-ne v0, p1, :cond_5
+    sget-object v0, Lfq7;->a:Lfq7;
 
     .line 83
     .line 84
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
 
     .line 85
     .line 86
     .line 87
-    iput-object v6, p0, Ljp7;->a:Ljava/lang/String;
+    return-object p0
 
     .line 88
+    :pswitch_3
+    new-instance p0, Lq30;
+
     .line 89
-    iput-object v7, p0, Ljp7;->b:Lip7;
-
     .line 90
+    sget-object v0, Lpy7;->a:Lpy7;
+
     .line 91
-    iput-object v8, p0, Ljp7;->c:Ldq7;
-
     .line 92
-    .line 93
-    invoke-static {}, Lrepack/FenceStub;->fence()V
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
 
+    .line 93
     .line 94
     .line 95
-    .line 96
     return-object p0
+
+    .line 96
+    :pswitch_4
+    invoke-static {}, Liy7;->values()[Liy7;
 
     .line 97
-    :cond_5
-    sget-object p0, Lfp7;->descriptor:Ldu9;
-
     .line 98
     .line 99
-    invoke-static {v5, v0, p0}, Lqoc;->q0(IILdu9;)V
-
-    .line 100
-    .line 101
-    .line 102
-    throw v3
-.end method
-
-.method public final c()[Lqi5;
-    .locals 3
-
-    .line 1
-    sget-object p0, Ljp7;->d:[Lkn5;
-
-    .line 2
-    .line 3
-    const/4 v0, 0x3
-
-    .line 4
-    new-array v0, v0, [Lqi5;
-
-    .line 5
-    .line 6
-    const/4 v1, 0x0
-
-    .line 7
-    sget-object v2, Lyhb;->a:Lyhb;
-
-    .line 8
-    .line 9
-    aput-object v2, v0, v1
-
-    .line 10
-    .line 11
-    const/4 v1, 0x1
-
-    .line 12
-    aget-object p0, p0, v1
-
-    .line 13
-    .line 14
-    invoke-interface {p0}, Lkn5;->getValue()Ljava/lang/Object;
-
-    .line 15
-    .line 16
-    .line 17
     move-result-object p0
 
-    .line 18
-    aput-object p0, v0, v1
+    .line 100
+    const-string v1, "completed"
 
-    .line 19
-    .line 20
-    const/4 p0, 0x2
+    .line 101
+    .line 102
+    const-string v2, "error"
 
-    .line 21
-    sget-object v1, Leq7;->d:Leq7;
+    .line 103
+    .line 104
+    const-string v3, "streaming"
 
-    .line 22
-    .line 23
-    aput-object v1, v0, p0
+    .line 105
+    .line 106
+    const-string v4, "running"
 
-    .line 24
-    .line 25
-    return-object v0
-.end method
+    .line 107
+    .line 108
+    filled-new-array {v3, v4, v1, v2}, [Ljava/lang/String;
 
-.method public final d(Lsg3;Ljava/lang/Object;)V
-    .locals 3
+    .line 109
+    .line 110
+    .line 111
+    move-result-object v1
 
-    .line 1
-    check-cast p2, Ljp7;
+    .line 112
+    filled-new-array {v0, v0, v0, v0}, [[Ljava/lang/annotation/Annotation;
 
-    .line 2
-    .line 3
-    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 4
-    .line 5
-    .line 6
-    sget-object p0, Lfp7;->descriptor:Ldu9;
-
-    .line 7
-    .line 8
-    invoke-interface {p1, p0}, Lsg3;->c(Ldu9;)Lwz1;
-
-    .line 9
-    .line 10
-    .line 11
-    move-result-object p1
-
-    .line 12
-    sget-object v0, Ljp7;->d:[Lkn5;
-
-    .line 13
-    .line 14
-    const/4 v1, 0x0
-
-    .line 15
-    iget-object v2, p2, Ljp7;->a:Ljava/lang/String;
-
-    .line 16
-    .line 17
-    invoke-interface {p1, p0, v1, v2}, Lwz1;->v(Ldu9;ILjava/lang/String;)V
-
-    .line 18
-    .line 19
-    .line 20
-    const/4 v1, 0x1
-
-    .line 21
-    aget-object v0, v0, v1
-
-    .line 22
-    .line 23
-    invoke-interface {v0}, Lkn5;->getValue()Ljava/lang/Object;
-
-    .line 24
-    .line 25
-    .line 26
+    .line 113
+    .line 114
+    .line 115
     move-result-object v0
 
-    .line 27
-    check-cast v0, Lqi5;
+    .line 116
+    const-string v2, "ai.opencode.server.model.OpenCodeToolCall.Status"
 
-    .line 28
-    .line 29
-    iget-object v2, p2, Ljp7;->b:Lip7;
+    .line 117
+    .line 118
+    invoke-static {v2, p0, v1, v0}, Lx56;->r(Ljava/lang/String;[Ljava/lang/Enum;[Ljava/lang/String;[[Ljava/lang/annotation/Annotation;)Lli3;
 
-    .line 30
-    .line 31
-    invoke-interface {p1, p0, v1, v0, v2}, Lwz1;->n(Ldu9;ILqi5;Ljava/lang/Object;)V
+    .line 119
+    .line 120
+    .line 121
+    move-result-object p0
 
-    .line 32
-    .line 33
-    .line 34
-    sget-object v0, Leq7;->d:Leq7;
-
-    .line 35
-    .line 36
-    iget-object p2, p2, Ljp7;->c:Ldq7;
-
-    .line 37
-    .line 38
-    const/4 v1, 0x2
-
-    .line 39
-    invoke-interface {p1, p0, v1, v0, p2}, Lwz1;->n(Ldu9;ILqi5;Ljava/lang/Object;)V
-
-    .line 40
-    .line 41
-    .line 42
-    invoke-interface {p1, p0}, Lwz1;->a(Ldu9;)V
-
-    .line 43
-    .line 44
-    .line 45
-    return-void
-.end method
-
-.method public final e()Ldu9;
-    .locals 0
-
-    .line 1
-    sget-object p0, Lfp7;->descriptor:Ldu9;
-
-    .line 2
-    .line 3
+    .line 122
     return-object p0
+
+    .line 123
+    :pswitch_5
+    new-instance p0, Lq30;
+
+    .line 124
+    .line 125
+    sget-object v0, Lpy7;->a:Lpy7;
+
+    .line 126
+    .line 127
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
+
+    .line 128
+    .line 129
+    .line 130
+    return-object p0
+
+    .line 131
+    :pswitch_6
+    new-instance p0, Lq30;
+
+    .line 132
+    .line 133
+    sget-object v0, Lfq7;->a:Lfq7;
+
+    .line 134
+    .line 135
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
+
+    .line 136
+    .line 137
+    .line 138
+    return-object p0
+
+    .line 139
+    :pswitch_7
+    new-instance p0, Lfz5;
+
+    .line 140
+    .line 141
+    sget-object v0, Lapb;->a:Lapb;
+
+    .line 142
+    .line 143
+    sget-object v0, Lrq7;->a:Lrq7;
+
+    .line 144
+    .line 145
+    invoke-direct {p0, v0}, Lfz5;-><init>(Lbk5;)V
+
+    .line 146
+    .line 147
+    .line 148
+    return-object p0
+
+    .line 149
+    :pswitch_8
+    new-instance p0, Lq30;
+
+    .line 150
+    .line 151
+    sget-object v0, Lapb;->a:Lapb;
+
+    .line 152
+    .line 153
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
+
+    .line 154
+    .line 155
+    .line 156
+    return-object p0
+
+    .line 157
+    :pswitch_9
+    sget-object p0, Liy7;->Companion:Lhy7;
+
+    .line 158
+    .line 159
+    invoke-virtual {p0}, Lhy7;->serializer()Lbk5;
+
+    .line 160
+    .line 161
+    .line 162
+    move-result-object p0
+
+    .line 163
+    return-object p0
+
+    .line 164
+    :pswitch_a
+    new-instance p0, Lq30;
+
+    .line 165
+    .line 166
+    sget-object v0, Lapb;->a:Lapb;
+
+    .line 167
+    .line 168
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
+
+    .line 169
+    .line 170
+    .line 171
+    return-object p0
+
+    .line 172
+    :pswitch_b
+    new-instance p0, Lq30;
+
+    .line 173
+    .line 174
+    sget-object v0, Lov7;->a:Lov7;
+
+    .line 175
+    .line 176
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
+
+    .line 177
+    .line 178
+    .line 179
+    return-object p0
+
+    .line 180
+    :pswitch_c
+    new-instance p0, Lq30;
+
+    .line 181
+    .line 182
+    sget-object v0, Lapb;->a:Lapb;
+
+    .line 183
+    .line 184
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
+
+    .line 185
+    .line 186
+    .line 187
+    return-object p0
+
+    .line 188
+    :pswitch_d
+    new-instance p0, Lli3;
+
+    .line 189
+    .line 190
+    sget-object v0, Lnu7;->INSTANCE:Lnu7;
+
+    .line 191
+    .line 192
+    new-array v1, v2, [Ljava/lang/annotation/Annotation;
+
+    .line 193
+    .line 194
+    const-string v2, "parentAgent"
+
+    .line 195
+    .line 196
+    invoke-direct {p0, v2, v0, v1}, Lli3;-><init>(Ljava/lang/String;Ljava/lang/Object;[Ljava/lang/annotation/Annotation;)V
+
+    .line 197
+    .line 198
+    .line 199
+    return-object p0
+
+    .line 200
+    :pswitch_e
+    new-instance p0, Lfz5;
+
+    .line 201
+    .line 202
+    sget-object v0, Lapb;->a:Lapb;
+
+    .line 203
+    .line 204
+    sget-object v0, Lrq7;->a:Lrq7;
+
+    .line 205
+    .line 206
+    invoke-direct {p0, v0}, Lfz5;-><init>(Lbk5;)V
+
+    .line 207
+    .line 208
+    .line 209
+    return-object p0
+
+    .line 210
+    :pswitch_f
+    new-instance p0, Lq30;
+
+    .line 211
+    .line 212
+    sget-object v0, Lapb;->a:Lapb;
+
+    .line 213
+    .line 214
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
+
+    .line 215
+    .line 216
+    .line 217
+    return-object p0
+
+    .line 218
+    :pswitch_10
+    new-instance p0, Lq30;
+
+    .line 219
+    .line 220
+    sget-object v0, Lapb;->a:Lapb;
+
+    .line 221
+    .line 222
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
+
+    .line 223
+    .line 224
+    .line 225
+    return-object p0
+
+    .line 226
+    :pswitch_11
+    invoke-static {}, Lwt7;->values()[Lwt7;
+
+    .line 227
+    .line 228
+    .line 229
+    move-result-object p0
+
+    .line 230
+    const-string v1, "always"
+
+    .line 231
+    .line 232
+    const-string v2, "reject"
+
+    .line 233
+    .line 234
+    const-string v3, "once"
+
+    .line 235
+    .line 236
+    filled-new-array {v3, v1, v2}, [Ljava/lang/String;
+
+    .line 237
+    .line 238
+    .line 239
+    move-result-object v1
+
+    .line 240
+    filled-new-array {v0, v0, v0}, [[Ljava/lang/annotation/Annotation;
+
+    .line 241
+    .line 242
+    .line 243
+    move-result-object v0
+
+    .line 244
+    const-string v2, "ai.opencode.server.model.OpenCodePermissionReply"
+
+    .line 245
+    .line 246
+    invoke-static {v2, p0, v1, v0}, Lx56;->r(Ljava/lang/String;[Ljava/lang/Enum;[Ljava/lang/String;[[Ljava/lang/annotation/Annotation;)Lli3;
+
+    .line 247
+    .line 248
+    .line 249
+    move-result-object p0
+
+    .line 250
+    return-object p0
+
+    .line 251
+    :pswitch_12
+    new-instance p0, Lq30;
+
+    .line 252
+    .line 253
+    sget-object v0, Lapb;->a:Lapb;
+
+    .line 254
+    .line 255
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
+
+    .line 256
+    .line 257
+    .line 258
+    return-object p0
+
+    .line 259
+    :pswitch_13
+    new-instance p0, Lfz5;
+
+    .line 260
+    .line 261
+    sget-object v0, Lapb;->a:Lapb;
+
+    .line 262
+    .line 263
+    invoke-direct {p0, v0}, Lfz5;-><init>(Lbk5;)V
+
+    .line 264
+    .line 265
+    .line 266
+    return-object p0
+
+    .line 267
+    :pswitch_14
+    new-instance p0, Lq30;
+
+    .line 268
+    .line 269
+    sget-object v0, Lapb;->a:Lapb;
+
+    .line 270
+    .line 271
+    invoke-direct {p0, v0, v1}, Lq30;-><init>(Lbk5;B)V
+
+    .line 272
+    .line 273
+    .line 274
+    return-object p0
+
+    .line 275
+    :pswitch_15
+    new-instance p0, Lq30;
+
+    .line 276
+    .line 277
+    sget-object v0, Lrw7;->a:Lrw7;
+
+    .line 278
+    .line 279
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
+
+    .line 280
+    .line 281
+    .line 282
+    return-object p0
+
+    .line 283
+    :pswitch_16
+    new-instance p0, Lq30;
+
+    .line 284
+    .line 285
+    sget-object v0, Ldu7;->a:Ldu7;
+
+    .line 286
+    .line 287
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
+
+    .line 288
+    .line 289
+    .line 290
+    return-object p0
+
+    .line 291
+    :pswitch_17
+    new-instance p0, Lfz5;
+
+    .line 292
+    .line 293
+    sget-object v0, Lapb;->a:Lapb;
+
+    .line 294
+    .line 295
+    sget-object v0, Lrq7;->a:Lrq7;
+
+    .line 296
+    .line 297
+    invoke-direct {p0, v0}, Lfz5;-><init>(Lbk5;)V
+
+    .line 298
+    .line 299
+    .line 300
+    return-object p0
+
+    .line 301
+    :pswitch_18
+    new-instance p0, Lq30;
+
+    .line 302
+    .line 303
+    sget-object v0, Lgp7;->a:Lgp7;
+
+    .line 304
+    .line 305
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
+
+    .line 306
+    .line 307
+    .line 308
+    return-object p0
+
+    .line 309
+    :pswitch_19
+    invoke-static {}, Lkp7;->values()[Lkp7;
+
+    .line 310
+    .line 311
+    .line 312
+    move-result-object p0
+
+    .line 313
+    const-string v4, "multiselect"
+
+    .line 314
+    .line 315
+    const-string v5, "external"
+
+    .line 316
+    .line 317
+    const-string v0, "string"
+
+    .line 318
+    .line 319
+    const-string v1, "number"
+
+    .line 320
+    .line 321
+    const-string v2, "integer"
+
+    .line 322
+    .line 323
+    const-string v3, "boolean"
+
+    .line 324
+    .line 325
+    filled-new-array/range {v0 .. v5}, [Ljava/lang/String;
+
+    .line 326
+    .line 327
+    .line 328
+    move-result-object v0
+
+    .line 329
+    const/4 v5, 0x0
+
+    .line 330
+    const/4 v6, 0x0
+
+    .line 331
+    const/4 v1, 0x0
+
+    .line 332
+    const/4 v2, 0x0
+
+    .line 333
+    const/4 v3, 0x0
+
+    .line 334
+    const/4 v4, 0x0
+
+    .line 335
+    filled-new-array/range {v1 .. v6}, [[Ljava/lang/annotation/Annotation;
+
+    .line 336
+    .line 337
+    .line 338
+    move-result-object v1
+
+    .line 339
+    const-string v2, "ai.opencode.server.model.OpenCodeFormFieldType"
+
+    .line 340
+    .line 341
+    invoke-static {v2, p0, v0, v1}, Lx56;->r(Ljava/lang/String;[Ljava/lang/Enum;[Ljava/lang/String;[[Ljava/lang/annotation/Annotation;)Lli3;
+
+    .line 342
+    .line 343
+    .line 344
+    move-result-object p0
+
+    .line 345
+    return-object p0
+
+    .line 346
+    :pswitch_1a
+    new-instance p0, Lq30;
+
+    .line 347
+    .line 348
+    sget-object v0, Llp7;->a:Llp7;
+
+    .line 349
+    .line 350
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
+
+    .line 351
+    .line 352
+    .line 353
+    return-object p0
+
+    .line 354
+    :pswitch_1b
+    new-instance p0, Lq30;
+
+    .line 355
+    .line 356
+    sget-object v0, Lzo7;->a:Lzo7;
+
+    .line 357
+    .line 358
+    invoke-direct {p0, v0, v2}, Lq30;-><init>(Lbk5;B)V
+
+    .line 359
+    .line 360
+    .line 361
+    return-object p0
+
+    .line 362
+    :pswitch_1c
+    sget-object p0, Lkp7;->Companion:Ljp7;
+
+    .line 363
+    .line 364
+    invoke-virtual {p0}, Ljp7;->serializer()Lbk5;
+
+    .line 365
+    .line 366
+    .line 367
+    move-result-object p0
+
+    .line 368
+    return-object p0
+
+    .line 369
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_1c
+        :pswitch_1b
+        :pswitch_1a
+        :pswitch_19
+        :pswitch_18
+        :pswitch_17
+        :pswitch_16
+        :pswitch_15
+        :pswitch_14
+        :pswitch_13
+        :pswitch_12
+        :pswitch_11
+        :pswitch_10
+        :pswitch_f
+        :pswitch_e
+        :pswitch_d
+        :pswitch_c
+        :pswitch_b
+        :pswitch_a
+        :pswitch_9
+        :pswitch_8
+        :pswitch_7
+        :pswitch_6
+        :pswitch_5
+        :pswitch_4
+        :pswitch_3
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method
