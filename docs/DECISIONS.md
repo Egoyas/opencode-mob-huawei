@@ -325,3 +325,33 @@ On-device распознавание (`createOnDeviceSpeechRecognizer`, API 33) 
 `A31.triggerModelDownload(..., ModelDownloadListener)` вызывает `onError(5)`
 («Couldn't install the dictation language (5)») — оставлена как есть, т.к.
 реальная установка пакета на этом устройстве невозможна.
+
+## 16. Вход сборки — universal APK с GitHub, фетчер `fetch_vendor.ps1`
+
+Раньше входом был XAPK со сплитами (`config.*.apk`), выкачиваемый вручную.
+Вход этапа 1 — universal APK с GitHub-релизов репозитория
+`anomalyco/opencode-android` (ассет `opencode-android.apk`). Скачивание
+автоматизировано: `scripts/fetch_vendor.ps1` (`-Version`, `-DryRun`, `-Force`,
+идемпотентный — повторный запуск с той же версией ничего не перекачивает).
+Эталонная SHA-256 берётся из поля `digest` GitHub API (`sha256:<hex>`) —
+этим закрыт вопрос доверия к сумме: итог spike, для v0.8.29
+`b5838632f65dd8204d1c844b9fede86f0db84d031db0a9f31d49b155442e720d` совпадает
+с посчитанной нами суммой. Формат строки в `vendor/SHA256SUMS.txt`:
+`<sha256> *vendor/<версия>/opencode-<версия>.apk`.
+
+Выход сборки параметризован: `scripts/build_release.ps1 -Version <v>`
+кладёт результат в `out/opencode-<версия>-api31.apk`.
+
+Следствия перехода на universal APK:
+
+- **Сплит-патчи выпадают (Р4).** Universal APK не содержит сплитов, весь
+  конвейер `plan_dex_split.py`/`strip_split_reqs.py` и правки манифестов
+  сплитов из сборки уходят. Скрипты-архив не удаляются — пригодятся для
+  истории и отката на XAPK-линию.
+- **Overlay на новую версию целиком не накладывается (Р5).** Пруф spike:
+  dexlib2 падает на `method_index 77945 > 65536` — dex этого лимита не
+  выдерживает. Перенос правок на 0.8.29+ — отдельный этап 2; до него рабочей
+  остаётся линия 0.8.21.
+
+Дизайн и план: `docs/superpowers/specs/2026-12-09-apk-input-fetcher-design.md`,
+`docs/superpowers/plans/2026-12-09-apk-input-fetcher.md`.
