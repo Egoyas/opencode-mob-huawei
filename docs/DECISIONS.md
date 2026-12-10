@@ -395,3 +395,34 @@ adb shell pm install-commit $sid
 
 Проверено в тестовой среде: `out\emulator-report\README.md` (артефакт, в git
 не коммитится — каталог `out/` в `.gitignore`).
+
+## 18. (не используется) — зарезервировано линией 0.8.29
+
+Номер 18 был отведён под итог разведки лицензии в оборванной линии 0.8.29
+(решалось «установка от `com.android.vending`», решение №17 выше). Линия 0.8.29
+не завершена, само решение не зафиксировано отдельным пунктом №18; номер
+пропускается, перенос лицензии v0.9.0 оформляется как №19.
+
+## 19. Лицензия v0.9.0 — механизм отсутствует; правки не переносятся
+
+Разведка v0.9.0 (Task 4, блок 4): лицензионный механизм PairIP из линии
+0.8.21/0.8.29 в v0.9.0 **отсутствует**.
+
+- `pairip`, `licensecheck`, `LicenseActivity` в смали обеих dex (`smali`,
+  `smali_classes2`) — **0 вхождений**.
+- `playcore` / `PlayIntegrity` / `IBackgroundLicensingService` — **0** вхождений.
+- Нативных VMP-либ нет: в `dec_work/lib` только 5 уникальных библиотек
+  (androidx.graphics.path, datastore_shared_counter, image_processing_util_jni,
+  jingle_peerconnection, surface_util_jni) — ни одной парной к pairip/VMP.
+- `setPendingIntentBackgroundActivityStartMode` / `PendingIntent.send`
+  (6 вхождений) — это **рядовые члены API>31** (сайты `ce7`, `nm4`, фоновые/
+  firebase), уже закрыты блоком 3 как обычные API-члены через хелперы A31,
+  а не как лицензионный механизм (Minor R2 ревью Task 0).
+
+**Решение:** правки блока «Лицензия» 0.8.21 (обход `performLocalInstallerCheck`,
+`setPendingIntentBackgroundActivityStartMode`, `PendingIntent.send`,
+`LicenseActivity`) **не переносятся** — не на что накладывать. Установка на API
+31 — **любым способом** (обычный `adb install -r`), без обхода installer
+`com.android.vending` (в отличие от решения №17). Семантики фолбэков Task 3
+(хелперы A31 — перенос сайта API>31 на программные обходы, стабы/фенсы для
+пустых мостов) зафиксированы в `work/0.9.0/blocks_log.md`, раздел «Блок 3».
