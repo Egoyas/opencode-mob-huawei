@@ -21,16 +21,18 @@ param([string]$Dec = '')
 $ErrorActionPreference = 'Stop'
 # $Dec — абсолютный путь к декоду (из build_release) или относительный к scripts\;
 # пусто — прежний dec_base (0.8.21-линия)
-$decRoot = if ($Dec -and (Test-Path $Dec)) { $Dec }
-    elseif ($Dec) { Join-Path $PSScriptRoot $Dec }
-    else { Join-Path $PSScriptRoot 'dec_base' }
+$root = Split-Path -Parent $PSScriptRoot
+$decRoot = if (-not $Dec) { Join-Path $PSScriptRoot 'dec_base' }
+    elseif ([System.IO.Path]::IsPathRooted($Dec)) { $Dec }
+    elseif (Test-Path (Join-Path $root $Dec)) { Join-Path $root $Dec }
+    elseif (Test-Path (Join-Path $PSScriptRoot $Dec)) { Join-Path $PSScriptRoot $Dec }
+    else { throw "декод не найден: $Dec" }
 $base = Join-Path $decRoot 'smali'
 if (-not (Test-Path $base)) { throw "нет $base" }
-# Декод без фундамента repack/A31.smali (pristine 0.8.29, блок 0): патчить нечем —
-# шить обёртки A31 некуда, прямой пропуск (счётчики = 0, Task 2 перестроит карту).
+# Фундамент repack/A31.smali обязателен: шить обёртки A31 некуда. На pristine
+# (блок 0) патчер не вызывается, а рабочий декод всегда собирается с фундаментом.
 if (-not (Test-Path (Join-Path $base 'repack\A31.smali'))) {
-    Write-Host 'нет repack/A31.smali в декоде — патчер RuntimeShader пропущен'
-    exit 0
+    throw "нет repack/A31.smali в декоде $decRoot — нет фундамента стабов (Task 1)"
 }
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
@@ -41,8 +43,14 @@ $report = @()
 
 # --- 1) конструкторы RuntimeShader(String) -> A31.runtimeShader(String) ---
 # Идемпотентность: если сайтов нет, но вызов A31 в файле есть — файл уже прошит.
-$ctorFiles = 'bhc','g3e','md9','n2','n4e','sh','t50','zz2'
+# Список фабрик не захардкожен: 0.8.21 (bhc,g3e,md9,n2,n4e,sh,t50,zz2) и 0.8.29
+# (e03,hf9x2,hla,jma,n2,r4e,sh,zic) — файлы-фабрики ищутся по факту сайтов
+# в декоде (совместимо с обеими линиями, повторный прогон = пустой список).
 $ctorRe = [regex]'(?m)^(\s*)invoke-direct \{(\S+), (\S+)\}, Landroid/graphics/RuntimeShader;-><init>\(Ljava/lang/String;\)V\s*$'
+$ctorFiles = @(Get-ChildItem $base -Filter *.smali |
+    Where-Object { $ctorRe.IsMatch((Read-Text $_.FullName)) } |
+    ForEach-Object { $_.BaseName })
+Write-Host ("фабрики RuntimeShader по сайтам: " + ($ctorFiles -join ','))
 $appliedCtor = 0
 foreach ($f in $ctorFiles) {
     $p = Join-Path $base "$f.smali"

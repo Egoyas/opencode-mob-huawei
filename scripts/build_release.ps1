@@ -2,7 +2,7 @@
 # декодированный в scripts\dec_base; apktool b -> zipalign -> apksigner, затем все гейты.
 # -Version — версия в имени выходного APK (out\opencode-<Version>-api31.apk).
 # Пути относительны корня репозитория: tools\ (apktool/jdk/bt), out\.
-param([string]$Version = '0.8.21', [string]$Dec = '', [switch]$SkipApi31Audit, [switch]$SkipShaderPatcher)
+param([string]$Version = '0.8.21', [string]$Dec = '', [switch]$SkipApi31Audit, [string]$PatcherEffects = '')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $env:JAVA_HOME = Join-Path $root 'tools\jdk-17.0.21.1+2'
@@ -16,11 +16,8 @@ New-Item -ItemType Directory -Force $out | Out-Null
 
 Write-Host '=== 0. патчеры по декоду (идемпотентны)'
 # RuntimeShader/RenderEffect API 33 -> обёртки repack/A31 (крах смены сессии на API 31).
-# Временный флаг до ремапа карты фабрик шейдеров на 0.8.29 (Task 2).
-if (-not $SkipShaderPatcher) {
-  & (Join-Path $PSScriptRoot 'patch_runtime_shader.ps1') -Dec $dec
-  if (-not $?) { throw 'patch_runtime_shader не прошёл' }
-}
+& (Join-Path $PSScriptRoot 'patch_runtime_shader.ps1') -Dec $dec
+if (-not $?) { throw 'patch_runtime_shader не прошёл' }
 # PackageInfoFlags.of(J) (API 33, на HarmonyOS нет) + A31.getPackageInfo
 # (…PackageInfoFlags) -> прямой long-вызов A31.getPackageInfo(PM;String;J).
 & python (Join-Path $PSScriptRoot 'fix_pkgflags.py') $dec
@@ -32,6 +29,17 @@ if (-not $?) { throw 'fix_varhandle не прошёл' }
 # знает тэгов синтетических ключей (QR-сканер u21 падал с FATAL).
 & python (Join-Path $PSScriptRoot 'fix_camchar.py') $dec
 if (-not $?) { throw 'fix_camchar не прошёл' }
+
+Write-Host '=== 0.5. гейт счётчиков эффекта патчеров'
+if ($PatcherEffects) {
+  $peJson = if ([System.IO.Path]::IsPathRooted($PatcherEffects)) { $PatcherEffects }
+    else { Join-Path $root $PatcherEffects }
+  & python "$root\scripts\check_patcher_effects.py" --dec $dec --min $peJson
+  Write-Host "check_patcher_effects.py EXIT=$LASTEXITCODE"
+  if ($LASTEXITCODE -ne 0) { throw 'гейт счётчиков патчеров не прошёл' }
+} else {
+  Write-Host 'PatcherEffects не задан — гейт пропущен (0.8.21-линия)'
+}
 
 Write-Host '=== 1. apktool b'
 & $java -jar "$root\tools\apktool.jar" b $dec -o "$out\built.apk" 2>&1 | Select-Object -Last 2

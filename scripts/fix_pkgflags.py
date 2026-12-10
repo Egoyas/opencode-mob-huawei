@@ -33,6 +33,7 @@ def main():
 
     # Весь паттерн одним матчем: of(J) + срединные .line/пустые строки +
     # move-result-object (низ long) + A31-вызов (объект в аргументе).
+    # (0.8.21-линия: R8 уже перенаправил вызов на A31 c PackageInfoFlags-объектом.)
     pat = re.compile(
         r"^(?P<indent>[ \t]*)invoke-static \{(?P<lo>v\d+), (?P<hi>v\d+)\}, "
         r"Landroid/content/pm/PackageManager\$PackageInfoFlags;->of\(J\)"
@@ -43,6 +44,23 @@ def main():
         r"[ \t]*invoke-static \{(?P<pre>[^}]*?), (?P=lo)\}, "
         r"Lrepack/A31;->getPackageInfo\(Landroid/content/pm/PackageManager;"
         r"Ljava/lang/String;(?:Landroid/content/pm/PackageManager\$PackageInfoFlags;|J)\)"
+        r"Landroid/content/pm/PackageInfo;\n",
+        re.MULTILINE,
+    )
+
+    # 0.8.29: R8 оставил прямой SDK-вызов getPackageInfo(String, PackageInfoFlags)
+    # (API 33, на HarmonyOS нет). of(J) удаляется, вызов -> статический
+    # A31.getPackageInfo(PM;String;J) с регистрами long на месте объекта-флага.
+    pat_direct = re.compile(
+        r"^(?P<indent>[ \t]*)invoke-static \{(?P<lo>v\d+), (?P<hi>v\d+)\}, "
+        r"Landroid/content/pm/PackageManager\$PackageInfoFlags;->of\(J\)"
+        r"Landroid/content/pm/PackageManager\$PackageInfoFlags;\n"
+        r"(?P<mid>(?:[ \t]*(?:\.line \d+)?\n){0,20})"
+        r"[ \t]*move-result-object (?P=lo)\n"
+        r"(?P<mid2>(?:[ \t]*(?:\.line \d+)?\n){0,20})"
+        r"[ \t]*invoke-virtual \{(?P<pm>[^}]+), (?P<str>[^,}]+), (?P=lo)\}, "
+        r"Landroid/content/pm/PackageManager;->getPackageInfo\(Ljava/lang/String;"
+        r"Landroid/content/pm/PackageManager\$PackageInfoFlags;\)"
         r"Landroid/content/pm/PackageInfo;\n",
         re.MULTILINE,
     )
@@ -64,15 +82,33 @@ def main():
         )
         return body
 
+    def repl_direct(m):
+        ind = m.group("indent")
+        lo, hi = m.group("lo"), m.group("hi")
+        pm, st = m.group("pm"), m.group("str")
+        # lo/hi обязаны быть соседними (long занимает две ячейки vA:vA+1)
+        if int(lo[1:]) + 1 != int(hi[1:]):
+            raise SystemExit(f"КРАХ: регистры long не соседние: {lo},{hi}")
+        body = (
+            m.group("mid")
+            + m.group("mid2")
+            + f"{ind}invoke-static {{{pm}, {st}, {lo}, {hi}}}, "
+            + "Lrepack/A31;->getPackageInfo("
+            + "Landroid/content/pm/PackageManager;Ljava/lang/String;J)"
+            + "Landroid/content/pm/PackageInfo;\n"
+        )
+        return body
+
     changed = 0
     seen = []
     for p in sorted(root.rglob("*.smali")):
         text = p.read_text(encoding="utf-8", errors="replace")
         new, n = pat.subn(repl, text)
-        if n:
+        new, n2 = pat_direct.subn(repl_direct, new)
+        if n + n2:
             p.write_text(new, encoding="utf-8", newline="")
             changed += 1
-            seen.append(f"{p.relative_to(root)} ({n})")
+            seen.append(f"{p.relative_to(root)} ({n}+{n2})")
     if changed:
         print(f"ИТОГ: исправлено {changed} файлов:")
         for s in seen:
