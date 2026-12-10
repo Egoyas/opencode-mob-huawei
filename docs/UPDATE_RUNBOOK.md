@@ -179,7 +179,8 @@ Task 1, шаги 4–8 из Task 3, шаг 9 из Task 4):
    A31 в трёх местах `740CBB00…`.
 3. **Конвейерные патчеры** — выполняет `build_release.ps1` (шаг 9.1), отдельно
    не звать: `patch_runtime_shader` / `fix_pkgflags` / `fix_varhandle` /
-   `fix_camchar`.
+   `fix_camchar`. **Не запускайте сборку по шагу 9.1 до завершения шагов 4–9**
+   ниже: на свежем pristine без них `api31_ref_audit` не даст «только заглушки».
 4. **Back-invoke** (Task 3.2.1): `python scripts\fix_backinvoked.py work\0.9.0\dec_work`
    → 15 вызовов / 8 файлов → `BackStub.getDispatcher()` (закрывает и краш-сайт
    старта `getOnBackInvokedDispatcher`, `jp1.h`).
