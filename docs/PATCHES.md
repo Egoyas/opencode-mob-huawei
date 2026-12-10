@@ -184,6 +184,90 @@
   Системная настройка `voice_recognition_service` = Google TTS обязательна
   для этого пути и должна оставаться активной.
 
+## Перенос на v0.9.0
+
+Целевой APK v0.9.0 (`anomalyco/opencode-mobile`, android/v0.9.0) пересобран
+полным прогоном `scripts\build_release.ps1` (все гейты exit 0, без
+`-SkipApi31Audit`) из чистого состояния. Наложить `base/` 0.8.21-линии целиком
+нельзя (dex-лимит `method_index 77945 > 65536`, `DECISIONS.md` №16), имена
+R8-обфускации сменились — правки перенесены по смыслу, по факту сайтов в
+деходе `work/0.9.0/dec_work`. Полная последовательность воспроизведения из
+pristine и команда сборки — `UPDATE_RUNBOOK.md` (§9); журнал контрольных точек
+и счётчики — `work/0.9.0/blocks_log.md`; лицензия — `DECISIONS.md` №19.
+
+### Карта файлов v0.9.0 (по факту)
+
+- **Две dex**: `smali` (classes.dex, 14 764 файла) + `smali_classes2`
+  (classes2.dex, 413 файлов, `org/webrtc/**`). `smali_classes3` в v0.9.0 нет.
+- **Стабы `smali/android/**`**: 52 файла = 44 «наших» 0.8.21-стаба, перенесённых
+  блоком 1, + **8 вендорских** (6 пересекающихся синтетических классов
+  `<clinit>→NoClassDefFoundError` + 2 support-Parcelizer). Вендорские НЕ
+  перезаписаны (Ruling 1-1): правок base в них нет, урезанность не патчится
+  вручную (решается хелпером/фенсом по факту востребованности в блоках 3–4).
+- **repack**: 5 классов в `smali/repack` (A31, BackStub, DispatcherStub, FenceStub,
+  VsyncShim) + копии `A31` и `VsyncShim` в `smali_classes2/repack` (back-invoke,
+  `DECISIONS.md` №4). Канон A31 — 140 методов, три копии байт-в-байт
+  (`740CBB00…`).
+- **Камера** — «не требуется» как отдельный блок правок, но закрыта по факту:
+  прямых вендорских `CameraCharacteristics->get(Key)` в v0.9.0 **0** (2 вхождения
+  — внутри хелпера `A31.camCharGet`, легально), а 18 прямых вызовов, что были
+  на 0.8.21, закрыты конвейерным патчером `fix_camchar.py` через
+  `A31.camCharGet` (6 файлов, включая `smali_classes2/org/webrtc`).
+- **Лицензия** — механизма нет (0 `pairip`/`licensecheck`/`LicenseActivity`/
+  `playcore`/`PlayIntegrity`/нативных VMP-либ) → правки блока «Лицензия» не
+  переносятся (`DECISIONS.md` №19), установка любым способом.
+- **Диктовка** — создаётся облачный путь: 3 сайта `createOnDeviceSpeechRecognizer`
+  (`ab` ×2, `a1b` ×1) → `createSpeechRecognizer`; в `mf.u` `PREFER_OFFLINE=false`
+  и дубли `com.google.recognition.extra.*` (как 0.8.21, `DECISIONS.md` №15).
+
+### Сайты v0.9.0 → хелперы A31 (семантики фолбэков)
+
+Все 126 членов API>31 закрыты: `api31_ref_audit` exit 0 «только заглушки, 89
+ссылок (принято)». Хелперы/стабы/фенсы (вход решения №19, подробнее `blocks_log.md`):
+
+| способ | объём | семантика фолбэка |
+|---|---|---|
+| `BackStub.getDispatcher()` (back-invoke) | 15 вызовов / 8 файлов | invoke платформенного члена → invoke-static на стаб, который сам вызывает API>31 в try/catch и возвращает синтетический мост |
+| `helper_map` A31 (`apply_repack_patches.py` + `fix_fgetters.py`) | 122 invoke + 24 sget-поля + 1 `SDK_INT` | invoke→invoke-static на `A31.<helper>`; sget→`invoke-static{}`+`move-result-object` |
+| остаточные 4 (`fix_residual4.py`) | `onReadoutStarted`, `createForUsage`, `newBoringLayout`, `isTransitioningToPip` | no-op; `Builder→setUsage→build` (реальный объект); 10-арг. конструктор API 28; фенс `return-void` |
+| `fix_dup_fgetter_move.py` | 24 дубля / 11 файлов | дефект верификатора `copyRes1 Undefined` (класс `a7`) — ровно один `move-result-object` |
+
+Фолбэки соответствуют контракту метода по документации Android и потреблению
+в вызывающем коде (проверено аудитом и дым-тестом на эмуляторе API 31 без
+FATAL/ANR); проверка Huawei-специфики на Pura 70 — отдельным шагом
+(`DECISIONS.md` №19).
+
+### Счётчики патчеров v0.9.0 (гейт `check_patcher_effects`)
+
+| патчер | накопленные маркеры (по дереву) | остаток прямых вызовов |
+|---|---|---|
+| `patch_runtime_shader` | runtimeShaderCtor **9** (8 фабрик), rsSetters **69** | — |
+| `fix_varhandle` | **14 257** удалённых `storeStoreFence` (2919 файлов) | **0** (`maxResidual.badDirect:0`) |
+| `fix_camchar` | camCharGet **18** (6 файлов) | 0 |
+| `fix_pkgflags` | pkgflagsJ **2** (сайта `PackageInfoFlags.of(J)` → `A31.getPackageInfo`) | 0 |
+
+Разделение терминов (Nit ревью Task 2): **«накопленные маркеры»** — количество
+правок, уже стоящих статически в декоде (14257 для varhandle — это baseline,
+а не min-ожидание разведки), а **«остатки прямых вызовов»** — число ещё не
+переписанных прямых обращений к API>31 (`varhandle` задан через
+`maxResidual.badDirect:0`). Гейт честен: мин = текущее состояние (патчеры
+идемпотентны), остаток = 0.
+
+### Особые страницы v0.9.0
+
+- **`getOnBackInvokedDispatcher`** (14 вхождений; краш-сайт старта `jp1.h` на
+  блоках 0–2, `NoSuchMethodError` в `Activity.onActivityPostCreated`) — закрыт
+  блоком 3 через `BackStub.getDispatcher()` (back-invoke), MainActivity стартует
+  без FATAL.
+- **Дефект двойного `move-result-object`** — на классе `a7` Dalvik-верификатор
+  падал `copyRes1 result type=Undefined`: `apply_repack_patches` уже вставлял
+  `move-result-object`, `fix_fgetters` до-добавил второй. Устранён
+  `scripts/fix_dup_fgetter_move.py` (24 дубля в 11 файлах, идемпотентен, в
+  конвейере после `fix_fgetters`) — Ruling 3-1.
+- **Watch-item SegmentFinder (Pura 70)** — сайт `yu.smali:19` поверх вендорского
+  синтетического стаба `<clinit>→NoClassDefFoundError`; текстовая сегментация
+  на API 31 **не гарантирована**. Проверяется на физическом устройстве (M-3).
+
 ## Проверка
 
 ```powershell
