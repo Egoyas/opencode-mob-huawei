@@ -24,7 +24,16 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 base = Path(__file__).resolve().parent
-smali_dirs = [base / "dec_base" / "smali", base / "dec_base" / "smali_classes2"]
+# каталог декода — первый аргумент (без аргумента — прежний dec_base, 0.8.21-линия)
+root = Path(sys.argv[1]) if len(sys.argv) > 1 else base / "dec_base"
+smali_dirs = [
+    d for d in (
+        root / "smali",
+        root / "smali_classes2",
+        root / "smali_classes3",
+    )
+    if d.is_dir()
+]
 xml_path = base.parent / "data" / "android31" / "api-versions-31.xml"
 API = 31
 

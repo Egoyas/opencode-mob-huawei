@@ -17,9 +17,21 @@
 #   4) дописывает обёртки в repack/A31.smali (секция помечена, вставка идемпотентна).
 # Фолбэки: шейдер=null (Paint.setShader(null) легален), эффекты=null.
 
+param([string]$Dec = '')
 $ErrorActionPreference = 'Stop'
-$base = Join-Path $PSScriptRoot 'dec_base\smali'
+# $Dec — абсолютный путь к декоду (из build_release) или относительный к scripts\;
+# пусто — прежний dec_base (0.8.21-линия)
+$decRoot = if ($Dec -and (Test-Path $Dec)) { $Dec }
+    elseif ($Dec) { Join-Path $PSScriptRoot $Dec }
+    else { Join-Path $PSScriptRoot 'dec_base' }
+$base = Join-Path $decRoot 'smali'
 if (-not (Test-Path $base)) { throw "нет $base" }
+# Декод без фундамента repack/A31.smali (pristine 0.8.29, блок 0): патчить нечем —
+# шить обёртки A31 некуда, прямой пропуск (счётчики = 0, Task 2 перестроит карту).
+if (-not (Test-Path (Join-Path $base 'repack\A31.smali'))) {
+    Write-Host 'нет repack/A31.smali в декоде — патчер RuntimeShader пропущен'
+    exit 0
+}
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 function Read-Text([string]$p) { [System.IO.File]::ReadAllText($p, [System.Text.Encoding]::UTF8) }
