@@ -29,10 +29,13 @@ $decRoot = if (-not $Dec) { Join-Path $PSScriptRoot 'dec_base' }
     else { throw "декод не найден: $Dec" }
 $base = Join-Path $decRoot 'smali'
 if (-not (Test-Path $base)) { throw "нет $base" }
-# Фундамент repack/A31.smali обязателен: шить обёртки A31 некуда. На pristine
-# (блок 0) патчер не вызывается, а рабочий декод всегда собирается с фундаментом.
+# Фундамент repack/A31.smali: без него шить обёртки A31 некуда. На pristine
+# (блок 0, сборка-заглушка) фундамента ещё нет — патчер корректно пропускается
+# (счётчики снимает блок 2 по факту); рабочий декод всегда собирается с
+# фундаментом (Task 1), там патчер идёт полностью.
 if (-not (Test-Path (Join-Path $base 'repack\A31.smali'))) {
-    throw "нет repack/A31.smali в декоде $decRoot — нет фундамента стабов (Task 1)"
+    Write-Host 'нет repack/A31.smali в декоде - патч RuntimeShader пропущен (pristine, блок 0)'
+    exit 0
 }
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
