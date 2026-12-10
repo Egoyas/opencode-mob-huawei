@@ -81,7 +81,27 @@ adb install -r out\opencode-<версия>-api31.apk
 
 > Сплит-скрипты прежнего конвейера сохранены в репозитории как архив.
 
+### Установка на эмулятор (тест без телефона)
+
+На эмуляторе (API 31, без Play) обычный `adb install` даёт нерабочее
+приложение: PairIP-лицензия блокирует запуск (`LicenseActivity`, циклический
+перезапуск ~30 с) — см. `DECISIONS.md` №17. Рабочая установка — от
+`com.android.vending` (опции `--installer` на Android 12 нет):
+
+```powershell
+adb push out\opencode-<версия>-api31.apk /data/local/tmp/oc.apk
+$sid = (adb shell pm install-create -i com.android.vending) -replace '\D',''
+adb shell pm install-write -S (Get-Item out\opencode-<версия>-api31.apk).Length $sid oc /data/local/tmp/oc.apk
+adb shell pm install-commit $sid
+# контроль: adb shell dumpsys package ai.opencode.mobilecode → installerPackageName=com.android.vending
+```
+
 ## 7. Дым-тест на Pura 70
+
+> Эмулятор — чистый Android 12 (google_apis), не прошивка Huawei/HarmonyOS:
+> Huawei-заглушки (VarHandle, RuntimeShader, синтетические ключи камеры,
+> диктовка) на нём не воспроизводятся; QR-скан не проверяется. Финальный
+> дым-тест — на Pura 70.
 
 1. Приложение стартует, логин/подключение к серверу работает.
 2. Ручной ввод текста (чат) — клавиатура, отправка.

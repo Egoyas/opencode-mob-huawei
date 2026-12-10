@@ -355,3 +355,43 @@ On-device распознавание (`createOnDeviceSpeechRecognizer`, API 33) 
 
 Дизайн и план: `docs/superpowers/specs/2026-12-09-apk-input-fetcher-design.md`,
 `docs/superpowers/plans/2026-12-09-apk-input-fetcher.md`.
+
+## 17. PairIP-лицензия: на эмуляторе установка только от `com.android.vending`
+
+Установка через обычный `adb install -r` на эмуляторе (API 31, без Play)
+даёт **нерабочее** приложение: при старте `LicenseActivity` показывает диалог
+«Something went wrong — Check that Google Play is enabled…», CLOSE закрывает
+приложение, далее процесс циклически перезапускается ~раз в 30 с
+(`VM exiting with result code 0`), в логе — `Error while checking license`.
+
+Причина (по смали `com/pairip/licensecheck/LicenseClient.smali` в `scripts\dec_base`):
+
+- `performLocalInstallerCheck()` пропускает установку только из
+  `com.android.vending` (или system-app); при установке через adb локальная
+  проверка не проходит;
+- при не пройденной локальной проверке финальный провал лицензии фатален
+  (`ignoreErrorOnFinalFailure=false` → диалог → `exitApp()`);
+- при **пройденной** локальной проверке (`isLocalCheckPassed()` →
+  `LOCAL_CHECK_OK`) провал лицензии только логируется, приложение работает
+  (проверено на практике).
+
+Рабочая установка на API 31 (опции `pm install --installer` на Android 12 нет):
+
+```powershell
+adb push out\opencode-<версия>-api31.apk /data/local/tmp/oc.apk
+$sid = (adb shell pm install-create -i com.android.vending) -replace '\D',''
+adb shell pm install-write -S (Get-Item out\opencode-<версия>-api31.apk).Length $sid oc /data/local/tmp/oc.apk
+adb shell pm install-commit $sid
+# контроль: adb shell dumpsys package ai.opencode.mobilecode → installerPackageName=com.android.vending
+```
+
+После этого лицензионный сервис отваливается по таймауту bind
+`IBackgroundLicensingService` после 3 ретраев — **без** диалога и закрытия.
+
+Следствие: на любом устройстве с GMS, но без Play-лицензии, обычный `adb install`
+даёт нерабочее приложение. Как ведёт себя Pura 70 (GMS нет вообще) — **не
+проверено**; телефон остаётся финальным арбитром (см. план
+`docs/superpowers/plans/2026-12-10-emulator-testenv.md`, Task 3).
+
+Проверено в тестовой среде: `out\emulator-report\README.md` (артефакт, в git
+не коммитится — каталог `out/` в `.gitignore`).
