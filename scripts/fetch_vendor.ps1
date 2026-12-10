@@ -1,6 +1,8 @@
-﻿# Фетчер оригинального universal APK из GitHub-релизов anomalyco/opencode-android.
-# Резолвит релиз (latest или по тегу v<Version>), сверяет размер и SHA-256 из поля
-# digest ассета, кладёт файл в vendor\<версия>\opencode-<версия>.apk и апсертит
+﻿# Фетчер оригинального universal APK из GitHub-релизов anomalyco/opencode-mobile
+# (Android-сборка OpenCode; ранее жила в anomalyco/opencode-android, оттуда переехала).
+# Теги в новом репозитории: android/v<Version> (например android/v0.9.0).
+# Резолвит релиз (latest или по тегу android/v<Version>), сверяет размер и SHA-256 из
+# поля digest ассета, кладёт файл в vendor\<версия>\opencode-<версия>.apk и апсертит
 # строку в vendor\SHA256SUMS.txt. Идемпотентен: при совпадающей сумме повторная
 # закачка не выполняется. Непроверенная сумма никогда не принимается.
 # Параметры:
@@ -18,12 +20,12 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $vendorDir = Join-Path $root 'vendor'
 $sumsFile = Join-Path $vendorDir 'SHA256SUMS.txt'
-$apiBase = 'https://api.github.com/repos/anomalyco/opencode-android/releases'
+$apiBase = 'https://api.github.com/repos/anomalyco/opencode-mobile/releases'
 
-# Запрос релиза: latest либо по тегу v<версия>. Возвращает объект релиза.
+# Запрос релиза: latest либо по тегу android/v<версия>. Возвращает объект релиза.
 function Get-Release([string]$Ver) {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    $url = $(if ($Ver) { "$apiBase/tags/v$Ver" } else { "$apiBase/latest" })
+    $url = $(if ($Ver) { "$apiBase/tags/android/v$Ver" } else { "$apiBase/latest" })
     try {
         return Invoke-RestMethod -Uri $url
     } catch {
@@ -74,7 +76,9 @@ try {
     $release = Get-Release $Version
     $asset = Get-Asset $Release
     $tag = $release.tag_name
-    $ver = $tag.TrimStart('v')
+    # Тег в opencode-mobile: 'android/v0.9.0' (в старом репо был 'v0.8.29').
+    $ver = if ($tag -like 'android/*') { $tag.Substring(8) } else { $tag }
+    $ver = $ver.TrimStart('v')
     $sha = $asset.digest
     if ($sha -notlike 'sha256:*') {
         throw "Поле digest ассета не sha256: '$sha'"
