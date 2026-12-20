@@ -493,8 +493,17 @@ SHA-256 `99ef9cc1d4c2af2fd82e629b2fe2fa318440efe797bffe04a297381b24dca258`
   v0.9.0, статический риск вендорского теневого стаба; остальные
   Huawei-специфичные проверки (VarHandle, RuntimeShader, камера, диктовка)
   выполняются на устройстве.
-- **Дым-тест не выполнен в этой сессии:** в окружении отсутствуют `adb` и
-  эмулятор; установка на Pura 70 требует подтверждения пользователя по
-  `AGENTS.md` (вопрос через `question`). Перед установкой — обычный
+- **Дым-тест на эмуляторе API 31 пройден** (AVD `pura70_api31`: Android 12,
+  `google_apis`, x86_64, 1260×2844, плотность 460, WHPX; отчёт
+  `out/emulator-report-0.9.12/README.md`): `adb install -r` →
+  `Success` (`versionName 0.9.12`, `versionCode 2068`, `minSdk 31`,
+  `targetSdk 37`); холодный старт `MainActivity` 785 мс; онбординг
+  «Pair with your computer», лист «Add Server Manually» (2 `EditText`),
+  ввод текста `test123` через IME, закрытие листа и возврат — без крашей;
+  `pidof` стабилен, `adb logcat -b crash` пуст, `FATAL EXCEPTION` — 0;
+  HOME → повторный запуск (resume) — UI на месте, крашей нет. Скриншоты:
+  `work/0.9.12/smoke_*.png`. **На Pura 70 установка не выполнялась** —
+  требует подтверждения пользователя по `AGENTS.md` (вопрос через
+  `question`); перед установкой на телефон — обычный
   `adb install -r out\opencode-0.9.12-api31.apk` (PairIP нет) и финальный
-  дым-тест на устройстве.
+  дым-тест Huawei-специфики на устройстве.

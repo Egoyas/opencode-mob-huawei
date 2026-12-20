@@ -158,6 +158,14 @@ powershell -ExecutionPolicy Bypass -File scripts\build_release.ps1 `
 adb -s emulator-5554 install -r out\opencode-0.9.12-api31.apk
 ```
 
+Проверено на эмуляторе API 31 (AVD `pura70_api31`): `adb install -r` →
+`Success` (versionName 0.9.12, versionCode 2068, minSdk 31); запуск
+`MainActivity` (cold 785 мс), онбординг, «Add Server Manually», ввод текста
+через IME, back и resume — без FATAL/ANR, `logcat -b crash` пуст; отчёт
+`out/emulator-report-0.9.12/README.md`, скриншоты `work/0.9.12/smoke_*.png`.
+Huawei-специфика на эмуляторе не воспроизводится — финальный дым-тест на
+Pura 70.
+
 ### 9.3 Воспроизведение `dec_work` из pristine (одноразовые шаги, вне build_release)
 
 Если нужно пересобрать v0.9.12 **с нуля** (свежий декод), одного

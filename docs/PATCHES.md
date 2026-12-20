@@ -301,9 +301,13 @@ FATAL/ANR); проверка Huawei-специфики на Pura 70 — отде
   `storeStoreFence` в 2 958 файлах; `fix_backinvoked` — 15/8;
   `helper_map` — 124 invoke + 24 sget-поля + 1 `SDK_INT_FULL`;
   `fix_fgetters` — 24/11; `fix_dup_fgetter_move` — 24 дубля / 11 файлов.
-- **Watch-item Pura 70**: `SegmentFinder` `wu.smali:19`; эмулятор/устройство
-  в этой сессии не проверялись (нет `adb`/эмулятора; установка на телефон —
-  только после подтверждения по `AGENTS.md`).
+- **Watch-item Pura 70**: `SegmentFinder` `wu.smali:19`.
+- **Дым-тест на эмуляторе API 31** (AVD `pura70_api31`, Android 12
+  `google_apis` x86_64): установка `adb install -r` — `Success`; запуск
+  `MainActivity` (cold 785 мс), онбординг, «Add Server Manually», ввод
+  текста через IME, back/resume — без FATAL/ANR, `logcat -b crash` пуст.
+  На Pura 70 не устанавливалось: установка на телефон — только после
+  подтверждения по `AGENTS.md` (см. `DECISIONS.md` №20).
 
 ## Проверка
 
