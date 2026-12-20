@@ -166,6 +166,11 @@ adb -s emulator-5554 install -r out\opencode-0.9.12-api31.apk
 Huawei-специфика на эмуляторе не воспроизводится — финальный дым-тест на
 Pura 70.
 
+Проверено на Pura 70 (`HUAWEI ADY-LX9`, Android 12/API 31, Wi-Fi ADB,
+сборка `104.2.0.251C10`): `adb install -r` поверх 0.9.0 → `Success`
+(0.9.12, versionCode 2068), запуск `MainActivity` → `Status: ok`,
+`logcat -b crash` пуст, `FATAL EXCEPTION` — 0.
+
 ### 9.3 Воспроизведение `dec_work` из pristine (одноразовые шаги, вне build_release)
 
 Если нужно пересобрать v0.9.12 **с нуля** (свежий декод), одного

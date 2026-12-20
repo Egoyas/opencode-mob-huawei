@@ -502,8 +502,15 @@ SHA-256 `99ef9cc1d4c2af2fd82e629b2fe2fa318440efe797bffe04a297381b24dca258`
   ввод текста `test123` через IME, закрытие листа и возврат — без крашей;
   `pidof` стабилен, `adb logcat -b crash` пуст, `FATAL EXCEPTION` — 0;
   HOME → повторный запуск (resume) — UI на месте, крашей нет. Скриншоты:
-  `work/0.9.12/smoke_*.png`. **На Pura 70 установка не выполнялась** —
-  требует подтверждения пользователя по `AGENTS.md` (вопрос через
-  `question`); перед установкой на телефон — обычный
-  `adb install -r out\opencode-0.9.12-api31.apk` (PairIP нет) и финальный
-  дым-тест Huawei-специфики на устройстве.
+  `work/0.9.12/smoke_*.png`. **На Pura 70 установлено и проверено** (ответ
+  пользователя через `question`, AGENTS.md; `HUAWEI ADY-LX9`, Android 12
+  API 31, сборка `104.2.0.251C10`, Wi-Fi ADB `192.168.0.31:5555`):
+  обновление поверх установленной 0.9.0 (`versionCode 2026`) — `adb install -r`
+  → `Success`, `versionName 0.9.12`, `versionCode 2068`, `minSdk 31`,
+  `targetSdk 37`; SHA-256 установленного `base.apk` совпал с локальным APK
+  (`5a1bd8e0…`); запуск `MainActivity` — `Status: ok` (WaitTime 3060 мс),
+  `mCurrentFocus`/`mResumedActivity` — MainActivity, PID 8439 стабилен,
+  `logcat -b crash` пуст, `FATAL EXCEPTION` — 0; скриншот
+  `work/0.9.12/pura70_smoke.png`, UI-дамп `work/0.9.12/pura70_ui.xml`.
+  Huawei-специфика (QR-скан, диктовка, смена сессии RuntimeShader)
+  проверяется по мере использования на устройстве.

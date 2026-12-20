@@ -306,8 +306,10 @@ FATAL/ANR); проверка Huawei-специфики на Pura 70 — отде
   `google_apis` x86_64): установка `adb install -r` — `Success`; запуск
   `MainActivity` (cold 785 мс), онбординг, «Add Server Manually», ввод
   текста через IME, back/resume — без FATAL/ANR, `logcat -b crash` пуст.
-  На Pura 70 не устанавливалось: установка на телефон — только после
-  подтверждения по `AGENTS.md` (см. `DECISIONS.md` №20).
+  На Pura 70 установлено по подтверждению пользователя (`question`):
+  `HUAWEI ADY-LX9` (API 31, Wi-Fi ADB), обновление поверх 0.9.0 — `Success`,
+  запуск `MainActivity` — `Status: ok`, `logcat -b crash` пуст, FATAL — 0
+  (`DECISIONS.md` №20, `work/0.9.12/pura70_smoke.png`).
 
 ## Проверка
 
