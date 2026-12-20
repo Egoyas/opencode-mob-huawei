@@ -268,6 +268,43 @@ FATAL/ANR); проверка Huawei-специфики на Pura 70 — отде
   синтетического стаба `<clinit>→NoClassDefFoundError`; текстовая сегментация
   на API 31 **не гарантирована**. Проверяется на физическом устройстве (M-3).
 
+## Перенос на v0.9.12 (актуальная линия)
+
+Целевой APK v0.9.12 (`anomalyco/opencode-mobile`, `android/v0.9.12`,
+2026-12-20; SHA-256 `99ef9cc1…dca258`, 72 188 173 б; `minSdk 33`, `targetSdk 37`,
+`versionCode 2068`) пересобран полным прогоном `scripts\build_release.ps1`
+(все гейты exit 0, без `-SkipApi31Audit`). Оригинал на API 31 не ставится
+(`minSdk 33`), поэтому перепак обоснован (правило `AGENTS.md`); методика
+переноса — как у v0.9.0 (`DECISIONS.md` №19, №20), runbook — §9.
+
+- **Две dex**: `smali` 14 971 файл (14 922 вендорских + 44 стаба + 5 `repack`),
+  `smali_classes2` 415 (413 + `A31`, `VsyncShim`); 8 вендорских
+  `smali/android/**` не перезаписаны; `A31` (140 методов) в трёх копиях
+  `740CBB00D876…`.
+- **Остаточные 4 сайта 0.9.12**: `xu.smali` (`isTransitioningToPip` — фенс),
+  `tn.smali` (`onReadoutStarted` → `A31`), `bj4.smali` (`createForUsage` →
+  `A31`, Builder), `no.smali` (`BoringLayout.<init>` 11 арг. →
+  `A31.newBoringLayout`). `scripts/fix_residual4.py` ищет сайты по
+  сигнатурам по всему дереву (имена файлов не хардкодятся).
+- **Диктовка**: `createOnDeviceSpeechRecognizer` → `createSpeechRecognizer`
+  в `r7b.smali` ×1 и `za.smali` ×2; в `lf.smali` (метод `u`)
+  `PREFER_OFFLINE=false`, восстановление `v7=1`, дубли
+  `com.google.recognition.extra.AUDIO_SOURCE` / `_CHANNEL_COUNT` /
+  `_SAMPLING_RATE` (0x3e80). Применяется идемпотентным
+  `scripts/apply_dictation_patches.py` (без ручных правок).
+- **Камера**: `fix_camchar` — 18 вызовов / 6 файлов.
+- **Лицензия**: `pairip`/`licensecheck`/`PlayIntegrity` — 0 вхождений;
+  механизма нет (как в №19), установка любым способом.
+- **Счётчики патчеров** (`check_patcher_effects`): `runtimeShaderCtor 9`
+  (8 фабрик), `rsSetters 69`, `camCharGet 18`, `pkgflagsJ 2`
+  (`cw8`, `yf`), `badDirect 0`; `fix_varhandle` — 14 468 удалений
+  `storeStoreFence` в 2 958 файлах; `fix_backinvoked` — 15/8;
+  `helper_map` — 124 invoke + 24 sget-поля + 1 `SDK_INT_FULL`;
+  `fix_fgetters` — 24/11; `fix_dup_fgetter_move` — 24 дубля / 11 файлов.
+- **Watch-item Pura 70**: `SegmentFinder` `wu.smali:19`; эмулятор/устройство
+  в этой сессии не проверялись (нет `adb`/эмулятора; установка на телефон —
+  только после подтверждения по `AGENTS.md`).
+
 ## Проверка
 
 ```powershell

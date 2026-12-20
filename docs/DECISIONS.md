@@ -441,3 +441,60 @@ adb shell pm install-commit $sid
 синтетические ключи камеры, диктовка; watch-item SegmentFinder `yu.smali:19`).
 Конкретные фолбэки по сайтам зафиксированы в `work/0.9.0/blocks_log.md`,
 разделы «Блок 3»/«Блок 4», и в каталоге `docs/PATCHES.md`, «Перенос на v0.9.0».
+
+## 20. Перенос на OpenCode v0.9.12 (API 31)
+
+**Проверка оригинала по правилу `AGENTS.md`.** Последний релиз поставщика —
+`android/v0.9.12` (2026-12-20), ассет `opencode-android.apk`, размер 72 188 173 б,
+SHA-256 `99ef9cc1d4c2af2fd82e629b2fe2fa318440efe797bffe04a297381b24dca258`
+(совпал с digest GitHub и `vendor/SHA256SUMS.txt`). Манифест оригинала:
+`minSdkVersion 33`, `targetSdkVersion 37`, `versionCode 2068` — на API 31
+устанавливается только с отказом `INSTALL_FAILED_OLDER_SDK`, поэтому перепак
+обоснован и выполняется тем же пошаговым конвейером, что v0.9.0 (№19).
+
+**Результат.** Собран `out/opencode-0.9.12-api31.apk` (76 249 044 б):
+`minSdk=31`, подпись `adb0e6bd…`, `classes.dex` 63 963 методов и
+`classes2.dex` 3 722 метода (≤ 65 536); все гейты exit 0 —
+`check_built`, `audit_dex`, `arity_audit`, `api31_ref_audit`
+(«только заглушки, 89 ссылок (принято)»), `scan_crossdex_refs`
+(19 WARN, FAIL нет), `check_patcher_effects`.
+
+**Факты переноса (по факту dec_work):**
+
+- Два dex: `smali` 14 971 файл (14 922 вендорских + 44 наших стаба + 5
+  `repack`), `smali_classes2` 415 (413 вендорских + `repack/A31` и
+  `repack/VsyncShim`); вендорские `android/**` (8 файлов) не перезаписаны;
+  канон `A31` (140 методов) в трёх копиях байт-в-байт (`740CBB00D876…`).
+- R8-имена 0.9.12 сменились относительно 0.9.0: остаточные 4 сайта —
+  `xu.smali` (`isTransitioningToPip`, фенс), `tn.smali` (`onReadoutStarted` →
+  `A31`), `bj4.smali` (`createForUsage` → `A31`, Builder-фолбэк),
+  `no.smali` (`BoringLayout.<init>` 11 арг. → `A31.newBoringLayout`).
+  `scripts/fix_residual4.py` переписан на поиск по сигнатурам/содержимому
+  (файлы не хардкодятся) и параметр пути декода.
+- Конвейерные патчеры: `helper_map` — 124 invoke + 24 sget-поля + 1
+  `SDK_INT_FULL`; `fix_backinvoked` — 15 вызовов / 8 файлов; `fix_fgetters` —
+  24 сайта / 11 файлов; `fix_dup_fgetter_move` — 24 дубля / 11 файлов;
+  `patch_runtime_shader` — `runtimeShaderCtor 9`, `rsSetters 69`;
+  `fix_pkgflags` — 2 (`cw8`, `yf`); `fix_camchar` — 18 вызовов / 6 файлов;
+  `fix_varhandle` — 14 468 удалений / 2 958 файлов; остаток `badDirect=0`.
+- Диктовка (№15): 3 сайта `createOnDeviceSpeechRecognizer` (`r7b` ×1,
+  `za` ×2) → `createSpeechRecognizer`; в `lf.smali` (метод `u`)
+  `PREFER_OFFLINE=false`, восстановление `const/4 v7, 0x1`, дубли
+  `com.google.recognition.extra.AUDIO_SOURCE` / `_CHANNEL_COUNT`=1 /
+  `_SAMPLING_RATE`=0x3e80. Правки вынесены в идемпотентный
+  `scripts/apply_dictation_patches.py` (поиск по содержимому, не по именам
+  файлов); ручные правки больше не требуются.
+- Лицензия: `pairip`/`licensecheck`/`LicenseActivity`/`PlayIntegrity` —
+  0 вхождений в обоих dex; механизм отсутствует (как в №19), установка
+  любым способом.
+- `apply_repack_patches.py` и `check_a31_map_coverage.py` принимают путь
+  декода аргументом (дефолт — `work/0.9.12/dec_work`).
+- Watch-item Huawei (Pura 70): `SegmentFinder` `wu.smali:19` — как и в
+  v0.9.0, статический риск вендорского теневого стаба; остальные
+  Huawei-специфичные проверки (VarHandle, RuntimeShader, камера, диктовка)
+  выполняются на устройстве.
+- **Дым-тест не выполнен в этой сессии:** в окружении отсутствуют `adb` и
+  эмулятор; установка на Pura 70 требует подтверждения пользователя по
+  `AGENTS.md` (вопрос через `question`). Перед установкой — обычный
+  `adb install -r out\opencode-0.9.12-api31.apk` (PairIP нет) и финальный
+  дым-тест на устройстве.

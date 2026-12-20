@@ -15,7 +15,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 MAP = ROOT / "data" / "helper_map.json"
 CANON = ROOT / "base" / "smali" / "repack" / "A31.smali"
-DECWORK = ROOT / "work" / "0.9.0" / "dec_work"
+DECWORK = (Path(sys.argv[1]) if len(sys.argv) > 1
+           else ROOT / "work" / "0.9.12" / "dec_work")
 
 m = json.loads(MAP.read_text(encoding="utf-8"))
 canon = CANON.read_text(encoding="utf-8", errors="replace")

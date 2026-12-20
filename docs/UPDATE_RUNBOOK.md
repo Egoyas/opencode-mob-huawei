@@ -119,91 +119,100 @@ adb shell pm install-commit $sid
   ```
 - Новые сайты и решения — дополнить `docs/PATCHES.md`, решения — `DECISIONS.md`.
 
-## 9. Сборка v0.9.0 (перенос правок по смыслу)
+## 9. Сборка v0.9.12 (актуальная линия; v0.9.0 — история)
 
-v0.9.0 (anomalyco/opencode-mobile, android/v0.9.0) пересобран из чистого состояния
-полным прогоном конвейера (все гейты exit 0). Это **отдельный вход** от общей
-процедуры выше: наложение `base/` целиком на v0.9.0 невозможно (dex-лимит
-`method_index 77945 > 65536`, `DECISIONS.md` №16), имена R8-обфускации сменились —
-правки переносятся по факту сайтов в `work/0.9.0/dec_work` (журнал контрольных
-точек: `work/0.9.0/blocks_log.md`).
+v0.9.12 (anomalyco/opencode-mobile, android/v0.9.12) пересобран из чистого
+состояния полным прогоном конвейера (все гейты exit 0). Это **отдельный вход**
+от общей процедуры выше: наложение `base/` целиком невозможно (dex-лимит
+`method_index 77945 > 65536`, `DECISIONS.md` №16), имена R8-обфускации
+сменились — правки переносятся по факту сайтов в `work/0.9.12/dec_work`
+(журнал контрольных точек: `work/0.9.12/blocks_log.md`; итог — `DECISIONS.md`
+№20, `PATCHES.md` «Перенос на v0.9.12»).
 
 ### 9.1 Полная сборка (обычный путь, артефакт)
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\build_release.ps1 `
-  -Version 0.9.0 `
-  -Dec work\0.9.0\dec_work `
-  -PatcherEffects work\0.9.0\patcher_effects.json
+  -Version 0.9.12 `
+  -Dec work\0.9.12\dec_work `
+  -PatcherEffects work\0.9.12\patcher_effects.json
 ```
 
 - `build_release.ps1` сам выполняет (идемпотентно) конвейерные патчеры:
   `patch_runtime_shader`, `fix_pkgflags`, `fix_varhandle`, `fix_camchar`,
   затем гейт счётчиков `check_patcher_effects`, далее apktool b → zipalign →
   apksigner и гейты `check_built` / `audit_dex` / `arity_audit`.
-- Гейт `api31_ref_audit` выполняется внутри (без `-SkipApi31Audit`) и на финальном
-  декоде даёт exit 0 «только заглушки, 89 ссылок (принято)».
-- Результат: `out\opencode-0.9.0-api31.apk` (minSdk 31, подпись `adb0e6bd…`).
+- Гейт `api31_ref_audit` выполняется внутри (без `-SkipApi31Audit`) и на
+  финальном декоде даёт exit 0 «только заглушки, 89 ссылок (принято)».
+- Результат: `out\opencode-0.9.12-api31.apk` (minSdk 31, подпись
+  `adb0e6bd…`, 76 249 044 б).
 
 ### 9.2 Установка на эмулятор (обычный adb, без PairIP-трюка)
 
-Лицензионный механизм PairIP в v0.9.0 **отсутствует** (`DECISIONS.md` №19) —
-установка обычным `adb install -r` (без обхода installer `com.android.vending`,
-который для 0.8.21 был обязателен, см. выше «Установка на эмулятор»):
+Лицензионный механизм PairIP в v0.9.12 **отсутствует** (`DECISIONS.md` №19,
+№20) — установка обычным `adb install -r` (без обхода installer
+`com.android.vending`, который для 0.8.21 обязателен, см. выше «Установка на
+эмулятор»):
 
 ```powershell
-adb -s emulator-5554 install -r out\opencode-0.9.0-api31.apk
+adb -s emulator-5554 install -r out\opencode-0.9.12-api31.apk
 ```
 
 ### 9.3 Воспроизведение `dec_work` из pristine (одноразовые шаги, вне build_release)
 
-Если нужно пересобрать v0.9.0 **с нуля** (свежий декод), одного
-`build_release.ps1` недостаточно: он не восстанавливает фундамент и не накладывает
-одноразовые правки блоков 3–4. Последовательность (порядок обязателен; шаги 1–2 из
-Task 1, шаги 4–8 из Task 3, шаг 9 из Task 4):
+Если нужно пересобрать v0.9.12 **с нуля** (свежий декод), одного
+`build_release.ps1` недостаточно: он не восстанавливает фундамент и не
+накладывает одноразовые правки блоков 3–4. Последовательность (порядок
+обязателен):
 
-1. **Свежий декод + minSdk.** Распаковать `apktool d -f -r vendor\0.9.0\...
-   -o work\0.9.0\dec_work`; в `apktool.yml` поменять `minSdkVersion: '33' → '31'`
-   (targetSdk 37 не трогать; `AndroidManifest.xml` uses-sdk отсутствует — править
-   нечего; Step 0.2).
-2. **Фундамент (стабы + repack).** Скопировать из `base/` (без перезаписи
-   вендорских — Ruling 1-1):
+1. **Свежий декод + minSdk.** Декодировать **без `-r`** (иначе
+   `AndroidManifest.xml` остаётся бинарным и в `apktool.yml` попадает
+   `minSdkVersion: 29`):
    ```powershell
-   Copy-Item base\smali\android\** -Destination dec_work\smali\android\ -Recurse -Force
-   Copy-Item base\smali\repack\*.smali -Destination dec_work\smali\repack\
-   Copy-Item base\smali\repack\A31.smali      -Destination dec_work\smali_classes2\repack\A31.smali
-   Copy-Item base\smali\repack\VsyncShim.smali -Destination dec_work\smali_classes2\repack\VsyncShim.smali
+   java -jar tools\apktool.jar d -f vendor\0.9.12\opencode-0.9.12.apk -o work\0.9.12\dec_work
    ```
-   Итог: `smali\android/**` = 52 файла (44 стаба + 8 вендорских; вендорские hash =
-   pristine); repack в classes2 = A31 + VsyncShim (back-invoke, `DECISIONS.md` №4);
-   A31 в трёх местах `740CBB00…`.
-3. **Конвейерные патчеры** — выполняет `build_release.ps1` (шаг 9.1), отдельно
-   не звать: `patch_runtime_shader` / `fix_pkgflags` / `fix_varhandle` /
-   `fix_camchar`. **Не запускайте сборку по шагу 9.1 до завершения шагов 4–9**
-   ниже: на свежем pristine без них `api31_ref_audit` не даст «только заглушки».
-4. **Back-invoke** (Task 3.2.1): `python scripts\fix_backinvoked.py work\0.9.0\dec_work`
-   → 15 вызовов / 8 файлов → `BackStub.getDispatcher()` (закрывает и краш-сайт
-   старта `getOnBackInvokedDispatcher`, `jp1.h`).
-5. **helper_map** (Task 3.2.2): `python scripts\apply_repack_patches.py work\0.9.0\dec_work`
-   → 122 invoke + 24 sget-поля + 1 `SDK_INT_FULL` → `SDK_INT`.
-6. **f-getters** (Task 3.2.2): `python scripts\fix_fgetters.py work\0.9.0\dec_work`
-   → 24 поля к `invoke-static {}` + `move-result-object`.
-7. **Остаточные 4 члена** (Task 3.2.3): `python scripts\fix_residual4.py work\0.9.0\dec_work`
-   → `onReadoutStarted` (no-op), `createForUsage` (Builder, реальный объект),
-   `newBoringLayout` (10-арг. API 28), `isTransitioningToPip` (фенс `return-void`).
-8. **Дефект двойного move-result** (Task 3.2.4): `python scripts\fix_dup_fgetter_move.py
-   work\0.9.0\dec_work` → 24 дубля в 11 файлах (класс `a7`, `copyRes1 Undefined`;
-   обязательно после шагов 5–6, Ruling 3-1).
-9. **Диктовка — ручные smali-правки** (Task 4; скрипта нет):
-   - `ab.smali` (строки 2866, 3034) и `a1b.smali` (6508):
-     `createOnDeviceSpeechRecognizer` → `createSpeechRecognizer` (облачный путь);
-   - `mf.smali`, метод `u`: `PREFER_OFFLINE=false` (`const/4 v7, 0x0` до
-     `putExtra`), затем восстановление `const/4 v7, 0x1`; после стандартного
-     `AUDIO_SOURCE` — дубли `com.google.recognition.extra.AUDIO_SOURCE` (на `v10`),
-     `AUDIO_SOURCE_CHANNEL_COUNT`=1 (`v7`), `AUDIO_SOURCE_SAMPLING_RATE`=0x3e80.
+   В `work\0.9.12\dec_work\apktool.yml` заменить `minSdkVersion: 33 → 31`
+   (`targetSdk 37` не трогать; `uses-sdk` в `AndroidManifest.xml`
+   отсутствует).
+2. **Фундамент (стабы + repack).** Скопировать из `base/` (без перезаписи
+   вендорских — 8 файлов `android/**`):
+   ```powershell
+   Copy-Item base\smali\android\** -Destination work\0.9.12\dec_work\smali\android\ -Recurse -Force
+   Copy-Item base\smali\repack\*.smali -Destination work\0.9.12\dec_work\smali\repack\
+   Copy-Item base\smali\repack\A31.smali      -Destination work\0.9.12\dec_work\smali_classes2\repack\A31.smali
+   Copy-Item base\smali\repack\VsyncShim.smali -Destination work\0.9.12\dec_work\smali_classes2\repack\VsyncShim.smali
+   ```
+   Итог: `smali\android/**` = 52 файла (44 стаба + 8 вендорских);
+   repack в classes2 = A31 + VsyncShim; A31 в трёх местах `740CBB00D876…`.
+3. **Конвейерные патчеры** — выполняет `build_release.ps1` (шаг 9.1),
+   отдельно не звать. **Не запускайте сборку по шагу 9.1 до завершения
+   шагов 4–9** ниже: на свежем pristine без них `api31_ref_audit` не даст
+   «только заглушки».
+4. **Back-invoke:** `python scripts\fix_backinvoked.py work\0.9.12\dec_work`
+   → 15 вызовов / 8 файлов → `BackStub.getDispatcher()`.
+5. **helper_map:** `python scripts\apply_repack_patches.py work\0.9.12\dec_work`
+   → 124 invoke + 24 sget-поля + 1 `SDK_INT_FULL` → `SDK_INT`.
+6. **f-getters:** `python scripts\fix_fgetters.py work\0.9.12\dec_work`
+   → 24 сайта / 11 файлов → `invoke-static {}` + `move-result-object`.
+7. **Остаточные 4 члена:** `python scripts\fix_residual4.py work\0.9.12\dec_work`
+   → `xu` (`isTransitioningToPip` — фенс), `tn` (`onReadoutStarted` — no-op),
+   `bj4` (`createForUsage` — Builder), `no` (`newBoringLayout` — 10-арг.
+   API 28). Скрипт ищет по сигнатурам, имена файлов не хардкодятся.
+8. **Дефект двойного move-result:** `python scripts\fix_dup_fgetter_move.py
+   work\0.9.12\dec_work` → 24 дубля в 11 файлах (обязательно после шагов 5–6).
+9. **Диктовка:** `python scripts\apply_dictation_patches.py work\0.9.12\dec_work`
+   → `r7b` ×1 + `za` ×2: `createOnDeviceSpeechRecognizer` →
+   `createSpeechRecognizer`; `lf` (метод `u`): `PREFER_OFFLINE=false`,
+   восстановление `const/4 v7, 0x1`, дубли `com.google.recognition.extra.*`
+   (AUDIO_SOURCE, CHANNEL_COUNT=1, SAMPLING_RATE=0x3e80). Идемпотентно.
 
-После шага 9 — полная сборка по шагу 9.1 (гейт счётчиков `check_patcher_effects`
-минимально: runtimeShaderCtor 9 / rsSetters 69 / camCharGet 18 / pkgflagsJ 2,
-`maxResidual.badDirect:0`). Обязательный предустановочный контроль:
-`python scripts\scan_crossdex_refs.py work\0.9.0\dec_work` → exit 0 (19 WARN
-«существует в другом dex», FAIL нет).
+После шага 9 — полная сборка по шагу 9.1. JSON гейта счётчиков
+`work\0.9.12\patcher_effects.json`:
+`{"min":{"runtimeShaderCtor":9,"rsSetters":69,"camCharGet":18,"pkgflagsJ":2},"maxResidual":{"badDirect":0}}`.
+Обязательный предустановочный контроль:
+`python scripts\scan_crossdex_refs.py work\0.9.12\dec_work` → exit 0
+(19 WARN «существует в другом dex», FAIL нет).
+
+> **v0.9.0 (архив):** сборка велась в `work\0.9.0\dec_work`; на v0.9.0
+> остаточные сайты назывались `zu`/`un`/`rk4`/`oo`, диктовка — `ab`/`a1b`/`mf`
+> (ручные правки); файлы этого артефакта в git не входят.
