@@ -286,8 +286,10 @@ FATAL/ANR); проверка Huawei-специфики на Pura 70 — отде
   `A31`, Builder), `no.smali` (`BoringLayout.<init>` 11 арг. →
   `A31.newBoringLayout`). `scripts/fix_residual4.py` ищет сайты по
   сигнатурам по всему дереву (имена файлов не хардкодятся).
-- **Диктовка**: `createOnDeviceSpeechRecognizer` → `createSpeechRecognizer`
-  в `r7b.smali` ×1 и `za.smali` ×2; в `lf.smali` (метод `u`)
+- **Диктовка (подтверждена пользователем на Pura 70, 0.9.12):** продиктованная
+  фраза «проверка диктовки на раз два три» распознана и вставлена — облачный
+  путь Google TTS работает. Правки: `createOnDeviceSpeechRecognizer` →
+  `createSpeechRecognizer` (`r7b` ×1, `za` ×2); в `lf.smali` (метод `u`)
   `PREFER_OFFLINE=false`, восстановление `v7=1`, дубли
   `com.google.recognition.extra.AUDIO_SOURCE` / `_CHANNEL_COUNT` /
   `_SAMPLING_RATE` (0x3e80). Применяется идемпотентным
@@ -309,7 +311,9 @@ FATAL/ANR); проверка Huawei-специфики на Pura 70 — отде
   На Pura 70 установлено по подтверждению пользователя (`question`):
   `HUAWEI ADY-LX9` (API 31, Wi-Fi ADB), обновление поверх 0.9.0 — `Success`,
   запуск `MainActivity` — `Status: ok`, `logcat -b crash` пуст, FATAL — 0
-  (`DECISIONS.md` №20, `work/0.9.12/pura70_smoke.png`).
+  (`DECISIONS.md` №20, `work/0.9.12/pura70_smoke.png`). Диктовка на Pura 70
+  подтверждена пользователем: «проверка диктовки на раз два три» распознана
+  и вставлена (облачный путь Google TTS).
 
 ## Проверка
 
