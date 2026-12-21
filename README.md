@@ -1,65 +1,93 @@
 # opencode-mob-huawei
 
-Перепаковка мобильного приложения **OpenCode** (APK-бандлы XAPK) под Android API 31
-(HarmonyOS 4.2 без Google Play, Huawei Pura 70). Официальный минимум приложения —
-API 33; здесь он понижен до 31, а все обращения к API 32+ закрыты заглушками,
-рантайм-хелперами и фолбэками.
+Неофициальный перепак мобильного клиента **OpenCode** под **Android API 31**
+(HarmonyOS 4.2, Huawei Pura 70, без Google Play). Оригинальное приложение
+требует `minSdk 33`; здесь минимум понижен до 31, а все обращения к API 32+
+закрыты заглушками, хелперами и фолбэками. Также исправлены специфичные
+проблемы прошивки Huawei, найденные на Pura 70.
+
+## Скачать и установить
+
+**Готовый APK:** в разделе
+[Releases](https://github.com/Egoyas/opencode-mob-huawei/releases/latest)
+(текущая версия — **OpenCode 0.9.12**, тег `v0.9.12-pura70`,
+файл `opencode-0.9.12-api31.apk`, 76 249 044 б).
+
+- SHA-256: `8d515296b48fc9351d4dd5de8410d1d52dc9f44956f7934cf08ff2ef924d5bbb`
+- Подпись сертификата: `adb0e6bd…` (совместима с оригинальной debug-подписью;
+  ключ в репозитории не хранится)
+- Требуется **Android 12+ (API 31 и выше)**, универсальный APK
+  (arm64-v8a / armeabi-v7a / x86_64)
+
+Установка с компьютера (adb, USB или Wi-Fi отладка):
+
+```powershell
+adb install -r opencode-0.9.12-api31.apk
+```
+
+Без компьютера: скачать APK по ссылке релиза на телефон, открыть файл и
+разрешить установку из этого источника.
+
+- Приложение — клиент: для работы нужен сервер OpenCode (OpenCode Desktop/CLI
+  или другой сервер, к которому подключается телефон).
+- Если раньше стояла сборка с такой же подписью — обновление пройдёт поверх
+  с сохранением данных. При конфликте подписи удалите старую версию.
+- **Диктовка** на Pura 70 переведена на облачный путь Google TTS: нужны
+  установленный Google TTS (GBox/microG) и системная настройка
+  `secure voice_recognition_service` на сервис распознавания Google TTS
+  (подробности — `docs/DECISIONS.md`, №15).
+
+## Что исправлено в 0.9.12
+
+- `minSdkVersion 33 → 31` без смены DEX-версии.
+- 44 класса-заглушки API 32+ (`smali/android/**`) и хелпер `repack/A31`
+  (140 методов-обёрток с проверкой `SDK_INT` и безопасными фолбэками).
+- 127 обращений к членам API>31 из кода приложения переведены на `A31`,
+  фенсы или back-invoke-мост (`BackStub`); остаточные 4 сайта закрыты
+  точечно (`isTransitioningToPip`, `onReadoutStarted`, `createForUsage`,
+  `newBoringLayout`).
+- `RuntimeShader`/`RenderEffect` (API 33) — деградация в `null`/no-op;
+  `VarHandle.storeStoreFence` — удаление вызова (вырезан в HarmonyOS);
+  `PackageInfoFlags.of(J)` — прямой вызов `getPackageInfo(String, int)`;
+  синтетические ключи камеры — через `camCharGet` (`Throwable → null`).
+- Диктовка: `createOnDeviceSpeechRecognizer` → `createSpeechRecognizer`,
+  `PREFER_OFFLINE=false`, дублирование ключей
+  `com.google.recognition.extra.AUDIO_SOURCE*` для API 31.
+- В 0.9.12 лицензионного механизма PairIP нет — установка обычным
+  `adb install` (без обхода installer `com.android.vending`, как было в 0.8.x).
+- Сборка воспроизводится конвейером `scripts/build_release.ps1` с гейтами:
+  `check_built`, `audit_dex`, `arity_audit`, `api31_ref_audit`,
+  `scan_crossdex_refs`, `check_patcher_effects` — все exit 0.
+
+## Проверка
+
+- Эмулятор Android 12 (API 31, `google_apis`, x86_64): установка, холодный
+  старт, онбординг, «Add Server Manually», ввод текста через IME, back и
+  resume — без FATAL/ANR.
+- Huawei Pura 70 (HarmonyOS 4.2, API 31): установка обновлением поверх 0.9.0,
+  запуск `MainActivity`, `logcat -b crash` пуст; **диктовка подтверждена** —
+  фраза «проверка диктовки на раз два три» распознана и вставлена.
+- QR-скан камеры и смена сессии (RuntimeShader) проверяются по мере
+  использования на устройстве.
 
 ## Состав репозитория
 
 | Путь | Что лежит |
 |---|---|
-| `vendor/<версия>/` | оригинальные XAPK от производителя (бит-в-бит) + `SHA256SUMS.txt` |
-| `base/` | overlay правок: файлы, добавленные/измененные относительно свежего apktool-декода |
-| `scripts/` | конвейер перепаковки: генераторы, фиксеры, аудиты, гейты сборки |
-| `data/` | эталон API 31 (`api-versions-31.xml`) и карта репаков `helper_map.json` |
-| `docs/` | [`PATCHES.md`](docs/PATCHES.md) — каталог правок; [`UPDATE_RUNBOOK.md`](docs/UPDATE_RUNBOOK.md) — процедура обновления; [`DECISIONS.md`](docs/DECISIONS.md) — решения |
+| `scripts/` | конвейер перепаковки: генераторы, патчеры, аудиты, гейты, фетчер |
+| `base/` | overlay правок (стабы `smali/android/**`, `repack/*`, исправленные сайты 0.8.21-линии) |
+| `data/` | эталон API 31 (`android31/api-versions-31.xml`) и карта `helper_map.json` |
+| `docs/` | [`PATCHES.md`](docs/PATCHES.md) — каталог правок; [`UPDATE_RUNBOOK.md`](docs/UPDATE_RUNBOOK.md) — процедура обновления; [`DECISIONS.md`](docs/DECISIONS.md) — решения; заметки релиза |
+| `vendor/` | `SHA256SUMS.txt` оригиналов поставщика (сами APK в git не входят) |
 
-## Зависимости (в git не входят, скачать/положить в `tools/`)
+Документация и процесс обновления версий: [`docs/UPDATE_RUNBOOK.md`](docs/UPDATE_RUNBOOK.md),
+раздел «Сборка v0.9.12»; перечень правок — [`docs/PATCHES.md`](docs/PATCHES.md);
+архитектурные решения — [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
-| Инструмент | Версия | Куда |
-|---|---|---|
-| JDK 17 | 17.0.21.1+2 | `tools/jdk-17.0.21.1+2/` |
-| apktool | 3.0.3 | `tools/apktool.jar` |
-| build-tools (zipalign, apksigner) | android-14 (apksigner 0.9) | `tools/bt/android-14/` |
-| platform 31 (api-versions.xml) | android-12/S | уже в `data/android31/` |
+## Лицензия и дисклеймер
 
-## Быстрый старт (пересборка текущей версии)
-
-Полная пошаговая процедура — [`docs/UPDATE_RUNBOOK.md`](docs/UPDATE_RUNBOOK.md).
-Кратко (из корня репозитория, `JAVA_HOME` — на JDK 17):
-
-```powershell
-# 1. развернуть XAPK и декод
-Expand-Archive vendor\0.8.6\opencode-0.8.6.xapk -DestinationPath work\0.8.6
-java -jar tools\apktool.jar d -f -r work\0.8.6\ai.opencode.mobilecode.apk -o scripts\dec_base
-# 2. положить правки (overlay base/ уже включает minSdk=31, A31, заглушки, сайты)
-powershell -File scripts\make_overlay.ps1 -Dst scripts\dec_base
-# 3. собрать + выровнять + подписать (ключ НЕ в git, см. ниже)
-java -jar tools\apktool.jar b scripts\dec_base -o out\rebuilt.apk
-tools\bt\android-14\zipalign.exe -f -p 4 out\rebuilt.apk out\aligned.apk
-tools\bt\android-14\apksigner.bat sign --ks <путь>\repack.jks --ks-pass pass:android --key-pass pass:android --ks-key-alias oc out\aligned.apk
-# 4. гейты — все должны дать exit 0
-python scripts\check_built.py out\aligned.apk
-python scripts\audit_dex.py out\aligned.apk
-python scripts\arity_audit.py scripts\dec_base
-python scripts\api31_ref_audit.py scripts\dec_base
-# 5. установка (сплиты XAPK + перепакованный base)
-adb install-multiple -r --no-incremental out\aligned.apk work\0.8.6\config.arm64_v8a.apk work\0.8.6\config.ru.apk work\0.8.6\config.xxhdpi.apk
-```
-
-## Подпись
-
-Перепак собрани на **собственный ключ** (не производителя): `repack.jks`,
-alias `oc`, пароли `android`. Ключ намеренно **не коммитится** — его потеря
-означает переустановку приложения с потерей данных (конфликт подписи с уже
-установленным). Отпечаток сертификата (одинаков у base и всех сплитов):
-
-```
-SHA-256: adb0e6bde38de9f7569d79d6309f468965bbbfcefc503e02bcb7f4bdebf5aa0d
-```
-
-## Проверенное устройство
-
-Huawei Pura 70, HarmonyOS 4.2 (API 31, без GMS). Статус и известные
-ограничения — в [`docs/DECISIONS.md`](docs/DECISIONS.md).
+Проект распространяется под лицензией **MIT** (см. [`LICENSE`](LICENSE) и
+[`NOTICE.md`](NOTICE.md)). Это неофициальный перепак: он не связан с
+Anomaly / OpenCode и не одобрен ими. Исходное приложение и производные
+smali-файлы принадлежат их авторам; APK предоставляется «как есть», без
+гарантий.
