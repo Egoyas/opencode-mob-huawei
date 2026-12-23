@@ -575,5 +575,14 @@ SHA-256 `e744e8ac42acd4d52e7680d55ce8ed2e14853757ac4f029d6c6be23aa9c2cac2`):
   холодный старт `MainActivity` 2782 мс; PID стабилен, `logcat -b crash`
   пуст, `FATAL EXCEPTION` — 0; activity в фокусе (`mResumedActivity` /
   `mCurrentFocus`). Скриншот `work/0.9.15/smoke_boot.png`, UI-дамп
-  `work/0.9.15/ui_boot.xml`. **Финальный дым-тест на Pura 70** (установка
-  и Huawei-специфика, включая диктовку) — по мере установки на устройство.
+  `work/0.9.15/ui_boot.xml`. **На Pura 70 установлено и запущено** (Wi-Fi ADB
+  `192.168.0.31:5555`, `HUAWEI ADY-LX9`, Android 12 API 31; ответ пользователя
+  через `question`): `adb install -r` поверх 0.9.12 (`versionCode 2068`) →
+  `Success`, `versionName 0.9.15`, `versionCode 2076`, `minSdk 31`,
+  `targetSdk 37`; SHA-256 установленного `base.apk` =
+  `e744e8ac…c2cac2` (совпал с локальным APK); холодный старт `MainActivity`
+  510 мс, PID 26557 стабилен, activity в фокусе, `logcat -b crash` пуст,
+  FATAL — 0; UI загрузился с сохранёнными данными («Серверы», список
+  серверов). Артефакты: `work/0.9.15/pura70_smoke.png`, `pura70_ui.xml`.
+  Диктовка на 0.9.12 подтверждена пользователем; на 0.9.15 — проверить на
+  устройстве (код правок тот же).
