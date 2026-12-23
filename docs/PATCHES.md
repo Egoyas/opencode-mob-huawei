@@ -268,7 +268,48 @@ FATAL/ANR); проверка Huawei-специфики на Pura 70 — отде
   синтетического стаба `<clinit>→NoClassDefFoundError`; текстовая сегментация
   на API 31 **не гарантирована**. Проверяется на физическом устройстве (M-3).
 
-## Перенос на v0.9.12 (актуальная линия)
+## Перенос на v0.9.15 (актуальная линия)
+
+Целевой APK v0.9.15 (`anomalyco/opencode-mobile`, `android/v0.9.15`,
+2026-12-23; SHA-256 `1ff84cfe…1e1cd`, 73 498 893 б; `minSdk 33`, `targetSdk 37`,
+`versionCode 2076`) пересобран полным прогоном `scripts\build_release.ps1`
+(все гейты exit 0, без `-SkipApi31Audit`). Оригинал на API 31 не ставится
+(`minSdk 33`), поэтому перепак обоснован (правило `AGENTS.md`); методика
+переноса — как у v0.9.12 (`DECISIONS.md` №20, №21), runbook — §10.
+
+- **Две dex**: `smali` 15 002 файла (14 953 вендорских + 44 стаба + 5
+  `repack`), `smali_classes2` 415 (413 + `A31`, `VsyncShim`); 8 вендорских
+  `smali/android/**` не перезаписаны; `A31` (145 методов) в трёх копиях
+  `740CBB00D876…`.
+- **Остаточные 4 сайта 0.9.15**: `av.smali` (`isTransitioningToPip` — фенс),
+  `wn.smali` (`onReadoutStarted` → `A31`), `fj4.smali` (`createForUsage` →
+  `A31`, Builder), `qo.smali` (`BoringLayout.<init>` 11 арг. →
+  `A31.newBoringLayout`). `scripts/fix_residual4.py` ищет по сигнатурам.
+- **Диктовка**: `createOnDeviceSpeechRecognizer` → `createSpeechRecognizer`
+  (`db.smali` ×2, `r7b.smali` ×1); в `pf.smali` (метод с `PREFER_OFFLINE`)
+  `PREFER_OFFLINE=false`, восстановление `v7=1`, дубли
+  `com.google.recognition.extra.AUDIO_SOURCE` / `_CHANNEL_COUNT` /
+  `_SAMPLING_RATE` (0x3e80). Применяется идемпотентным
+  `scripts/apply_dictation_patches.py`.
+- **Камера**: `fix_camchar` — 18 вызовов / 6 файлов.
+- **Лицензия**: `pairip`/`licensecheck`/`LicenseActivity`/`PlayIntegrity` —
+  0 вхождений; механизма нет (как в №19/№20), установка любым способом.
+- **Счётчики патчеров** (`check_patcher_effects`): `runtimeShaderCtor 9`
+  (8 фабрик), `rsSetters 69`, `camCharGet 18`, `pkgflagsJ 2`
+  (`cg.smali`, `tw8.smali`), `badDirect 0`; `fix_varhandle` — 14 516 удалений
+  `storeStoreFence` в 2 975 файлах; `fix_backinvoked` — 15/8;
+  `helper_map` — 124 invoke + 24 sget-поля + 1 `SDK_INT_FULL`;
+  `fix_fgetters` — 24/11; `fix_dup_fgetter_move` — 11 файлов.
+- **Watch-item Pura 70**: `SegmentFinder` `zu.smali:19`.
+- **Дым-тест на эмуляторе API 31** (AVD `pura70_api31`, Android 12
+  `google_apis` x86_64): `adb install -r` — `Success`; `versionName 0.9.15`,
+  `versionCode 2076`, `minSdk 31`, `targetSdk 37`; холодный старт
+  `MainActivity` 2782 мс, PID стабилен, `logcat -b crash` пуст, FATAL — 0;
+  скриншот `work/0.9.15/smoke_boot.png`, UI-дамп `work/0.9.15/ui_boot.xml`.
+  Финальный дым-тест на Pura 70 — по мере установки на устройство
+  (Huawei-специфика на эмуляторе не воспроизводится).
+
+## Перенос на v0.9.12 (история)
 
 Целевой APK v0.9.12 (`anomalyco/opencode-mobile`, `android/v0.9.12`,
 2026-12-20; SHA-256 `99ef9cc1…dca258`, 72 188 173 б; `minSdk 33`, `targetSdk 37`,

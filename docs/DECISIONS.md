@@ -517,3 +517,63 @@ SHA-256 `99ef9cc1d4c2af2fd82e629b2fe2fa318440efe797bffe04a297381b24dca258`
   фраза «проверка диктовки на раз два три» распознана и вставлена — облачный
   путь Google TTS работает (правки `r7b`/`za`/`lf`, см. выше и №15).
   QR-скан и смена сессии RuntimeShader остаются на проверку по использованию.
+
+## 21. Перенос на OpenCode v0.9.15 (API 31)
+
+**Проверка оригинала по правилу `AGENTS.md`.** Последний релиз поставщика —
+`android/v0.9.15`, ассет `opencode-android.apk`, размер 73 498 893 б,
+SHA-256 `1ff84cfe4b5ed434e8b6a42027004e112896c424f1b470cf077c174bbe1be1cd`
+(совпал с digest GitHub и `vendor/SHA256SUMS.txt`). Манифест оригинала:
+`minSdkVersion 33`, `targetSdkVersion 37`, `versionCode 2076` — на API 31
+устанавливается только с отказом `INSTALL_FAILED_OLDER_SDK`, поэтому перепак
+обоснован и выполнен тем же пошаговым конвейером, что v0.9.12 (№20).
+
+**Результат.** Собран `out/opencode-0.9.15-api31.apk` (77 584 340 б,
+SHA-256 `e744e8ac42acd4d52e7680d55ce8ed2e14853757ac4f029d6c6be23aa9c2cac2`):
+`minSdk=31`, подпись `adb0e6bd…`, `classes.dex` 64 118 методов и
+`classes2.dex` 3 722 метода (≤ 65 536); все гейты exit 0 —
+`check_built`, `audit_dex`, `arity_audit`, `api31_ref_audit`
+(«только заглушки, 89 ссылок (принято)»), `scan_crossdex_refs`
+(19 WARN, FAIL нет), `check_patcher_effects`.
+
+**Факты переноса (по факту dec_work):**
+
+- Два dex: `smali` 15 002 файла (14 953 вендорских + 44 наших стаба + 5
+  `repack`), `smali_classes2` 415 (413 вендорских + `repack/A31` и
+  `repack/VsyncShim`); вендорские `android/**` (8 файлов) не перезаписаны;
+  канон `A31` (145 методов) в трёх копиях байт-в-байт (`740CBB00D876…`).
+- R8-имена 0.9.15 сменились относительно 0.9.12: остаточные 4 сайта —
+  `av.smali` (`isTransitioningToPip`, фенс), `wn.smali` (`onReadoutStarted` →
+  `A31`), `fj4.smali` (`createForUsage` → `A31`, Builder-фолбэк),
+  `qo.smali` (`BoringLayout.<init>` 11 арг. → `A31.newBoringLayout`).
+  `scripts/fix_residual4.py` ищет по сигнатурам/содержимому (файлы не
+  хардкодятся) и сработал без изменений.
+- Конвейерные патчеры: `helper_map` — 124 invoke + 24 sget-поля + 1
+  `SDK_INT_FULL`; `fix_backinvoked` — 15 вызовов / 8 файлов; `fix_fgetters` —
+  24 сайта / 11 файлов; `fix_dup_fgetter_move` — 11 файлов;
+  `patch_runtime_shader` — `runtimeShaderCtor 9`, `rsSetters 69`;
+  `fix_pkgflags` — 2 (`cg`, `tw8`); `fix_camchar` — 18 вызовов / 6 файлов;
+  `fix_varhandle` — 14 516 удалений / 2 975 файлов; остаток `badDirect=0`.
+  (Хардкод `jh4.smali` в `patch_runtime_shader.ps1` для RenderEffect в 0.9.15
+  не срабатывает — класс `jh4` теперь другой; прямых вызовов RenderEffect в
+  дереве нет, `badDirect=0`.)
+- Диктовка (№15): 3 сайта `createOnDeviceSpeechRecognizer` (`db.smali` ×2,
+  `r7b.smali` ×1) → `createSpeechRecognizer`; в `pf.smali` `PREFER_OFFLINE=false`,
+  восстановление `const/4 v7, 0x1`, дубли
+  `com.google.recognition.extra.AUDIO_SOURCE` / `_CHANNEL_COUNT`=1 /
+  `_SAMPLING_RATE`=0x3e80. Идемпотентный `scripts/apply_dictation_patches.py`
+  применён без ручных правок.
+- Лицензия: `pairip`/`licensecheck`/`LicenseActivity`/`PlayIntegrity` —
+  0 вхождений в обоих dex; механизм отсутствует (как в №19/№20), установка
+  любым способом.
+- Watch-item Huawei (Pura 70): `SegmentFinder` `zu.smali:19` — статический
+  риск вендорского теневого стаба; остальные Huawei-специфичные проверки
+  выполняются на устройстве.
+- **Дым-тест на эмуляторе API 31 пройден** (AVD `pura70_api31`: Android 12,
+  `google_apis`, x86_64, 1260×2844): `adb install -r` → `Success`
+  (`versionName 0.9.15`, `versionCode 2076`, `minSdk 31`, `targetSdk 37`);
+  холодный старт `MainActivity` 2782 мс; PID стабилен, `logcat -b crash`
+  пуст, `FATAL EXCEPTION` — 0; activity в фокусе (`mResumedActivity` /
+  `mCurrentFocus`). Скриншот `work/0.9.15/smoke_boot.png`, UI-дамп
+  `work/0.9.15/ui_boot.xml`. **Финальный дым-тест на Pura 70** (установка
+  и Huawei-специфика, включая диктовку) — по мере установки на устройство.

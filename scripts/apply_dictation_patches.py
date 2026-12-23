@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Правки диктовки (DECISIONS №15) для v0.9.12 — по факту сайтов.
+"""Правки диктовки (DECISIONS №15) для актуальной линии v0.9.15 — по факту сайтов.
 
 1. createOnDeviceSpeechRecognizer(Context) -> createSpeechRecognizer(Context)
    (облачный путь Google TTS; 3 сайта).
@@ -20,7 +20,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent.parent
 DEC = (Path(sys.argv[1]) if len(sys.argv) > 1
-       else ROOT / "work" / "0.9.12" / "dec_work")
+       else ROOT / "work" / "0.9.15" / "dec_work")
 DIRS = [DEC / "smali", DEC / "smali_classes2"]
 
 REC_RE = re.compile(

@@ -119,7 +119,7 @@ adb shell pm install-commit $sid
   ```
 - Новые сайты и решения — дополнить `docs/PATCHES.md`, решения — `DECISIONS.md`.
 
-## 9. Сборка v0.9.12 (актуальная линия; v0.9.0 — история)
+## 9. Сборка v0.9.12 (история; v0.9.0 — архив)
 
 v0.9.12 (anomalyco/opencode-mobile, android/v0.9.12) пересобран из чистого
 состояния полным прогоном конвейера (все гейты exit 0). Это **отдельный вход**
@@ -229,3 +229,69 @@ Pura 70.
 > **v0.9.0 (архив):** сборка велась в `work\0.9.0\dec_work`; на v0.9.0
 > остаточные сайты назывались `zu`/`un`/`rk4`/`oo`, диктовка — `ab`/`a1b`/`mf`
 > (ручные правки); файлы этого артефакта в git не входят.
+
+## 10. Сборка v0.9.15 (актуальная линия)
+
+v0.9.15 (`anomalyco/opencode-mobile`, `android/v0.9.15`, 2026-12-23; SHA-256
+оригинала `1ff84cfe…1be1cd`, `minSdk 33`, `targetSdk 37`, `versionCode 2076`)
+пересобран тем же пошаговым конвейером, что v0.9.12: R8-имена снова сменились,
+но скрипты переноса правок ищут сайты по сигнатурам и сработали без изменений
+кода. Итог — `DECISIONS.md` №21, `PATCHES.md` «Перенос на v0.9.15».
+
+### 10.1 Полная сборка (артефакт)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build_release.ps1 `
+  -Version 0.9.15 `
+  -Dec work\0.9.15\dec_work `
+  -PatcherEffects work\0.9.15\patcher_effects.json
+```
+
+Гейты: `check_built`, `audit_dex`, `arity_audit`, `api31_ref_audit`
+(«только заглушки, 89 ссылок (принято)»), `scan_crossdex_refs` (19 WARN, exit 0),
+`check_patcher_effects` — все exit 0. Результат:
+`out\opencode-0.9.15-api31.apk` (77 584 340 б, minSdk 31, подпись `adb0e6bd…`,
+SHA-256 `e744e8ac42acd4d52e7680d55ce8ed2e14853757ac4f029d6c6be23aa9c2cac2`).
+`work\0.9.15\patcher_effects.json` совпадает с 0.9.12:
+`{"min":{"runtimeShaderCtor":9,"rsSetters":69,"camCharGet":18,"pkgflagsJ":2},"maxResidual":{"badDirect":0}}`.
+
+### 10.2 Воспроизведение `dec_work` из pristine (одноразовые шаги, вне build_release)
+
+1. **Свежий декод + minSdk** — декодировать без `-r` в
+   `work\0.9.15\dec_work`, в `apktool.yml` заменить `minSdkVersion: 33 → 31`
+   (`targetSdk 37` не трогать).
+2. **Фундамент** — из `base/` скопировать 44 отсутствующих файла
+   `base\smali\android\**` (8 вендорских `android/**` в декоде не
+   перезаписывать), `base\smali\repack\*.smali` в `smali\repack`, а
+   `A31.smali` и `VsyncShim.smali` — ещё и в `smali_classes2\repack`.
+   Итог: `smali\android\**` = 52 файла, `A31` в трёх копиях `740CBB00D876…`.
+3. **Back-invoke** — `python scripts\fix_backinvoked.py work\0.9.15\dec_work`
+   → 15 вызовов / 8 файлов.
+4. **helper_map** — `python scripts\apply_repack_patches.py work\0.9.15\dec_work`
+   → 124 invoke + 24 sget-поля + 1 `SDK_INT_FULL`.
+5. **f-getters** — `python scripts\fix_fgetters.py work\0.9.15\dec_work`
+   → 24 сайта / 11 файлов.
+6. **Остаточные 4 члена** — `python scripts\fix_residual4.py work\0.9.15\dec_work`:
+   `av` (`isTransitioningToPip`), `wn` (`onReadoutStarted`), `fj4`
+   (`createForUsage`), `qo` (`newBoringLayout`) — имена файлов 0.9.15.
+7. **Двойной move-result** — `python scripts\fix_dup_fgetter_move.py
+   work\0.9.15\dec_work` → 11 файлов.
+8. **Диктовка** — `python scripts\apply_dictation_patches.py work\0.9.15\dec_work`
+   → `db` ×2 + `r7b` ×1 (`createSpeechRecognizer`); `pf` (метод с
+   `PREFER_OFFLINE`): `PREFER_OFFLINE=false`, `v7=1`, дубли
+   `com.google.recognition.extra.*` (0x3e80).
+9. Дальше `build_release.ps1` выполняет конвейерные патчеры
+   (`patch_runtime_shader`, `fix_pkgflags`, `fix_varhandle`, `fix_camchar`).
+   Счётчики 0.9.15: `runtimeShaderCtor 9`, `rsSetters 69`, `camCharGet 18`,
+   `pkgflagsJ 2` (`cg`, `tw8`), `badDirect 0`; `fix_varhandle` — 14 516
+   удалений / 2 975 файлов. Перед сборкой:
+   `python scripts\scan_crossdex_refs.py work\0.9.15\dec_work` → exit 0
+   (19 WARN).
+
+### 10.3 Установка и дым-тест
+
+Эмулятор API 31 (`pura70_api31`): `adb install -r out\opencode-0.9.15-api31.apk`
+→ `Success` (0.9.15, versionCode 2076); холодный старт `MainActivity` 2782 мс,
+PID стабилен, `logcat -b crash` пуст, FATAL — 0; артефакты
+`work\0.9.15\smoke_boot.png`, `work\0.9.15\ui_boot.xml`. Финальный дым-тест
+на Pura 70 — после подтверждения пользователя (`AGENTS.md`, через `question`).

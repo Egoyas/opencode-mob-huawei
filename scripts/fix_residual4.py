@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Остаточные 4 члена API>31 (v0.9.12): точечные замены по факту сайтов.
+"""Остаточные 4 члена API>31 (актуальная линия v0.9.15): точечные замены по факту сайтов.
 
 Ищет паттерны по всему дереву smali (имена R8-классов меняются между
 релизами, поэтому файлы не хардкодятся). Идемпотентен: 0 совпадений —
@@ -15,7 +15,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent.parent
 DEC = (Path(sys.argv[1]) if len(sys.argv) > 1
-       else ROOT / "work" / "0.9.12" / "dec_work")
+       else ROOT / "work" / "0.9.15" / "dec_work")
 DIRS = [DEC / "smali", DEC / "smali_classes2"]
 
 

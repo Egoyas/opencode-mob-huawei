@@ -10,10 +10,10 @@
 
 **Готовый APK:** в разделе
 [Releases](https://github.com/Egoyas/opencode-mob-huawei/releases/latest)
-(текущая версия — **OpenCode 0.9.12**, тег `v0.9.12-pura70`,
-файл `opencode-0.9.12-api31.apk`, 76 249 044 б).
+(текущая версия — **OpenCode 0.9.15**, тег `v0.9.15-pura70`,
+файл `opencode-0.9.15-api31.apk`, 77 584 340 б).
 
-- SHA-256: `8d515296b48fc9351d4dd5de8410d1d52dc9f44956f7934cf08ff2ef924d5bbb`
+- SHA-256: `e744e8ac42acd4d52e7680d55ce8ed2e14853757ac4f029d6c6be23aa9c2cac2`
 - Подпись сертификата: `adb0e6bd…` (совместима с оригинальной debug-подписью;
   ключ в репозитории не хранится)
 - Требуется **Android 12+ (API 31 и выше)**, универсальный APK
@@ -22,7 +22,7 @@
 Установка с компьютера (adb, USB или Wi-Fi отладка):
 
 ```powershell
-adb install -r opencode-0.9.12-api31.apk
+adb install -r opencode-0.9.15-api31.apk
 ```
 
 Без компьютера: скачать APK по ссылке релиза на телефон, открыть файл и
@@ -37,15 +37,15 @@ adb install -r opencode-0.9.12-api31.apk
   `secure voice_recognition_service` на сервис распознавания Google TTS
   (подробности — `docs/DECISIONS.md`, №15).
 
-## Что исправлено в 0.9.12
+## Что исправлено в 0.9.15
 
-- `minSdkVersion 33 → 31` без смены DEX-версии.
+- `minSdkVersion 33 → 31` без смены DEX-версии; `versionCode 2076`.
 - 44 класса-заглушки API 32+ (`smali/android/**`) и хелпер `repack/A31`
-  (140 методов-обёрток с проверкой `SDK_INT` и безопасными фолбэками).
+  (145 методов-обёрток с проверкой `SDK_INT` и безопасными фолбэками).
 - 127 обращений к членам API>31 из кода приложения переведены на `A31`,
   фенсы или back-invoke-мост (`BackStub`); остаточные 4 сайта закрыты
-  точечно (`isTransitioningToPip`, `onReadoutStarted`, `createForUsage`,
-  `newBoringLayout`).
+  точечно (`av` — `isTransitioningToPip`, `wn` — `onReadoutStarted`,
+  `fj4` — `createForUsage`, `qo` — `newBoringLayout`).
 - `RuntimeShader`/`RenderEffect` (API 33) — деградация в `null`/no-op;
   `VarHandle.storeStoreFence` — удаление вызова (вырезан в HarmonyOS);
   `PackageInfoFlags.of(J)` — прямой вызов `getPackageInfo(String, int)`;
@@ -53,7 +53,7 @@ adb install -r opencode-0.9.12-api31.apk
 - Диктовка: `createOnDeviceSpeechRecognizer` → `createSpeechRecognizer`,
   `PREFER_OFFLINE=false`, дублирование ключей
   `com.google.recognition.extra.AUDIO_SOURCE*` для API 31.
-- В 0.9.12 лицензионного механизма PairIP нет — установка обычным
+- В 0.9.15 лицензионного механизма PairIP нет — установка обычным
   `adb install` (без обхода installer `com.android.vending`, как было в 0.8.x).
 - Сборка воспроизводится конвейером `scripts/build_release.ps1` с гейтами:
   `check_built`, `audit_dex`, `arity_audit`, `api31_ref_audit`,
@@ -61,12 +61,15 @@ adb install -r opencode-0.9.12-api31.apk
 
 ## Проверка
 
-- Эмулятор Android 12 (API 31, `google_apis`, x86_64): установка, холодный
-  старт, онбординг, «Add Server Manually», ввод текста через IME, back и
-  resume — без FATAL/ANR.
-- Huawei Pura 70 (HarmonyOS 4.2, API 31): установка обновлением поверх 0.9.0,
-  запуск `MainActivity`, `logcat -b crash` пуст; **диктовка подтверждена** —
-  фраза «проверка диктовки на раз два три» распознана и вставлена.
+- Эмулятор Android 12 (API 31, `google_apis`, x86_64): установка `adb install -r`
+  (0.9.15, versionCode 2076), холодный старт `MainActivity` (2782 мс), процесс
+  жив, `logcat -b crash` пуст, activity в фокусе; скриншот
+  `work/0.9.15/smoke_boot.png`. Онбординг, ввод текста и back/resume
+  проверялись на линии 0.9.12 тем же конвейером.
+- Huawei Pura 70 (HarmonyOS 4.2, API 31): на 0.9.12 подтверждены установка
+  поверх 0.9.0, запуск без крашей и **диктовка** (фраза «проверка диктовки на
+  раз два три»). Для 0.9.15 финальный дым-тест на устройстве — по мере
+  установки (Huawei-специфика на эмуляторе не воспроизводится).
 - QR-скан камеры и смена сессии (RuntimeShader) проверяются по мере
   использования на устройстве.
 
@@ -81,8 +84,9 @@ adb install -r opencode-0.9.12-api31.apk
 | `vendor/` | `SHA256SUMS.txt` оригиналов поставщика (сами APK в git не входят) |
 
 Документация и процесс обновления версий: [`docs/UPDATE_RUNBOOK.md`](docs/UPDATE_RUNBOOK.md),
-раздел «Сборка v0.9.12»; перечень правок — [`docs/PATCHES.md`](docs/PATCHES.md);
-архитектурные решения — [`docs/DECISIONS.md`](docs/DECISIONS.md).
+раздел «Сборка v0.9.15»; перечень правок — [`docs/PATCHES.md`](docs/PATCHES.md);
+архитектурные решения — [`docs/DECISIONS.md`](docs/DECISIONS.md); заметки
+релиза — [`docs/RELEASE_v0.9.15.md`](docs/RELEASE_v0.9.15.md).
 
 ## Лицензия и дисклеймер
 
